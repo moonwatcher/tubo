@@ -7,7 +7,7 @@ Line numbers refer to that commit. `queue.py` is called `jobqueue.py` in the wor
 Three kinds of statement are kept apart:
 
 - **Plain text** is what the code says.
-- **Tested** means I ran the original engine offline, against a fake in-memory database, and saw it happen.
+- **Tested** means I ran the original engine against a stand-in for the database, kept in memory, and saw it happen. Unless it says live data, it ran offline.
 - **You said** marks what you told me about the design.
 
 Where the code doesn't settle something, it is a question in section 14, not a guess.
@@ -227,13 +227,13 @@ The home id is available at the right moment: each source has its embedded objec
 This follows the knowledge branches that have more than one source, and the lists those sources fill.
 
 - **People**, in movies, shows, seasons and episodes. Cast, crew, guests and creators are joined into one `people` list, and entries with the same person id are then merged.
-- **Seasons of a show and episodes of a season.** TMDb and iTunes both supply them. Neither namespace declares `similarity`, so the same season or episode would appear twice.
+- **Seasons of a show and episodes of a season.** TMDb and iTunes both supply them. Neither namespace declares `similarity`, so nothing is matched. **Tested** with live data: the knowledge record of Fawlty Towers listed season 1 twice, and the season listed its 6 episodes as 12. This needs the home to know both ids, and I had to add the iTunes show id by hand. Both copies carried the same home id, so a dictionary indexed by home id would have joined them.
 - **Pictures.** Posters, backdrops and stills are joined into one list. Nothing is matched, only added.
 - **Bio.** Lanes, pools, samples and barcodes, from the lab server and then local. All of these have `similarity` keys.
 
 Genres, keywords, companies and networks come only from TMDb today, so nothing merges them. They would be merged once local becomes a source, and they have no `similarity` either.
 
-**Tested:** merging people loses roles. I gave the original engine one person as an actor, a director and a producer of the same movie. The TMDb record had all three. The knowledge record had one entry, with the character name from the first and the occupation from the last. The director was gone.
+**Tested:** merging people loses roles. I gave the original engine one person as an actor, a director and a producer of the same movie. The TMDb record had all three. The knowledge record had one entry, with the character name from the first and the occupation from the last. The director was gone. With live data the same happened to Clint Eastwood in Unforgiven: he is listed as William Munny and Producer, and no longer as Director.
 
 **You said:** the way to resolve this is one person record with a dictionary of roles.
 
