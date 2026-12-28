@@ -212,6 +212,12 @@ Refreshing with `--sync` empties a local record. The flag discards the body and 
 
 There is also no command to edit the content of a local record. `tubo set` changes only the genealogy (`module/core/queue/document.py:42`). In bio, hand-made content came in through `import-samplesheet`, which reads a CSV, checks it against what is known, and writes local records (`module/bio/queue/sheet.py`). Multimedia has no counterpart.
 
+### Lists are giving way to dictionaries
+
+**You said:** lists are a gray area. Sometimes you want to merge them and sometimes to replace them, and there is no way to settle that generically. So you have been slowly shifting to dictionaries indexed by a stable id, and the question goes away. A stable id can be difficult to find, but in most cases the home id is just that.
+
+The home id is available at the right moment: each source has its embedded objects expanded with their homes before it is merged (`module/core/service/knowledge.py:43`).
+
 ### Two problems in merging lists
 
 Both are in the original code, and both were **tested**:
@@ -329,7 +335,7 @@ The main departures from your design are:
 **Local**
 
 2. Do you want local finished? If so, should it always be the last source, for every kind of thing?
-3. If you enter a list by hand, say the genres of a movie, should it replace the online list or add to it? Today it could only add.
+3. One person can hold several roles in a movie, for example director and writer. In a dictionary indexed by home id, is that one entry with several roles, or is the key something more than the home id?
 4. Should a local record be able to hide an online value? The merge can't express that.
 
 **Sources and identity**
