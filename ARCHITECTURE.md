@@ -128,6 +128,14 @@ Everything has a URI, and the first letter says what kind of thing it is.
 
 One document answers to many addresses. **Tested:** the home of The Godfather answered to `/h/1`, `/h/movie/1`, `/h/movie/uuid/...`, `/h/movie/tmdb/238` and `/h/movie/imdb/tt0068646`. This is how a file named after a TMDb id, a link from iTunes and a hand-made record all arrive at the same work.
 
+### The IMDb id is the glue
+
+**You said:** the IMDb id is what ties the sources together. Everyone carries it as a secondary key.
+
+The code uses it that way. Homes of movies, people, shows, seasons and episodes can all be reached by IMDb id. TMDb is searched by it through its `find` service, and Rotten Tomatoes through `movie_alias`. A season uses the id of its show plus the season number.
+
+iTunes is the exception. Its public API returned no IMDb id for the show and season I looked up, and no iTunes address in the services takes one. **Tested** with live data: the engine found the TMDb, TVDB, IMDb and Freebase ids of Fawlty Towers by itself, but not the iTunes id.
+
 ### The home id and the umid
 
 Home ids come from a counter in MongoDB. The umid (`ontology.py:1010`) packs one into 14 hex digits: media kind (2), nibble number (1), home id (10) and a check digit (1). It goes into the file name, so a file can be identified even if everything else in the name is wrong. In bio, the nibble number is the read number of a sequencing run. In multimedia it stays 0.
