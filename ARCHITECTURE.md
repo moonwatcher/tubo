@@ -161,11 +161,15 @@ The resolver works this way. `remove` (`service.py:395`) deletes a record and th
 
 Deleting a record doesn't delete what it was made from. To pick up new data from TMDb, the `/c/` record has to go as well as the `/k/` record built on it.
 
-Three kinds of record don't come back the same:
+### Home is the root
 
-- **Home.** It is regenerated, but with a new home id and uuid. **Tested:** The Godfather went from home id 1 to 2. Umids in existing file names contain the old id, so they would no longer lead to it.
-- **Crawled files, `/m/resource/`.** The address holds only a digest of the path, so the address alone can't regenerate the record (`module/core/service/crawler.py:15`). Crawling the file again does.
-- **Local.** It comes back empty, because nothing else holds its content.
+**You said:** home is the root of the tree. It is small because it holds only the minimum needed to keep the primary key associations. Unless something went horribly wrong, there is no reason to delete one. Almost everything except home and local can be wiped, and asking for the records rebuilds it.
+
+**Tested:** a deleted home does come back, but with a new home id and uuid. The Godfather went from home id 1 to 2. Umids in existing file names contain the old id, so they would no longer lead to it.
+
+Local is the other one to keep: it comes back empty, because nothing else holds its content.
+
+Records of crawled files, `/m/resource/`, are rebuilt by crawling the file again. Their address holds only a digest of the path, so asking for the address alone isn't enough (`module/core/service/crawler.py:15`). `/m/asset/` is built from them.
 
 ## 8. Knowledge, and how local fits in
 
@@ -307,29 +311,28 @@ The main departures from your design are:
 
 **Updating**
 
-1. A dropped home comes back with a new home id. Are homes meant to be the records you never delete?
-2. When a record is deleted, should the records built from it go too, or do you delete each one yourself? The code does this only for crawled files, which drop their `/m/asset`.
+1. When a record is deleted, should the records built from it go too, or do you delete each one yourself? The code does this only for crawled files, which drop their `/m/asset`.
 
 **Local**
 
-3. Do you want local finished? If so, should it always be the last source, for every kind of thing?
-4. If you enter a list by hand, say the genres of a movie, should it replace the online list or add to it? Today it could only add.
-5. Should a local record be able to hide an online value? The merge can't express that.
+2. Do you want local finished? If so, should it always be the last source, for every kind of thing?
+3. If you enter a list by hand, say the genres of a movie, should it replace the online list or add to it? Today it could only add.
+4. Should a local record be able to hide an online value? The merge can't express that.
 
 **Sources and identity**
 
-6. iTunes comes after TMDb for movies, so it wins. Was that deliberate?
-7. What is the uuid on a home for, next to the home id?
-8. Does the nibble number mean anything in multimedia?
-9. Should a file with only a title in its name stay unidentified?
+5. iTunes comes after TMDb for movies, so it wins. Was that deliberate?
+6. What is the uuid on a home for, next to the home id?
+7. Does the nibble number mean anything in multimedia?
+8. Should a file with only a title in its name stay unidentified?
 
 **Files**
 
-10. What is a profile, in your words, and which ones did you use?
-11. Is the folder layout in section 9 still the one you want?
+9. What is a profile, in your words, and which ones did you use?
+10. Is the folder layout in section 9 still the one you want?
 
 **Workflow**
 
-12. In what order were the preset actions meant to run, and what was `prepare` for?
-13. What is the Swedish "Smart" subtitle track for, and do you still want it?
-14. Is there an older working copy of the multimedia tasks, or a dump of the old database?
+11. In what order were the preset actions meant to run, and what was `prepare` for?
+12. What is the Swedish "Smart" subtitle track for, and do you still want it?
+13. Is there an older working copy of the multimedia tasks, or a dump of the old database?
