@@ -134,7 +134,11 @@ One document answers to many addresses. **Tested:** the home of The Godfather an
 
 The code uses it that way. Homes of movies, people, shows, seasons and episodes can all be reached by IMDb id. TMDb is searched by it through its `find` service, and Rotten Tomatoes through `movie_alias`. A season uses the id of its show plus the season number.
 
-iTunes is the exception. Its public API returned no IMDb id for the show and season I looked up, and no iTunes address in the services takes one. **Tested** with live data: the engine found the TMDb, TVDB, IMDb and Freebase ids of Fawlty Towers by itself, but not the iTunes id.
+iTunes has no IMDb id to offer, so it is resolved in other ways:
+
+- **By name.** The iTunes service has search addresses for movies, shows, albums and people, such as `/c/itunes/tv/show/search`. Nothing in the code calls them by itself. **Tested** with live data: the album search works, and the movie, show and person searches come back empty. Apple's search still finds shows when asked for `tvSeason` instead of `tvShow`, and each season carries the show's id.
+- **By iTunes ids stored in the files.** The vocabulary has the mp4 atoms: `cnID` for the content, `plID` for the playlist and `atID` for the artist. In TV episodes these are the ids of the episode, its season and its show. **Tested** with a small sample: most ids tagged with the US store still lead to the right title, and none of those with no store did. No rule in the code turns them into the ids a home uses.
+- **By parent.** An episode or a track is found by its season or album id plus its number, and a season by its show id plus its number.
 
 ### The home id and the umid
 
