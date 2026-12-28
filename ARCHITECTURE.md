@@ -218,12 +218,31 @@ There is also no command to edit the content of a local record. `tubo set` chang
 
 The home id is available at the right moment: each source has its embedded objects expanded with their homes before it is merged (`module/core/service/knowledge.py:43`).
 
-### Two problems in merging lists
+### Everything is assumed correct
+
+**You said:** the fundamental principle is that all the information is correct and it is only added up. Treating some of it as wrong would need a full diff, and is a different discussion. So a local record can add and correct, but it can't remove.
+
+### Where lists are still merged
+
+This follows the knowledge branches that have more than one source, and the lists those sources fill.
+
+- **People**, in movies, shows, seasons and episodes. Cast, crew, guests and creators are joined into one `people` list, and entries with the same person id are then merged.
+- **Seasons of a show and episodes of a season.** TMDb and iTunes both supply them. Neither namespace declares `similarity`, so the same season or episode would appear twice.
+- **Pictures.** Posters, backdrops and stills are joined into one list. Nothing is matched, only added.
+- **Bio.** Lanes, pools, samples and barcodes, from the lab server and then local. All of these have `similarity` keys.
+
+Genres, keywords, companies and networks come only from TMDb today, so nothing merges them. They would be merged once local becomes a source, and they have no `similarity` either.
+
+**Tested:** merging people loses roles. I gave the original engine one person as an actor, a director and a producer of the same movie. The TMDb record had all three. The knowledge record had one entry, with the character name from the first and the occupation from the last. The director was gone.
+
+**You said:** the way to resolve this is one person record with a dictionary of roles.
+
+### Two faults in the merge itself
 
 Both are in the original code, and both were **tested**:
 
-1. **Multimedia lists don't merge.** No multimedia namespace declares `similarity`, so the same genre from two sources appears twice. If the same person appears in two cast lists the merge fails, because the multimedia archetypes lack the `single` setting that core and bio have.
-2. **Equal strings in a list crash the merge.** Two lists of plain strings that share a value recurse without end.
+1. Matching entries in `cast` or `crew` make the merge fail, because the multimedia archetypes lack the `single` setting that core and bio have. `people` comes from core and has it.
+2. Two lists of plain strings that share a value recurse without end.
 
 ## 9. Files
 
@@ -335,23 +354,22 @@ The main departures from your design are:
 **Local**
 
 2. Do you want local finished? If so, should it always be the last source, for every kind of thing?
-3. One person can hold several roles in a movie, for example director and writer. In a dictionary indexed by home id, is that one entry with several roles, or is the key something more than the home id?
-4. Should a local record be able to hide an online value? The merge can't express that.
+3. What is the key in a person's dictionary of roles? Occupation is almost enough: of 1,141 movies in the current database, 21 list someone twice with the same occupation, such as one singer voicing two characters.
 
 **Sources and identity**
 
-5. iTunes comes after TMDb for movies, so it wins. Was that deliberate?
-6. What is the uuid on a home for, next to the home id?
-7. Does the nibble number mean anything in multimedia?
-8. Should a file with only a title in its name stay unidentified?
+4. iTunes comes after TMDb for movies, so it wins. Was that deliberate?
+5. What is the uuid on a home for, next to the home id?
+6. Does the nibble number mean anything in multimedia?
+7. Should a file with only a title in its name stay unidentified?
 
 **Files**
 
-9. What is a profile, in your words, and which ones did you use?
-10. Is the folder layout in section 9 still the one you want?
+8. What is a profile, in your words, and which ones did you use?
+9. Is the folder layout in section 9 still the one you want?
 
 **Workflow**
 
-11. In what order were the preset actions meant to run, and what was `prepare` for?
-12. What is the Swedish "Smart" subtitle track for, and do you still want it?
-13. Is there an older working copy of the multimedia tasks, or a dump of the old database?
+10. In what order were the preset actions meant to run, and what was `prepare` for?
+11. What is the Swedish "Smart" subtitle track for, and do you still want it?
+12. Is there an older working copy of the multimedia tasks, or a dump of the old database?
