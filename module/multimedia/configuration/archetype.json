@@ -1106,7 +1106,7 @@
             "type": "enum"
         }, 
         "spoken languages": {
-            "namespace": "ns/knowledge/languages", 
+            "namespace": "ns/knowledge/language", 
             "plural": true, 
             "type": "object"
         }, 

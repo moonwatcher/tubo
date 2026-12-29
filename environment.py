@@ -477,6 +477,8 @@ class Configuration(object):
                         item['key'] = key
 
         for name, section in self.section.items():
+            if name in self.state and isinstance(self.state[name], dict):
+                self.apply_inheritance(name, self.state[name])
             if name in self.state and isinstance(self.state[name], dict) and 'handler' in section:
                 section['handler'](self.state[name])
 
@@ -706,6 +708,34 @@ class Configuration(object):
                     if 'unique' not in index:
                         index['unique'] = False
                     index['key'] = [ tuple(k) for k in index['key'] ]
+
+    def apply_inheritance(self, name, section):
+        # A node that declares 'extend' starts from another node in the same section
+        # and only declares what is different.
+        # This happens after the modules are merged, so the parent is complete,
+        # and before defaults are filled in, so only what was declared is inherited.
+        def override(parent, child):
+            # dictionaries are merged, everything else the child declares replaces the parent, lists included
+            for k,v in child.items():
+                if isinstance(v, dict) and isinstance(parent.get(k), dict): override(parent[k], v)
+                else: parent[k] = v
+            return parent
+
+        def resolve(key, path):
+            node = section[key]
+            if isinstance(node, dict) and 'extend' in node:
+                base = node['extend']
+                if base in path:
+                    raise ConfigurationError('{} {} extends itself'.format(name, key))
+                if section.get(base) is None:
+                    raise ConfigurationError('{} {} extends undefined {}'.format(name, key, base))
+                parent = copy.deepcopy(resolve(base, path + [ base ]))
+                del node['extend']
+                section[key] = override(parent, node)
+            return section[key]
+
+        for key in list(section.keys()):
+            resolve(key, [ key ])
 
     # recursive scans
     def merge_element(self, node, other):

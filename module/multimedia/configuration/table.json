@@ -2070,7 +2070,7 @@
                     "unique": true
                 }
             ], 
-            "namespace": "ns/knowledge/movie"
+            "namespace": "ns/tmdb/movie/people"
         }, 
         "tmdb/movie/rating": {
             "collection": "tmdb_movie_rating", 
@@ -2278,7 +2278,7 @@
                     "unique": true
                 }
             ], 
-            "namespace": "ns/knowledge/tv/episode"
+            "namespace": "ns/tmdb/tv/episode"
         }, 
         "tmdb/tv/episode/external": {
             "collection": "tmdb_tv_episode_external", 
@@ -2356,7 +2356,7 @@
                     "unique": true
                 }
             ], 
-            "namespace": "ns/knowledge/tv/episode"
+            "namespace": "ns/tmdb/tv/episode"
         }, 
         "tmdb/tv/season": {
             "collection": "tmdb_tv_season", 
@@ -2382,7 +2382,7 @@
                     "unique": true
                 }
             ], 
-            "namespace": "ns/knowledge/tv/season"
+            "namespace": "ns/tmdb/tv/season"
         }, 
         "tmdb/tv/season/external": {
             "collection": "tmdb_tv_season_external", 
@@ -2460,7 +2460,7 @@
                     "unique": true
                 }
             ], 
-            "namespace": "ns/knowledge/tv/season"
+            "namespace": "ns/tmdb/tv/season"
         }, 
         "tmdb/tv/show": {
             "collection": "tmdb_tv_show", 
@@ -2486,7 +2486,7 @@
                     "unique": true
                 }
             ], 
-            "namespace": "ns/knowledge/tv/show"
+            "namespace": "ns/tmdb/tv/show"
         }, 
         "tmdb/tv/show/external": {
             "collection": "tmdb_tv_show_external", 
@@ -2564,7 +2564,7 @@
                     "unique": true
                 }
             ], 
-            "namespace": "ns/knowledge/tv/show"
+            "namespace": "ns/tmdb/tv/show"
         }, 
         "wikipedia/movie": {
             "collection": "wikipedia_movie", 

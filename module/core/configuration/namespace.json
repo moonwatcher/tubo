@@ -57,9 +57,6 @@
             "similarity": [
                 [
                     "group id"
-                ], 
-                [
-                    "group uuid"
                 ]
             ], 
             "synonym": [
@@ -105,9 +102,6 @@
             "similarity": [
                 [
                     "person id"
-                ], 
-                [
-                    "person uuid"
                 ]
             ], 
             "synonym": [

@@ -56,8 +56,9 @@ class Ontology(dict):
             # Start by removing the concept to clean any implicit concepts
             # This also has the effect that setting a concept to None will effectively remove the concept,
             # so concepts can be assumed to not be None, but setting one to None removes it
-            if dict.__contains__(self, key):
-                self.__delitem__(key)
+            # A concept that was missing until now is also removed first,
+            # because something might have been deduced from it being missing
+            self.__delitem__(key)
 
             # Concepts set by __setitem__ are considered kernel concepts
             if value is not None:
@@ -68,11 +69,7 @@ class Ontology(dict):
     def __delitem__(self, key):
         # Even if the key is not present
         # We remove it's dependencies
-        if key in self.dependency:
-            for d in self.dependency[key]:
-                if dict.__contains__(self, d):
-                    self.__delitem__(d)
-            del self.dependency[key]
+        self._invalidate(key)
 
         # Silently ignore del for keys that are not present
         if dict.__contains__(self, key):
@@ -80,6 +77,17 @@ class Ontology(dict):
             if key in self.kernel:
                 del self.kernel[key]
             dict.__delitem__(self, key)
+
+    def _invalidate(self, key):
+        # Remove everything that was deduced by looking at key
+        for d in self.dependency.pop(key, ()):
+            # kernel concepts are known, not deduced, so they never depend on anything
+            if d not in self.kernel:
+                if dict.__contains__(self, d):
+                    dict.__delitem__(self, d)
+
+                # even if d could not be deduced, something might have been deduced from it being missing
+                self._invalidate(d)
 
     def __contains__(self, key):
         self._resolve(key)
@@ -94,6 +102,13 @@ class Ontology(dict):
             if key in self.namespace.deduction.dependency:
                 for rule in self.namespace.deduction.dependency[key]:
                     for branch in rule.branch:
+
+                        # Mark all the concepts the rule provides as depending on every concept this branch looks at
+                        # A branch that is not taken counts too, because if one of them changes it might be
+                        for condition in branch['condition']:
+                            if condition not in self.dependency:
+                                self.dependency[condition] = set()
+                            self.dependency[condition].update(rule.provide)
 
                         # Check preconditions are satisfied
                         taken = True
@@ -150,17 +165,8 @@ class Ontology(dict):
                                         parsed = match.groupdict()
                                         for synonym,raw in parsed.items():
                                             k,v = self.namespace.decode(synonym, raw)
-                                            if k is not None and v is not None:
+                                            if k is not None and v is not None and not dict.__contains__(self, k):
                                                 dict.__setitem__(self, k, v)
-
-                            # Mark all the atom the rule provides as depending on the requirements
-                            # This means removing the requirement also removes the dependent atom
-                            if 'requires' in branch:
-                                for req in branch['requires']:
-                                    if req not in self.dependency:
-                                        self.dependency[req] = copy.deepcopy(rule.provide)
-                                    else:
-                                        self.dependency[req] = self.dependency[req].union(rule.provide)
                             break
 
     @classmethod
@@ -583,7 +589,8 @@ class PrototypeSpace(Space):
         result = False
         if first and second and self.node['similarity']:
             for key in self.node['similarity']:
-                result = all([ w in first and w in second and first[w] == second[w] for w in key ])
+                # a concept that is missing from both is an equal null, but at least one must have a value
+                result = all([ first[w] == second[w] for w in key ]) and any([ first[w] is not None for w in key ])
 
                 # if one of the key sets resolves to True no need to continue
                 if result: break
@@ -883,9 +890,10 @@ class Prototype(Element):
                     taken = True
                     if self.type == 'object':
                         # merge the two elements
-                        result[i] = self.space.find(self.node['single']).merge(element, next)
+                        result[i] = self._merge_object(element, next)
                     else:
-                        result[i] = self.merge(element, next)
+                        # similar plain values are equal, so there is nothing to merge
+                        result[i] = next
 
             if not taken:
                 # the new element does not match any existing
@@ -981,6 +989,19 @@ class Rule(object):
         for branch in self.node['branch']:
             if 'requires' in branch:
                 branch['requires'] = set(branch['requires'])
+
+            # every concept the outcome of the branch depends on
+            branch['condition'] = set(branch.get('requires', ()))
+            branch['condition'].update(branch.get('equal', ()))
+            if 'match' in branch:
+                branch['condition'].add(branch['match']['property'])
+            for term in branch.get('apply', ()):
+                if 'reference' in term:
+                    branch['condition'].add(term['reference'])
+                if 'digest' in term:
+                    if isinstance(term['digest'], str): branch['condition'].add(term['digest'])
+                    else: branch['condition'].update(term['digest'])
+
             try:
                 if 'match' in branch:
                     branch['match']['pattern'] = re.compile(branch['match']['expression'], branch['match']['flags'])

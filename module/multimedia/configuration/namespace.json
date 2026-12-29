@@ -38,6 +38,11 @@
                 "rule/knowledge/simple/name/person", 
                 "rule/knowledge/simple/name/character"
             ], 
+            "similarity": [
+                [
+                    "character id"
+                ]
+            ], 
             "synonym": [
                 "keyword", 
                 "tmdb"
@@ -78,6 +83,11 @@
                 "rule/knowledge/collection/uri", 
                 "rule/knowledge/qualified/collection/uri"
             ], 
+            "similarity": [
+                [
+                    "collection id"
+                ]
+            ], 
             "synonym": [
                 "keyword", 
                 "tmdb"
@@ -117,6 +127,11 @@
                 "rule/knowledge/company/uri", 
                 "rule/knowledge/qualified/company/uri", 
                 "rule/knowledge/simple/name/company"
+            ], 
+            "similarity": [
+                [
+                    "company id"
+                ]
             ], 
             "synonym": [
                 "keyword", 
@@ -175,8 +190,23 @@
                 "itunes country id": null, 
                 "native language name": null
             }, 
+            "similarity": [
+                [
+                    "country code"
+                ]
+            ], 
             "synonym": [
                 "keyword"
+            ]
+        }, 
+        "ns/knowledge/credit/person": {
+            "extend": "ns/knowledge/person", 
+            "similarity": [
+                [
+                    "person id", 
+                    "occupation name", 
+                    "character name"
+                ]
             ]
         }, 
         "ns/knowledge/department": {
@@ -192,6 +222,11 @@
                 "rule/system/default/language", 
                 "rule/local/department/uri", 
                 "rule/local/qualified/department/uri"
+            ], 
+            "similarity": [
+                [
+                    "department id"
+                ]
             ], 
             "synonym": [
                 "keyword"
@@ -232,6 +267,11 @@
                 "rule/knowledge/genre/uri", 
                 "rule/knowledge/qualified/genre/uri", 
                 "rule/knowledge/simple/name/genre"
+            ], 
+            "similarity": [
+                [
+                    "genre id"
+                ]
             ], 
             "synonym": [
                 "keyword", 
@@ -296,6 +336,11 @@
                 "rule/local/qualified/keyword/uri", 
                 "rule/knowledge/simple/name/keyword"
             ], 
+            "similarity": [
+                [
+                    "keyword id"
+                ]
+            ], 
             "synonym": [
                 "keyword", 
                 "tmdb"
@@ -310,6 +355,11 @@
                     "tmdb": "iso_639_1"
                 }
             }, 
+            "similarity": [
+                [
+                    "language"
+                ]
+            ], 
             "synonym": [
                 "tmdb"
             ]
@@ -331,6 +381,7 @@
                     "tmdb": "budget"
                 }, 
                 "cast": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "cast"
                 }, 
                 "certifications": {
@@ -345,6 +396,7 @@
                     "tmdb": "iso_3166_1"
                 }, 
                 "crew": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "crew"
                 }, 
                 "description": {
@@ -389,7 +441,9 @@
                 "part of a collection": {
                     "tmdb": "belongs_to_collection"
                 }, 
-                "people": null, 
+                "people": {
+                    "namespace": "ns/knowledge/credit/person"
+                }, 
                 "person": null, 
                 "pictures": null, 
                 "posters": {
@@ -524,6 +578,11 @@
                 "rule/knowledge/simple/name/movie", 
                 "rule/knowledge/release/year"
             ], 
+            "similarity": [
+                [
+                    "movie id"
+                ]
+            ], 
             "synonym": [
                 "keyword", 
                 "tmdb", 
@@ -581,6 +640,11 @@
                 "rule/knowledge/qualified/music/album/uri", 
                 "rule/knowledge/simple/name/music/album", 
                 "rule/knowledge/release/year"
+            ], 
+            "similarity": [
+                [
+                    "music album id"
+                ]
             ], 
             "synonym": [
                 "keyword", 
@@ -655,6 +719,11 @@
                 "rule/knowledge/simple/name/music/track", 
                 "rule/knowledge/release/year"
             ], 
+            "similarity": [
+                [
+                    "music track id"
+                ]
+            ], 
             "synonym": [
                 "keyword", 
                 "itunes"
@@ -695,6 +764,11 @@
                 "rule/knowledge/qualified/network/uri", 
                 "rule/knowledge/simple/name/network"
             ], 
+            "similarity": [
+                [
+                    "network id"
+                ]
+            ], 
             "synonym": [
                 "keyword", 
                 "tmdb"
@@ -715,6 +789,11 @@
                 "rule/knowledge/qualified/occupation/uri", 
                 "rule/local/occupation/uri", 
                 "rule/local/qualified/occupation/uri"
+            ], 
+            "similarity": [
+                [
+                    "occupation id"
+                ]
             ], 
             "synonym": [
                 "keyword"
@@ -905,6 +984,7 @@
                 }, 
                 "backdrop url": null, 
                 "cast": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "cast"
                 }, 
                 "content advisory rating": {
@@ -917,6 +997,7 @@
                     "itunes": "country"
                 }, 
                 "crew": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "crew"
                 }, 
                 "description": {
@@ -926,6 +1007,7 @@
                     "tmdb": "season_number"
                 }, 
                 "guests": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "guest_stars"
                 }, 
                 "imdb tv episode id": {
@@ -959,7 +1041,9 @@
                     "tmdb": "overview"
                 }, 
                 "media kind": null, 
-                "people": null, 
+                "people": {
+                    "namespace": "ns/knowledge/credit/person"
+                }, 
                 "person": null, 
                 "pictures": null, 
                 "release date": {
@@ -1080,6 +1164,11 @@
                 "rule/knowledge/simple/name/tv/episode", 
                 "rule/knowledge/release/year"
             ], 
+            "similarity": [
+                [
+                    "tv episode id"
+                ]
+            ], 
             "synonym": [
                 "keyword", 
                 "itunes", 
@@ -1099,6 +1188,7 @@
                     "tmdb": "backdrops"
                 }, 
                 "cast": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "cast"
                 }, 
                 "content advisory rating": {
@@ -1111,6 +1201,7 @@
                     "itunes": "country"
                 }, 
                 "crew": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "crew"
                 }, 
                 "disc count": null, 
@@ -1118,6 +1209,7 @@
                     "tmdb": "season_number"
                 }, 
                 "guests": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "guest_stars"
                 }, 
                 "imdb tv show id": null, 
@@ -1134,7 +1226,9 @@
                     "tmdb": "overview"
                 }, 
                 "media kind": null, 
-                "people": null, 
+                "people": {
+                    "namespace": "ns/knowledge/credit/person"
+                }, 
                 "person": null, 
                 "pictures": null, 
                 "posters": {
@@ -1246,6 +1340,11 @@
                 "rule/knowledge/simple/name/tv/show", 
                 "rule/knowledge/release/year"
             ], 
+            "similarity": [
+                [
+                    "tv season id"
+                ]
+            ], 
             "synonym": [
                 "keyword", 
                 "itunes", 
@@ -1261,6 +1360,7 @@
                     "tmdb": "backdrops"
                 }, 
                 "cast": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "cast"
                 }, 
                 "content advisory rating": null, 
@@ -1268,9 +1368,11 @@
                     "itunes": "country"
                 }, 
                 "creators": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "created_by"
                 }, 
                 "crew": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "crew"
                 }, 
                 "description": {
@@ -1280,6 +1382,7 @@
                     "tmdb": "genres"
                 }, 
                 "guests": {
+                    "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "guest_stars"
                 }, 
                 "homepage": {
@@ -1298,7 +1401,9 @@
                 "networks": {
                     "tmdb": "networks"
                 }, 
-                "people": null, 
+                "people": {
+                    "namespace": "ns/knowledge/credit/person"
+                }, 
                 "person": null, 
                 "pictures": null, 
                 "posters": {
@@ -1444,6 +1549,11 @@
                 "rule/knowledge/qualified/tv/show/uri", 
                 "rule/knowledge/simple/name/tv/show", 
                 "rule/knowledge/release/year"
+            ], 
+            "similarity": [
+                [
+                    "tv show id"
+                ]
             ], 
             "synonym": [
                 "keyword", 
@@ -2877,6 +2987,123 @@
                 "target frame rate": null, 
                 "time shift": null
             }
+        }, 
+        "ns/tmdb/credit/person": {
+            "extend": "ns/knowledge/person", 
+            "similarity": [
+                [
+                    "tmdb person id", 
+                    "occupation name", 
+                    "character name"
+                ]
+            ]
+        }, 
+        "ns/tmdb/movie/people": {
+            "default": {
+                "tmdb": null
+            }, 
+            "element": {
+                "cast": {
+                    "namespace": "ns/tmdb/credit/person", 
+                    "tmdb": "cast"
+                }, 
+                "crew": {
+                    "namespace": "ns/tmdb/credit/person", 
+                    "tmdb": "crew"
+                }, 
+                "people": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "tmdb movie id": {
+                    "tmdb": "id"
+                }
+            }, 
+            "normalize": [
+                {
+                    "action": "complement", 
+                    "element": "cast", 
+                    "extension": {
+                        "department name": "Acting", 
+                        "occupation name": "Actor"
+                    }
+                }, 
+                {
+                    "action": "coalesce", 
+                    "source": [
+                        "cast", 
+                        "crew"
+                    ], 
+                    "target": "people"
+                }, 
+                {
+                    "action": "complement", 
+                    "element": "people", 
+                    "extension": {
+                        "media kind": 100
+                    }
+                }
+            ], 
+            "rule": [], 
+            "synonym": [
+                "tmdb"
+            ]
+        }, 
+        "ns/tmdb/tv/episode": {
+            "element": {
+                "cast": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "crew": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "guests": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "people": {
+                    "namespace": "ns/tmdb/credit/person"
+                }
+            }, 
+            "extend": "ns/knowledge/tv/episode"
+        }, 
+        "ns/tmdb/tv/season": {
+            "element": {
+                "cast": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "crew": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "guests": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "people": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "tv episodes": {
+                    "namespace": "ns/tmdb/tv/episode"
+                }
+            }, 
+            "extend": "ns/knowledge/tv/season"
+        }, 
+        "ns/tmdb/tv/show": {
+            "element": {
+                "cast": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "creators": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "crew": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "guests": {
+                    "namespace": "ns/tmdb/credit/person"
+                }, 
+                "people": {
+                    "namespace": "ns/tmdb/credit/person"
+                }
+            }, 
+            "extend": "ns/knowledge/tv/show"
         }
     }
 }
