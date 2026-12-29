@@ -39,12 +39,20 @@ class KnowledgeBaseHandler(ResourceHandler):
                 })
             }
             for source in query.sources:
-                self.expand_home(source, query.context)
+                self.expand_home(source, query.context, dict(query.genealogy).get('language'))
                 entry['record'].body.overlay(source)
             self.expand_knowledge(entry['record'].body, query.context)
             query.add_entry(entry)
 
-    def expand_home(self, document, context):
+    def expand_home(self, document, context, language=None):
+        def expand(o):
+            # what is embedded in a document is in the language of the document, not in the default one
+            if (language is not None and
+                'rule/system/default/language' in o.namespace.node['rule'] and
+                not dict.__contains__(o, 'language')):
+                o['language'] = language
+            self.env.expand_home(o)
+
         def discover(discovered, o):
             for k,v in o.items():
                 prototype = o.namespace.find(k)
@@ -58,10 +66,10 @@ class KnowledgeBaseHandler(ResourceHandler):
                 node = discovered.pop(0)
                 if node['prototype'].plural:
                     for o in node['ontology']:
-                        self.env.expand_home(o)
+                        expand(o)
                         discover(discovered, o)
                 else:
-                    self.env.expand_home(node['ontology'])
+                    expand(node['ontology'])
                     discover(discovered, node['ontology'])
 
     def expand_knowledge(self, document, context):

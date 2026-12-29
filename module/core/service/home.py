@@ -34,4 +34,6 @@ class HomeHandler(ResourceHandler):
                     }
                 })
             }
+            # A language is only borrowed to ask a source. A home is the same in all of them.
+            del entry['record'].genealogy['language']
             query.add_entry(entry)

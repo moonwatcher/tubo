@@ -45,5 +45,39 @@ class DocumentTask(Task):
             self.env.resolver.save(self.document)
             self.document = self.env.resolver.resolve(self.uri, self.ontology['genealogy'])
 
+        if self.ontology['body path']:
+            self.correct(self.read(self.ontology['body path']))
+
+    def read(self, path):
+        try:
+            with open(path, 'r', encoding='utf8') as f:
+                content = json.load(f)
+        except (OSError, ValueError) as e:
+            raise InvalidResourceError('could not read {} because {}'.format(path, e))
+
+        # accept a whole document, as printed by get, or just its body
+        if isinstance(content, dict) and 'head' in content: content = content.get('body')
+        if not isinstance(content, dict):
+            raise InvalidResourceError('{} does not hold a JSON object'.format(path))
+        return content
+
+    def correct(self, content):
+        # Knowledge is never edited, it is only made. What is written by hand goes to the local document,
+        # and that has only the corrections: the new ones replace the ones that were there.
+        document = self.env.resolver.correction(self.document)
+        if document is None:
+            raise InvalidResourceError('{} has no local document to hold corrections'.format(self.uri))
+
+        namespace = self.env.resolver.find(document.canonical)['namespace']
+        unknown = sorted([ k for k in content if k not in self.env.namespace[namespace].element ])
+        if unknown:
+            raise InvalidResourceError('{} does not have {}'.format(namespace, ', '.join(unknown)))
+
+        body = Ontology(self.env, namespace)
+        body.interpret(content)
+        document['body'] = body
+        self.env.resolver.save(document)
+        self.document = document
+
     def drop(self):
         self.env.resolver.remove(self.uri)

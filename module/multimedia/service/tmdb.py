@@ -28,7 +28,7 @@ class TMDbHandler(ResourceHandler):
                     })
                 }
                 entry['record'].body.interpret(source, self.name)
-                entry['record'].genealogy.absorb(entry['record'].body, query.index)
+                entry['record'].genealogy.absorb(entry['record'].body, query.identity)
                 query.add_entry(entry)
 
             elif query.style == 'discover':
@@ -48,7 +48,7 @@ class TMDbHandler(ResourceHandler):
                                     })
                                 }
                                 entry['record'].body.interpret(element, self.name)
-                                entry['record'].genealogy.absorb(entry['record'].body, query.index)
+                                entry['record'].genealogy.absorb(entry['record'].body, query.identity)
                                 query.add_entry(entry)
 
     def resolve_media_kind(self, query, document):

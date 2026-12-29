@@ -202,6 +202,10 @@
         "local": {
             "branch": {
                 "service/document/local/group": {
+                    "dependency": [
+                        "/k/group/{group id}"
+                    ], 
+                    "home": "/h/group/uuid/{group uuid}", 
                     "index": [
                         "group uuid", 
                         "group handle"
@@ -243,6 +247,10 @@
                     "table": "local/group/people"
                 }, 
                 "service/document/local/person": {
+                    "dependency": [
+                        "/k/person/{person id}"
+                    ], 
+                    "home": "/h/person/uuid/{person uuid}", 
                     "index": [
                         "person uuid", 
                         "person handle"
@@ -287,7 +295,8 @@
             "implementation": {
                 "class": "module.core.service.local.LocalHandler"
             }, 
-            "match": "^/c/local/.*$"
+            "match": "^/c/local/.*$", 
+            "protected": true
         }, 
         "medium": {
             "branch": {

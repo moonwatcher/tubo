@@ -28,6 +28,9 @@
         "blocking": {
             "type": "boolean"
         }, 
+        "body path": {
+            "type": "string"
+        }, 
         "canonic basename": {
             "type": "string"
         }, 

@@ -154,6 +154,17 @@
                         "metavar": "PATTERN"
                     }
                 }, 
+                "body path": {
+                    "flag": [
+                        "-f", 
+                        "--file"
+                    ], 
+                    "parameter": {
+                        "dest": "body path", 
+                        "help": "JSON file with the values to correct, and nothing else", 
+                        "metavar": "PATH"
+                    }
+                }, 
                 "genealogy": {
                     "flag": [
                         "-g", 
@@ -431,10 +442,11 @@
                     {
                         "argument": [
                             "uris", 
-                            "genealogy"
+                            "genealogy", 
+                            "body path"
                         ], 
                         "instruction": {
-                            "help": "set values on document ontology", 
+                            "help": "correct a document, or give it another id", 
                             "name": "set"
                         }
                     }, 
@@ -577,6 +589,17 @@
                         "dest": "filter", 
                         "help": "filter files matching PATTERN", 
                         "metavar": "PATTERN"
+                    }
+                }, 
+                "body path": {
+                    "flag": [
+                        "-f", 
+                        "--file"
+                    ], 
+                    "parameter": {
+                        "dest": "body path", 
+                        "help": "JSON file with the values to correct, and nothing else", 
+                        "metavar": "PATH"
                     }
                 }, 
                 "genealogy": {
@@ -888,10 +911,11 @@
                     {
                         "argument": [
                             "uris", 
-                            "genealogy"
+                            "genealogy", 
+                            "body path"
                         ], 
                         "instruction": {
-                            "help": "set values on document ontology", 
+                            "help": "correct a document, or give it another id", 
                             "name": "set"
                         }
                     }, 

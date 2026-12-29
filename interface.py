@@ -60,4 +60,6 @@ class CommandLineParser(object):
             if 'scan path' in instruction and instruction['scan path']:
                 for index, path in enumerate(instruction['scan path']):
                     instruction['scan path'][index] = os.path.abspath(os.path.expanduser(os.path.expandvars(path)))
+            if 'body path' in instruction:
+                instruction['body path'] = os.path.abspath(os.path.expanduser(os.path.expandvars(instruction['body path'])))
             return instruction

@@ -8,6 +8,21 @@ class LocalHandler(ResourceHandler):
     def __init__(self, resolver, node):
         ResourceHandler.__init__(self, resolver, node)
 
+    def save(self, node):
+        # An outside id kept in a local document also belongs to the home it corrects.
+        # The home goes first, it refuses an id that another home already has.
+        branch = self.find(node['head']['canonical'])
+        if branch is not None and 'home' in branch:
+            try:
+                home = self.resolver.locate(branch['home'].format(**dict(node['head']['genealogy'])))
+            except KeyError: pass
+            else:
+                if home is not None:
+                    known = dict(home.genealogy)
+                    home.genealogy.overlay(node['head']['genealogy'])
+                    if dict(home.genealogy) != known: self.resolver.save(home)
+        ResourceHandler.save(self, node)
+
     def fetch(self, query):
         o = Ontology(self.env, query.branch['namespace'])
         # potentially decide eligibility 

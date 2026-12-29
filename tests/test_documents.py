@@ -1,0 +1,165 @@
+# -*- coding: utf-8 -*-
+"""
+Corrections, deletion and languages, on a real MongoDB with made up sources.
+
+Needs a MongoDB it can create a database in, and drops that database when done:
+    TUBO_TEST_MONGODB=localhost python3 tests/test_documents.py
+"""
+
+import os
+import sys
+import json
+import shutil
+import logging
+import tempfile
+import unittest
+
+from io import BytesIO
+from urllib.parse import urlparse
+
+# appended, not inserted: the project must not hide modules python itself needs
+sys.path.append(os.environ.get('TUBO_SOURCE') or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+DATABASE = 'tubo_automatic_test'
+MONGODB = os.environ.get('TUBO_TEST_MONGODB')
+if not MONGODB:
+    raise unittest.SkipTest('TUBO_TEST_MONGODB does not name a MongoDB host')
+
+def movie(language, title):
+    return { 'id': 33, 'imdb_id': 'tt0105695', 'title': title, 'tagline': 'tag in ' + language, 'release_date': '1992-08-07' }
+
+ANSWER = {
+    '3/movie/33?language=en': movie('en', 'Unforgiven'),
+    '3/movie/33?language=he': movie('he', 'בלתי נסלח'),
+    '3/movie/33/external_ids?': { 'id': 33, 'imdb_id': 'tt0105695', 'wikidata_id': 'Q104123' },
+    '3/movie/1?language=en': dict(movie('en', 'First'), id=1, imdb_id='tt1', belongs_to_collection={ 'id': 7, 'name': 'Both' }),
+    '3/movie/2?language=en': dict(movie('en', 'Second'), id=2, imdb_id='tt2', belongs_to_collection={ 'id': 7, 'name': 'Both' }),
+    '3/collection/7?language=en': { 'id': 7, 'name': 'Both', 'parts': [ { 'id': 1, 'title': 'First' }, { 'id': 2, 'title': 'Second' } ] },
+    '3/movie/33/images?': { 'id': 33, 'posters': [ { 'file_path': '/a.jpg', 'width': 10, 'height': 15, 'iso_639_1': 'en' } ] },
+}
+
+class Documents(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.home = tempfile.mkdtemp()
+        with open(os.path.join(cls.home, 'setting.json'), 'w') as f:
+            json.dump({
+                'system': { 'repository': 'test', 'host': 'test', 'language': 'en' },
+                'repository': { 'test': { 'mongodb': { 'host': MONGODB, 'database': DATABASE } } }
+            }, f)
+        os.environ['TUBO_HOME'] = cls.home
+        logging.disable(logging.ERROR)
+
+        import service
+        from environment import Environment
+        def answer(request):
+            url = request.full_url
+            # the key and the order of the parameters don't matter
+            parsed = urlparse(url)
+            parameter = '&'.join(sorted([ p for p in parsed.query.split('&') if not p.startswith('api_key') ]))
+            address = '{}?{}'.format(parsed.path[1:], parameter)
+            if address in ANSWER:
+                return BytesIO(json.dumps(ANSWER[address]).encode('utf8'))
+            raise service.URLError('nothing at {}'.format(url))
+        cls.original, service.urlopen = service.urlopen, answer
+        cls.env = Environment()
+        cls.env.ignite({ 'action': 'get' })
+        logging.disable(logging.CRITICAL)
+        cls.resolver = cls.env.resolver
+
+    @classmethod
+    def tearDownClass(cls):
+        import service
+        service.urlopen = cls.original
+        cls.env.repository.connection.drop_database(DATABASE)
+        cls.env.close()
+        shutil.rmtree(cls.home)
+        logging.disable(logging.NOTSET)
+
+    def setUp(self):
+        self.env.repository.connection.drop_database(DATABASE)
+        self.movie = self.resolver.resolve('/h/movie/tmdb/33')
+        self.english = '/k/en/movie/{}'.format(self.movie.genealogy['movie id'])
+        self.hebrew = '/k/he/movie/{}'.format(self.movie.genealogy['movie id'])
+        self.local = '/c/local/movie/{}'.format(self.movie.genealogy['movie uuid'])
+
+    def exists(self, uri):
+        return self.resolver.locate(uri) is not None
+
+    def title(self, uri):
+        return self.resolver.resolve(uri).body['movie title']
+
+    def correct(self, **body):
+        from ontology import Ontology
+        local = self.resolver.correction(self.resolver.resolve(self.english))
+        self.assertEqual(local.canonical, self.local)
+        local['body'] = Ontology(self.env, 'ns/knowledge/movie', dict([ (k.replace('_', ' '), v) for k,v in body.items() ]))
+        self.resolver.save(local)
+
+    def test_a_movie_and_its_collection_do_not_expand_each_other_forever(self):
+        home = self.resolver.resolve('/h/movie/tmdb/1')
+        collection = self.resolver.resolve('/k/en/movie/{}'.format(home.genealogy['movie id'])).body['part of a collection']
+        self.assertEqual((collection['collection name'], collection['movies']), ('Both', None))
+        document = self.resolver.resolve('/k/en/collection/{}'.format(collection['collection id']))
+        self.assertEqual([ m['tagline'] for m in document.body['movies'] ], ['tag in en', 'tag in en'])
+
+    def test_a_correction_is_the_last_word_and_the_rest_stays(self):
+        self.correct(movie_title='Mine')
+        document = self.resolver.resolve(self.english)
+        self.assertEqual((document.body['movie title'], document.body['tagline']), ('Mine', 'tag in en'))
+
+    def test_saving_a_correction_drops_the_knowledge(self):
+        self.resolver.resolve(self.english)
+        self.resolver.resolve(self.hebrew)
+        self.correct(movie_title='Mine')
+        self.assertEqual((self.exists(self.english), self.exists(self.hebrew)), (False, False))
+
+    def test_a_deleted_correction_is_withdrawn(self):
+        self.correct(movie_title='Mine')
+        self.resolver.remove(self.local)
+        self.assertEqual(self.title(self.english), 'Unforgiven')
+
+    def test_deleting_a_source_drops_what_was_made_from_it_and_never_the_home(self):
+        self.resolver.resolve(self.english)
+        self.resolver.remove('/c/en/tmdb/movie/33')
+        self.assertFalse(self.exists(self.english))
+        self.assertTrue(self.exists(self.movie.canonical))
+        self.assertTrue(self.exists(self.local))
+
+    def test_a_language_is_only_dropped_by_its_own_source(self):
+        self.resolver.resolve(self.english)
+        self.resolver.resolve(self.hebrew)
+        self.resolver.remove('/c/he/tmdb/movie/33')
+        self.assertEqual((self.exists(self.english), self.exists(self.hebrew)), (True, False))
+
+    def test_a_source_without_a_language_drops_them_all(self):
+        self.resolver.resolve(self.english)
+        self.resolver.resolve(self.hebrew)
+        self.resolver.remove('/c/tmdb/movie/33/image')
+        self.assertEqual((self.exists(self.english), self.exists(self.hebrew)), (False, False))
+
+    def test_a_language_does_not_overwrite_another(self):
+        self.assertEqual(self.title(self.english), 'Unforgiven')
+        self.assertEqual(self.title(self.hebrew), 'בלתי נסלח')
+        self.assertEqual(self.resolver.locate('/c/en/tmdb/movie/33').body['movie title'], 'Unforgiven')
+
+    def test_a_home_has_no_language(self):
+        self.assertNotIn('language', dict(self.movie.genealogy))
+
+    def test_an_id_in_a_local_document_reaches_the_home(self):
+        self.resolver.resolve(self.english)
+        local = self.resolver.resolve(self.local)
+        local.genealogy['itunes movie id'] = 5
+        self.resolver.save(local)
+        self.assertEqual(self.resolver.locate('/h/movie/itunes/5').canonical, self.movie.canonical)
+        self.assertFalse(self.exists(self.english))
+
+    def test_a_refresh_keeps_a_correction(self):
+        from datetime import datetime, timedelta
+        self.correct(movie_title='Mine')
+        context = { 'task execution': { 'started': datetime.utcnow() + timedelta(days=1), 'task': { 'sync': True } } }
+        self.resolver.resolve(self.local, None, context)
+        self.assertEqual(self.resolver.locate(self.local).body['movie title'], 'Mine')
+
+if __name__ == '__main__':
+    unittest.main()

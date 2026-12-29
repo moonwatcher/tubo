@@ -521,6 +521,18 @@ class Configuration(object):
             if service is not None and service.get('branch'):
                 branch_name.update(service['branch'].keys())
 
+        def canonical(branch):
+            return set([ r['format'] for r in branch.get('resolvable') or () if r.get('canonical') ])
+
+        # which branch declares every address
+        declared = {}
+        for service in self.state['service'].values():
+            if service is not None:
+                for name, branch in (service.get('branch') or {}).items():
+                    if branch is not None:
+                        for resolvable in branch.get('resolvable') or ():
+                            declared.setdefault(resolvable['format'], []).append((name, branch))
+
         def concepts(template):
             # directors[0] refers to the concept directors
             return set([ re.split(r'[.\[]', e[1])[0] for e in Formatter().parse(template) if e[1] ])
@@ -597,6 +609,10 @@ class Configuration(object):
                     check_address(template, name)
                 for source in branch.get('aggregate') or ():
                     check_address(source['uri'], name)
+                    for other, dependent in declared.get(source['uri'], ()):
+                        if not canonical(branch) & set(dependent.get('dependency') or ()):
+                            self.log.warning('%s is made from %s that does not drop it when it changes', name, other)
+                if branch.get('home') is not None: check_address(branch['home'], name)
                 for resolvable in branch.get('resolvable') or ():
                     check_address(resolvable['format'], name)
 

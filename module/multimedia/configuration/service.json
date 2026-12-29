@@ -6,6 +6,9 @@
                     "collect": [
                         "/c/local/collection/{collection uuid}"
                     ], 
+                    "dependency": [
+                        "/k/{language}/collection/{collection id}"
+                    ], 
                     "index": [
                         "collection id", 
                         "collection uuid", 
@@ -48,6 +51,10 @@
                 "service/home/company": {
                     "collect": [
                         "/c/local/company/{company uuid}"
+                    ], 
+                    "dependency": [
+                        "/k/{language}/company/{company id}", 
+                        "/k/company/{company id}/credit"
                     ], 
                     "index": [
                         "company id", 
@@ -94,6 +101,7 @@
                     "collect": [
                         "/c/local/department/{department uuid}"
                     ], 
+                    "dependency": [], 
                     "index": [
                         "department id", 
                         "department uuid", 
@@ -131,6 +139,7 @@
                     "collect": [
                         "/c/local/genre/{genre uuid}"
                     ], 
+                    "dependency": [], 
                     "index": [
                         "genre id", 
                         "genre uuid", 
@@ -244,6 +253,16 @@
                         "/c/rottentomatoes/movie/imdb/{imdb movie id}", 
                         "/c/local/movie/{movie uuid}"
                     ], 
+                    "dependency": [
+                        "/k/{language}/movie/{movie id}", 
+                        "/k/movie/{movie id}/alternative", 
+                        "/k/movie/{movie id}/clip", 
+                        "/k/movie/{movie id}/image", 
+                        "/k/movie/{movie id}/keyword", 
+                        "/k/movie/{movie id}/people", 
+                        "/k/movie/{movie id}/rating", 
+                        "/k/movie/{movie id}/translation"
+                    ], 
                     "index": [
                         "movie id", 
                         "movie uuid", 
@@ -335,6 +354,10 @@
                     "collect": [
                         "/c/local/music/album/{music album uuid}"
                     ], 
+                    "dependency": [
+                        "/k/{language}/music/album/{music album id}", 
+                        "/k/music/album/{music album id}/image"
+                    ], 
                     "index": [
                         "music album id", 
                         "music album uuid", 
@@ -394,6 +417,9 @@
                         "/h/music/album/{music album id}", 
                         "/h/music/album/itunes/{itunes music album id}", 
                         "/c/local/music/track/{music track uuid}"
+                    ], 
+                    "dependency": [
+                        "/k/{language}/music/track/{music track id}"
                     ], 
                     "index": [
                         "music album id", 
@@ -475,6 +501,9 @@
                     "collect": [
                         "/c/local/network/{network uuid}"
                     ], 
+                    "dependency": [
+                        "/k/network/{network id}"
+                    ], 
                     "index": [
                         "network id", 
                         "network uuid", 
@@ -520,6 +549,7 @@
                     "collect": [
                         "/c/local/occupation/{occupation uuid}"
                     ], 
+                    "dependency": [], 
                     "index": [
                         "occupation id", 
                         "occupation uuid", 
@@ -556,6 +586,11 @@
                 "service/home/person": {
                     "collect": [
                         "/c/tmdb/person/{tmdb person id}"
+                    ], 
+                    "dependency": [
+                        "/k/person/{person id}", 
+                        "/k/person/{person id}/credit", 
+                        "/k/person/{person id}/image"
                     ], 
                     "index": [
                         "tmdb person id", 
@@ -610,6 +645,11 @@
                         "/h/tv/season/itunes/{itunes tv show id}/{disc number}", 
                         "/h/tv/season/itunes/{itunes tv season id}", 
                         "/c/local/tv/episode/{tv episode uuid}"
+                    ], 
+                    "dependency": [
+                        "/k/{language}/tv/episode/{tv episode id}", 
+                        "/k/tv/episode/{tv episode id}/image", 
+                        "/k/tv/episode/{tv episode id}/people"
                     ], 
                     "index": [
                         "media kind", 
@@ -774,6 +814,11 @@
                         "/h/tv/show/itunes/{itunes tv show id}", 
                         "/c/local/tv/season/{tv season uuid}"
                     ], 
+                    "dependency": [
+                        "/k/{language}/tv/season/{tv season id}", 
+                        "/k/tv/season/{tv season id}/image", 
+                        "/k/tv/season/{tv season id}/people"
+                    ], 
                     "index": [
                         "tv show id", 
                         "tv show uuid", 
@@ -882,6 +927,11 @@
                 "service/home/tv/show": {
                     "collect": [
                         "/c/local/tv/show/{tv show uuid}"
+                    ], 
+                    "dependency": [
+                        "/k/{language}/tv/show/{tv show id}", 
+                        "/k/tv/show/{tv show id}/image", 
+                        "/k/tv/show/{tv show id}/people"
                     ], 
                     "index": [
                         "tv show id", 
@@ -1386,6 +1436,10 @@
                     "table": "itunes/genre"
                 }, 
                 "service/document/itunes/movie": {
+                    "dependency": [
+                        "/k/{language}/movie/{movie id}"
+                    ], 
+                    "home": "/h/movie/itunes/{itunes movie id}", 
                     "index": [
                         "itunes movie id", 
                         "movie title", 
@@ -1422,6 +1476,10 @@
                     "table": "itunes/movie"
                 }, 
                 "service/document/itunes/music/album": {
+                    "dependency": [
+                        "/k/{language}/music/album/{music album id}"
+                    ], 
+                    "home": "/h/music/album/itunes/{itunes music album id}", 
                     "index": [
                         "itunes music album id", 
                         "music album name", 
@@ -1457,6 +1515,10 @@
                     "table": "itunes/music/album"
                 }, 
                 "service/document/itunes/music/album/tracks": {
+                    "dependency": [
+                        "/k/{language}/music/album/{music album id}"
+                    ], 
+                    "home": "/h/music/album/itunes/{itunes music album id}", 
                     "index": [
                         "itunes music album id", 
                         "music album name", 
@@ -1491,6 +1553,10 @@
                     "table": "itunes/music/album/tracks"
                 }, 
                 "service/document/itunes/music/track": {
+                    "dependency": [
+                        "/k/{language}/music/track/{music track id}"
+                    ], 
+                    "home": "/h/music/track/itunes/{itunes music track id}", 
                     "index": [
                         "itunes music track id", 
                         "itunes music album id", 
@@ -1548,6 +1614,10 @@
                     "table": "itunes/music/track"
                 }, 
                 "service/document/itunes/person": {
+                    "dependency": [
+                        "/k/person/{person id}"
+                    ], 
+                    "home": "/h/person/itunes/{itunes person id}", 
                     "index": [
                         "itunes person id", 
                         "person name", 
@@ -1589,6 +1659,10 @@
                     "table": "itunes/person"
                 }, 
                 "service/document/itunes/tv/episode": {
+                    "dependency": [
+                        "/k/{language}/tv/episode/{tv episode id}"
+                    ], 
+                    "home": "/h/tv/episode/itunes/{itunes tv episode id}", 
                     "index": [
                         "itunes tv show id", 
                         "itunes tv season id", 
@@ -1664,6 +1738,10 @@
                     "table": "itunes/tv/episode"
                 }, 
                 "service/document/itunes/tv/season": {
+                    "dependency": [
+                        "/k/{language}/tv/season/{tv season id}"
+                    ], 
+                    "home": "/h/tv/season/itunes/{itunes tv season id}", 
                     "index": [
                         "itunes tv show id", 
                         "itunes tv season id", 
@@ -1718,6 +1796,10 @@
                     "table": "itunes/tv/season"
                 }, 
                 "service/document/itunes/tv/season/episodes": {
+                    "dependency": [
+                        "/k/{language}/tv/season/{tv season id}"
+                    ], 
+                    "home": "/h/tv/season/itunes/{itunes tv season id}", 
                     "index": [
                         "itunes tv show id", 
                         "itunes tv season id", 
@@ -1754,6 +1836,10 @@
                     "table": "itunes/tv/season/episodes"
                 }, 
                 "service/document/itunes/tv/show": {
+                    "dependency": [
+                        "/k/{language}/tv/show/{tv show id}"
+                    ], 
+                    "home": "/h/tv/show/itunes/{itunes tv show id}", 
                     "index": [
                         "itunes tv show id", 
                         "tv show name", 
@@ -1789,6 +1875,10 @@
                     "table": "itunes/tv/show"
                 }, 
                 "service/document/itunes/tv/show/seasons": {
+                    "dependency": [
+                        "/k/{language}/tv/show/{tv show id}"
+                    ], 
+                    "home": "/h/tv/show/itunes/{itunes tv show id}", 
                     "index": [
                         "itunes tv show id", 
                         "tv show name", 
@@ -1835,6 +1925,9 @@
                     "aggregate": [
                         {
                             "uri": "/c/{language}/tmdb/collection/{tmdb collection id}"
+                        }, 
+                        {
+                            "uri": "/c/local/collection/{collection uuid}"
                         }
                     ], 
                     "collect": [
@@ -1843,7 +1936,8 @@
                     "index": [
                         "collection id", 
                         "tmdb collection id", 
-                        "language"
+                        "language", 
+                        "collection uuid"
                     ], 
                     "match": [
                         {
@@ -1863,6 +1957,9 @@
                     "aggregate": [
                         {
                             "uri": "/c/{language}/tmdb/company/{tmdb company id}"
+                        }, 
+                        {
+                            "uri": "/c/local/company/{company uuid}"
                         }
                     ], 
                     "collect": [
@@ -1871,7 +1968,8 @@
                     "index": [
                         "company id", 
                         "tmdb company id", 
-                        "language"
+                        "language", 
+                        "company uuid"
                     ], 
                     "match": [
                         {
@@ -1983,6 +2081,9 @@
                         }, 
                         {
                             "uri": "/k/movie/{movie id}/image"
+                        }, 
+                        {
+                            "uri": "/c/local/movie/{movie uuid}"
                         }
                     ], 
                     "collect": [
@@ -1995,7 +2096,8 @@
                         "tmdb movie id", 
                         "imdb movie id", 
                         "rottentomatoes movie id", 
-                        "itunes movie id"
+                        "itunes movie id", 
+                        "movie uuid"
                     ], 
                     "match": [
                         {
@@ -2081,6 +2183,9 @@
                     "collect": [
                         "/h/movie/{movie id}"
                     ], 
+                    "dependency": [
+                        "/k/{language}/movie/{movie id}"
+                    ], 
                     "index": [
                         "movie id", 
                         "media kind", 
@@ -2112,6 +2217,9 @@
                     "collect": [
                         "/h/movie/{movie id}"
                     ], 
+                    "dependency": [
+                        "/k/{language}/movie/{movie id}"
+                    ], 
                     "index": [
                         "movie id", 
                         "media kind", 
@@ -2141,6 +2249,9 @@
                     ], 
                     "collect": [
                         "/h/movie/{movie id}"
+                    ], 
+                    "dependency": [
+                        "/k/{language}/movie/{movie id}"
                     ], 
                     "index": [
                         "movie id", 
@@ -2236,6 +2347,9 @@
                         }, 
                         {
                             "uri": "/c/itunes/music/album/{itunes music album id}/tracks"
+                        }, 
+                        {
+                            "uri": "/c/local/music/album/{music album uuid}"
                         }
                     ], 
                     "collect": [
@@ -2289,6 +2403,9 @@
                     "aggregate": [
                         {
                             "uri": "/c/itunes/music/track/{itunes music track id}"
+                        }, 
+                        {
+                            "uri": "/c/local/music/track/{music track uuid}"
                         }
                     ], 
                     "collect": [
@@ -2303,7 +2420,8 @@
                         "itunes music album id", 
                         "itunes music track id", 
                         "media kind", 
-                        "language"
+                        "language", 
+                        "music track uuid"
                     ], 
                     "match": [
                         {
@@ -2330,6 +2448,9 @@
                     "aggregate": [
                         {
                             "uri": "/c/tmdb/network/{tmdb network id}"
+                        }, 
+                        {
+                            "uri": "/c/local/network/{network uuid}"
                         }
                     ], 
                     "collect": [
@@ -2337,7 +2458,8 @@
                     ], 
                     "index": [
                         "network id", 
-                        "tmdb network id"
+                        "tmdb network id", 
+                        "network uuid"
                     ], 
                     "match": [
                         {
@@ -2463,6 +2585,9 @@
                         }, 
                         {
                             "uri": "/c/itunes/tv/episode/{itunes tv episode id}"
+                        }, 
+                        {
+                            "uri": "/c/local/tv/episode/{tv episode uuid}"
                         }
                     ], 
                     "collect": [
@@ -2481,7 +2606,8 @@
                         "disc number", 
                         "track number", 
                         "media kind", 
-                        "language"
+                        "language", 
+                        "tv episode uuid"
                     ], 
                     "match": [
                         {
@@ -2623,6 +2749,9 @@
                         }, 
                         {
                             "uri": "/c/itunes/tv/season/{itunes tv season id}/episodes"
+                        }, 
+                        {
+                            "uri": "/c/local/tv/season/{tv season uuid}"
                         }
                     ], 
                     "collect": [
@@ -2759,6 +2888,9 @@
                         }, 
                         {
                             "uri": "/c/itunes/tv/show/{itunes tv show id}/seasons"
+                        }, 
+                        {
+                            "uri": "/c/local/tv/show/{tv show uuid}"
                         }
                     ], 
                     "collect": [
@@ -2851,6 +2983,10 @@
         "local": {
             "branch": {
                 "service/document/local/collection": {
+                    "dependency": [
+                        "/k/{language}/collection/{collection id}"
+                    ], 
+                    "home": "/h/collection/uuid/{collection uuid}", 
                     "index": [
                         "collection uuid"
                     ], 
@@ -2868,6 +3004,10 @@
                     "table": "local/collection"
                 }, 
                 "service/document/local/company": {
+                    "dependency": [
+                        "/k/{language}/company/{company id}"
+                    ], 
+                    "home": "/h/company/uuid/{company uuid}", 
                     "index": [
                         "company uuid"
                     ], 
@@ -2885,6 +3025,7 @@
                     "table": "local/company"
                 }, 
                 "service/document/local/department": {
+                    "home": "/h/department/uuid/{department uuid}", 
                     "index": [
                         "department uuid"
                     ], 
@@ -2902,6 +3043,7 @@
                     "table": "local/department"
                 }, 
                 "service/document/local/genre": {
+                    "home": "/h/genre/uuid/{genre uuid}", 
                     "index": [
                         "genre uuid"
                     ], 
@@ -2919,6 +3061,7 @@
                     "table": "local/genre"
                 }, 
                 "service/document/local/keyword": {
+                    "home": "/h/keyword/uuid/{keyword uuid}", 
                     "index": [
                         "keyword uuid"
                     ], 
@@ -2936,6 +3079,10 @@
                     "table": "local/keyword"
                 }, 
                 "service/document/local/movie": {
+                    "dependency": [
+                        "/k/{language}/movie/{movie id}"
+                    ], 
+                    "home": "/h/movie/uuid/{movie uuid}", 
                     "index": [
                         "movie uuid"
                     ], 
@@ -2953,6 +3100,10 @@
                     "table": "local/movie"
                 }, 
                 "service/document/local/music/album": {
+                    "dependency": [
+                        "/k/{language}/music/album/{music album id}"
+                    ], 
+                    "home": "/h/music/album/uuid/{music album uuid}", 
                     "index": [
                         "music album uuid"
                     ], 
@@ -2970,6 +3121,10 @@
                     "table": "local/music/album"
                 }, 
                 "service/document/local/music/track": {
+                    "dependency": [
+                        "/k/{language}/music/track/{music track id}"
+                    ], 
+                    "home": "/h/music/track/uuid/{music track uuid}", 
                     "index": [
                         "music album uuid", 
                         "music track uuid"
@@ -2988,6 +3143,10 @@
                     "table": "local/music/track"
                 }, 
                 "service/document/local/network": {
+                    "dependency": [
+                        "/k/network/{network id}"
+                    ], 
+                    "home": "/h/network/uuid/{network uuid}", 
                     "index": [
                         "network uuid"
                     ], 
@@ -3005,6 +3164,7 @@
                     "table": "local/network"
                 }, 
                 "service/document/local/occupation": {
+                    "home": "/h/occupation/uuid/{occupation uuid}", 
                     "index": [
                         "occupation uuid"
                     ], 
@@ -3022,6 +3182,10 @@
                     "table": "local/occupation"
                 }, 
                 "service/document/local/tv/episode": {
+                    "dependency": [
+                        "/k/{language}/tv/episode/{tv episode id}"
+                    ], 
+                    "home": "/h/tv/episode/uuid/{tv episode uuid}", 
                     "index": [
                         "tv episode uuid"
                     ], 
@@ -3039,6 +3203,10 @@
                     "table": "local/tv/episode"
                 }, 
                 "service/document/local/tv/season": {
+                    "dependency": [
+                        "/k/{language}/tv/season/{tv season id}"
+                    ], 
+                    "home": "/h/tv/season/uuid/{tv season uuid}", 
                     "index": [
                         "tv season uuid"
                     ], 
@@ -3056,6 +3224,10 @@
                     "table": "local/tv/season"
                 }, 
                 "service/document/local/tv/show": {
+                    "dependency": [
+                        "/k/{language}/tv/show/{tv show id}"
+                    ], 
+                    "home": "/h/tv/show/uuid/{tv show uuid}", 
                     "index": [
                         "tv show uuid"
                     ], 
@@ -3211,6 +3383,10 @@
             ], 
             "branch": {
                 "service/document/rottentomatoes/movie": {
+                    "dependency": [
+                        "/k/{language}/movie/{movie id}"
+                    ], 
+                    "home": "/h/movie/rottentomatoes/{rottentomatoes movie id}", 
                     "index": [
                         "rottentomatoes movie id", 
                         "imdb movie id", 
@@ -3290,6 +3466,10 @@
                     "table": "rottentomatoes/movie/people"
                 }, 
                 "service/document/rottentomatoes/movie/review": {
+                    "dependency": [
+                        "/k/movie/{movie id}/rating"
+                    ], 
+                    "home": "/h/movie/rottentomatoes/{rottentomatoes movie id}", 
                     "index": [
                         "rottentomatoes movie id"
                     ], 
@@ -3448,6 +3628,10 @@
             ], 
             "branch": {
                 "service/document/tmdb/collection": {
+                    "dependency": [
+                        "/k/{language}/collection/{collection id}"
+                    ], 
+                    "home": "/h/collection/tmdb/{tmdb collection id}", 
                     "index": [
                         "tmdb collection id", 
                         "language"
@@ -3471,6 +3655,10 @@
                     "table": "tmdb/collection"
                 }, 
                 "service/document/tmdb/company": {
+                    "dependency": [
+                        "/k/{language}/company/{company id}"
+                    ], 
+                    "home": "/h/company/tmdb/{tmdb company id}", 
                     "index": [
                         "tmdb company id", 
                         "company name", 
@@ -3496,6 +3684,10 @@
                     "table": "tmdb/company"
                 }, 
                 "service/document/tmdb/company/credit": {
+                    "dependency": [
+                        "/k/company/{company id}/credit"
+                    ], 
+                    "home": "/h/company/tmdb/{tmdb company id}", 
                     "index": [
                         "tmdb company id"
                     ], 
@@ -3583,6 +3775,10 @@
                     "table": "tmdb/keyword"
                 }, 
                 "service/document/tmdb/movie": {
+                    "dependency": [
+                        "/k/{language}/movie/{movie id}"
+                    ], 
+                    "home": "/h/movie/tmdb/{tmdb movie id}", 
                     "index": [
                         "tmdb movie id", 
                         "imdb movie id", 
@@ -3620,6 +3816,10 @@
                     "table": "tmdb/movie"
                 }, 
                 "service/document/tmdb/movie/alternative": {
+                    "dependency": [
+                        "/k/movie/{movie id}/alternative"
+                    ], 
+                    "home": "/h/movie/tmdb/{tmdb movie id}", 
                     "index": [
                         "tmdb movie id"
                     ], 
@@ -3641,6 +3841,10 @@
                     "table": "tmdb/movie/alternative"
                 }, 
                 "service/document/tmdb/movie/clip": {
+                    "dependency": [
+                        "/k/movie/{movie id}/clip"
+                    ], 
+                    "home": "/h/movie/tmdb/{tmdb movie id}", 
                     "index": [
                         "tmdb movie id"
                     ], 
@@ -3662,6 +3866,10 @@
                     "table": "tmdb/movie/clip"
                 }, 
                 "service/document/tmdb/movie/external": {
+                    "dependency": [
+                        "/k/{language}/movie/{movie id}"
+                    ], 
+                    "home": "/h/movie/tmdb/{tmdb movie id}", 
                     "index": [
                         "tmdb movie id", 
                         "imdb movie id"
@@ -3684,6 +3892,10 @@
                     "table": "tmdb/movie/external"
                 }, 
                 "service/document/tmdb/movie/image": {
+                    "dependency": [
+                        "/k/movie/{movie id}/image"
+                    ], 
+                    "home": "/h/movie/tmdb/{tmdb movie id}", 
                     "index": [
                         "tmdb movie id"
                     ], 
@@ -3705,6 +3917,10 @@
                     "table": "tmdb/movie/image"
                 }, 
                 "service/document/tmdb/movie/keyword": {
+                    "dependency": [
+                        "/k/movie/{movie id}/keyword"
+                    ], 
+                    "home": "/h/movie/tmdb/{tmdb movie id}", 
                     "index": [
                         "tmdb movie id"
                     ], 
@@ -3726,6 +3942,10 @@
                     "table": "tmdb/movie/keyword"
                 }, 
                 "service/document/tmdb/movie/people": {
+                    "dependency": [
+                        "/k/movie/{movie id}/people"
+                    ], 
+                    "home": "/h/movie/tmdb/{tmdb movie id}", 
                     "index": [
                         "tmdb movie id"
                     ], 
@@ -3747,6 +3967,10 @@
                     "table": "tmdb/movie/people"
                 }, 
                 "service/document/tmdb/movie/rating": {
+                    "dependency": [
+                        "/k/movie/{movie id}/rating"
+                    ], 
+                    "home": "/h/movie/tmdb/{tmdb movie id}", 
                     "index": [
                         "tmdb movie id"
                     ], 
@@ -3768,6 +3992,10 @@
                     "table": "tmdb/movie/rating"
                 }, 
                 "service/document/tmdb/movie/translation": {
+                    "dependency": [
+                        "/k/movie/{movie id}/translation"
+                    ], 
+                    "home": "/h/movie/tmdb/{tmdb movie id}", 
                     "index": [
                         "tmdb movie id"
                     ], 
@@ -3789,6 +4017,10 @@
                     "table": "tmdb/movie/translation"
                 }, 
                 "service/document/tmdb/network": {
+                    "dependency": [
+                        "/k/network/{network id}"
+                    ], 
+                    "home": "/h/network/tmdb/{tmdb network id}", 
                     "index": [
                         "tmdb network id", 
                         "network name", 
@@ -3815,6 +4047,10 @@
                     "collect": [
                         "/c/tmdb/person/{tmdb person id}/external"
                     ], 
+                    "dependency": [
+                        "/k/person/{person id}"
+                    ], 
+                    "home": "/h/person/tmdb/{tmdb person id}", 
                     "index": [
                         "tmdb person id", 
                         "imdb person id", 
@@ -3848,6 +4084,10 @@
                     "table": "tmdb/person"
                 }, 
                 "service/document/tmdb/person/credit": {
+                    "dependency": [
+                        "/k/person/{person id}/credit"
+                    ], 
+                    "home": "/h/person/tmdb/{tmdb person id}", 
                     "index": [
                         "tmdb person id"
                     ], 
@@ -3892,6 +4132,10 @@
                     "table": "tmdb/person/external"
                 }, 
                 "service/document/tmdb/person/image": {
+                    "dependency": [
+                        "/k/person/{person id}/image"
+                    ], 
+                    "home": "/h/person/tmdb/{tmdb person id}", 
                     "index": [
                         "tmdb person id"
                     ], 
@@ -3919,6 +4163,10 @@
                         "/c/{language}/tmdb/tv/season/imdb/{imdb tv show id}/{disc number}", 
                         "/c/tmdb/tv/episode/{tmdb tv show id}/{disc number}/{track number}/external"
                     ], 
+                    "dependency": [
+                        "/k/{language}/tv/episode/{tv episode id}"
+                    ], 
+                    "home": "/h/tv/episode/tmdb/{tmdb tv show id}/{disc number}/{track number}", 
                     "index": [
                         "tmdb tv show id", 
                         "imdb tv show id", 
@@ -4032,6 +4280,10 @@
                     "table": "tmdb/tv/episode/external"
                 }, 
                 "service/document/tmdb/tv/episode/image": {
+                    "dependency": [
+                        "/k/tv/episode/{tv episode id}/image"
+                    ], 
+                    "home": "/h/tv/episode/tmdb/{tmdb tv show id}/{disc number}/{track number}", 
                     "index": [
                         "tmdb tv show id", 
                         "disc number", 
@@ -4055,6 +4307,10 @@
                     "table": "tmdb/tv/episode/image"
                 }, 
                 "service/document/tmdb/tv/episode/people": {
+                    "dependency": [
+                        "/k/tv/episode/{tv episode id}/people"
+                    ], 
+                    "home": "/h/tv/episode/tmdb/{tmdb tv show id}/{disc number}/{track number}", 
                     "index": [
                         "tmdb tv show id", 
                         "disc number", 
@@ -4084,6 +4340,10 @@
                         "/c/{language}/tmdb/tv/show/imdb/{imdb tv show id}", 
                         "/c/tmdb/tv/season/{tmdb tv show id}/{disc number}/external"
                     ], 
+                    "dependency": [
+                        "/k/{language}/tv/season/{tv season id}"
+                    ], 
+                    "home": "/h/tv/season/tmdb/{tmdb tv show id}/{disc number}", 
                     "index": [
                         "tmdb tv show id", 
                         "imdb tv show id", 
@@ -4173,6 +4433,10 @@
                     "table": "tmdb/tv/season/external"
                 }, 
                 "service/document/tmdb/tv/season/image": {
+                    "dependency": [
+                        "/k/tv/season/{tv season id}/image"
+                    ], 
+                    "home": "/h/tv/season/tmdb/{tmdb tv show id}/{disc number}", 
                     "index": [
                         "tmdb tv show id", 
                         "disc number"
@@ -4195,6 +4459,10 @@
                     "table": "tmdb/tv/season/image"
                 }, 
                 "service/document/tmdb/tv/season/people": {
+                    "dependency": [
+                        "/k/tv/season/{tv season id}/people"
+                    ], 
+                    "home": "/h/tv/season/tmdb/{tmdb tv show id}/{disc number}", 
                     "index": [
                         "tmdb tv show id", 
                         "disc number"
@@ -4220,6 +4488,10 @@
                     "collect": [
                         "/c/tmdb/tv/show/{tmdb tv show id}/external"
                     ], 
+                    "dependency": [
+                        "/k/{language}/tv/show/{tv show id}"
+                    ], 
+                    "home": "/h/tv/show/tmdb/{tmdb tv show id}", 
                     "index": [
                         "tmdb tv show id", 
                         "imdb tv show id", 
@@ -4267,6 +4539,10 @@
                     "table": "tmdb/tv/show"
                 }, 
                 "service/document/tmdb/tv/show/external": {
+                    "dependency": [
+                        "/k/{language}/tv/show/{tv show id}"
+                    ], 
+                    "home": "/h/tv/show/tmdb/{tmdb tv show id}", 
                     "index": [
                         "tmdb tv show id", 
                         "imdb tv show id", 
@@ -4290,6 +4566,10 @@
                     "table": "tmdb/tv/show/external"
                 }, 
                 "service/document/tmdb/tv/show/image": {
+                    "dependency": [
+                        "/k/tv/show/{tv show id}/image"
+                    ], 
+                    "home": "/h/tv/show/tmdb/{tmdb tv show id}", 
                     "index": [
                         "tmdb tv show id"
                     ], 
@@ -4311,6 +4591,11 @@
                     "table": "tmdb/tv/show/image"
                 }, 
                 "service/document/tmdb/tv/show/people": {
+                    "dependency": [
+                        "/k/{language}/tv/show/{tv show id}", 
+                        "/k/tv/show/{tv show id}/people"
+                    ], 
+                    "home": "/h/tv/show/tmdb/{tmdb tv show id}", 
                     "index": [
                         "tmdb tv show id"
                     ], 

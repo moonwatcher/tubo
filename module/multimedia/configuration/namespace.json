@@ -435,6 +435,7 @@
                     "tmdb": "original_title"
                 }, 
                 "part of a collection": {
+                    "namespace": "ns/knowledge/movie/collection", 
                     "tmdb": "belongs_to_collection"
                 }, 
                 "people": {
@@ -589,6 +590,17 @@
                 "tmdb", 
                 "rottentomatoes", 
                 "itunes"
+            ]
+        }, 
+        "ns/knowledge/movie/collection": {
+            "extend": "ns/knowledge/collection", 
+            "rule": [
+                "rule/system/default/language", 
+                "rule/home/collection/uri", 
+                "rule/home/qualified/collection/uri", 
+                "rule/local/collection/uri", 
+                "rule/local/qualified/collection/uri", 
+                "rule/knowledge/qualified/collection/uri"
             ]
         }, 
         "ns/knowledge/music/album": {

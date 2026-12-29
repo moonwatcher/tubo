@@ -22,6 +22,9 @@ from error import *
 
 split_class = lambda x: (x[0:x.rfind('.')], x[x.rfind('.') + 1:])
 
+# stands for every language in an address
+LANGUAGE = '*'
+
 def satisfies(dictionary, condition):
     return all((k in dictionary and dictionary[k] == v) for k,v in condition.items())
 
@@ -76,6 +79,54 @@ class Resolver(object):
                 if handler.handles(parsed.path):
                     result = handler.remove(parsed.path)
                     break
+
+    def find(self, uri):
+        # The branch that answers an address
+        for handler in self.handlers.values():
+            branch = handler.find(uri)
+            if branch is not None: return branch
+        return None
+
+    def locate(self, uri):
+        # Find a document that already exists, never make one
+        result = None
+        branch = self.find(uri)
+        if branch is not None and branch['persistent']:
+            record = self.repository.database[branch['collection']].find_one({'head.alternate':uri})
+            if record: result = Document(self.env, None, record)
+        return result
+
+    def correction(self, document):
+        # The local document that holds what was written by hand about this one.
+        # A home collects its own, and knowledge depends on its home.
+        branch = self.find(document.canonical)
+        if branch['protected']: return document
+
+        for pattern in branch.get('collect') or ():
+            try:
+                uri = pattern.format(**dict(document.genealogy))
+            except KeyError as e: continue
+            local = self.find(uri)
+            if local is not None and local['protected']: return self.resolve(uri)
+
+        for match in branch['match']:
+            if 'depend' in match:
+                try:
+                    home = self.locate(match['depend'].format(**dict(document.genealogy)))
+                except KeyError as e: continue
+                if home is not None: return self.correction(home)
+        return None
+
+    def languages(self, uri):
+        # Every address that differs from this one only by the language, of documents that already exist
+        result = []
+        prefix, suffix = uri.split(LANGUAGE, 1)
+        branch = self.find(''.join((prefix, 'en', suffix)))
+        if branch is not None and branch['persistent']:
+            pattern = re.compile('^{}[a-z]{{2}}{}$'.format(re.escape(prefix), re.escape(suffix)))
+            for record in self.repository.database[branch['collection']].find({'head.alternate':pattern}, {'head.alternate':True}):
+                result.extend([ a for a in record['head']['alternate'] if pattern.match(a) ])
+        return result
 
     def save(self, node):
         if node:
@@ -193,6 +244,15 @@ class Query(object):
         return self.branch['index']
 
     @property
+    def identity(self):
+        # The concepts another document may teach us about this one.
+        # When the address names a language, that of another document, or a default, says nothing about this one.
+        if 'language' in self.immutable:
+            return [ e for e in self.index if e != 'language' ]
+        else:
+            return self.index
+
+    @property
     def persistent(self):
         if self.node['persistent'] is None:
             return self.branch['persistent']
@@ -300,7 +360,7 @@ class Query(object):
         self.entries.append(entry)
 
     def discover(self, genealogy):
-        self.genealogy.absorb(genealogy, self.index, self.immutable)
+        self.genealogy.absorb(genealogy, self.identity, self.immutable)
 
     def prepare(self):
         self.remote = None
@@ -311,7 +371,9 @@ class Query(object):
             self.producible and
             self.persistent and
             self.result and
-            self.result['body'] is not None):
+            self.result['body'] is not None and
+            # what was written by hand can't be fetched again
+            not self.branch['protected']):
 
             offset = self.context['task execution']['started'] - self.result.modified
             horizon = offset.total_seconds()
@@ -340,6 +402,7 @@ class ResourceHandler(object):
 
         for name, branch in self.node['branch'].items():
             branch['name'] = name
+            branch['protected'] = 'protected' in self.node and self.node['protected']
             if 'index' not in branch: branch['index'] = []
 
             if 'resolvable' in branch and any([ 'canonical' in r and r['canonical'] for r in branch['resolvable']]):
@@ -395,6 +458,14 @@ class ResourceHandler(object):
 
     def handles(self, uri):
         return self.pattern.search(uri)
+
+    def find(self, uri):
+        # The branch that answers an address
+        if self.handles(uri):
+            for branch in self.branch.values():
+                for match in branch['match']:
+                    if match['pattern'].search(uri): return branch
+        return None
 
     def remove(self, uri):
         taken = False
@@ -691,10 +762,32 @@ class ResourceHandler(object):
             except KeyError as e: pass
 
     def remove_dependencies(self, document, branch):
+        # Updating is deleting: whatever was made from this document is dropped, and made again when it is next needed
         if 'dependency' in branch:
-            for dependency in branch['dependency']:
+            known = dict(document.genealogy)
+
+            # A source only knows its own id. The home knows them all.
+            if 'home' in branch:
                 try:
-                    reference = dependency.format(**dict(document.genealogy))
-                    self.log.debug('drop dependent %s', reference)
-                    self.resolver.remove(reference)
+                    home = self.resolver.locate(branch['home'].format(**known))
                 except KeyError as e: pass
+                else:
+                    if home is not None:
+                        known = dict(home.genealogy)
+                        known.update(document.genealogy)
+
+            # a document whose address has no language is a part of every language
+            every = not any([ '{language}' in r['format'] for r in branch['resolvable'] if 'canonical' in r and r['canonical'] ])
+
+            for dependency in branch['dependency']:
+                if every and '{language}' in dependency:
+                    known['language'] = LANGUAGE
+                try:
+                    reference = dependency.format(**known)
+                except KeyError as e: pass
+                else:
+                    if LANGUAGE in reference:
+                        for uri in self.resolver.languages(reference):
+                            self.resolver.remove(uri)
+                    else:
+                        self.resolver.remove(reference)

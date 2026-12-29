@@ -588,6 +588,7 @@
             "element": {
                 "action": null, 
                 "all": null, 
+                "body path": null, 
                 "blocking": null, 
                 "compression": null, 
                 "crawl": null, 
@@ -685,6 +686,7 @@
                 "all": {
                     "decode": false
                 }, 
+                "body path": null, 
                 "compression": null, 
                 "crawl": {
                     "decode": false
@@ -835,6 +837,7 @@
                 "all": {
                     "decode": false
                 }, 
+                "body path": null, 
                 "compression": null, 
                 "cores": null, 
                 "crawl": {
