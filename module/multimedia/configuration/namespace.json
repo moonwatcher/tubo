@@ -372,8 +372,14 @@
             }, 
             "element": {
                 "artist name": null, 
+                "awards": {
+                    "wikidata": "award_received"
+                }, 
                 "backdrops": {
                     "tmdb": "backdrops"
+                }, 
+                "based on": {
+                    "wikidata": "based_on"
                 }, 
                 "budget": {
                     "tmdb": "budget"
@@ -400,6 +406,9 @@
                     "rottentomatoes": "synopsis", 
                     "tmdb": "overview"
                 }, 
+                "filming locations": {
+                    "wikidata": "filming_location"
+                }, 
                 "genres": {
                     "tmdb": "genres"
                 }, 
@@ -408,7 +417,8 @@
                 }, 
                 "imdb movie id": {
                     "rottentomatoes": "imdb_id", 
-                    "tmdb": "imdb_id"
+                    "tmdb": "imdb_id", 
+                    "wikidata": "imdb_id"
                 }, 
                 "itunes movie id": {
                     "itunes": "trackId"
@@ -424,6 +434,9 @@
                 "long description": {
                     "itunes": "longDescription"
                 }, 
+                "main subjects": {
+                    "wikidata": "main_subject"
+                }, 
                 "movie id": null, 
                 "movie knowledge uri": null, 
                 "movie title": {
@@ -431,6 +444,9 @@
                     "tmdb": "title"
                 }, 
                 "movie uuid": null, 
+                "narrative locations": {
+                    "wikidata": "narrative_location"
+                }, 
                 "original movie title": {
                     "tmdb": "original_title"
                 }, 
@@ -486,11 +502,15 @@
                 "tagline": {
                     "tmdb": "tagline"
                 }, 
+                "time periods": {
+                    "wikidata": "set_in_period"
+                }, 
                 "titles": {
                     "tmdb": "titles"
                 }, 
                 "tmdb movie id": {
-                    "tmdb": "id"
+                    "tmdb": "id", 
+                    "wikidata": "tmdb_id"
                 }, 
                 "tmdb popularity": {
                     "tmdb": "popularity"
@@ -502,9 +522,12 @@
                     "tmdb": "vote_count"
                 }, 
                 "wikidata movie id": {
-                    "tmdb": "wikidata_id"
+                    "tmdb": "wikidata_id", 
+                    "wikidata": "id"
                 }, 
-                "wikipedia url": null
+                "wikipedia url": {
+                    "wikidata": "wikipedia_url"
+                }
             }, 
             "normalize": [
                 {
@@ -589,7 +612,8 @@
                 "keyword", 
                 "tmdb", 
                 "rottentomatoes", 
-                "itunes"
+                "itunes", 
+                "wikidata"
             ]
         }, 
         "ns/knowledge/movie/collection": {
@@ -1359,8 +1383,14 @@
                 "tmdb": null
             }, 
             "element": {
+                "awards": {
+                    "wikidata": "award_received"
+                }, 
                 "backdrops": {
                     "tmdb": "backdrops"
+                }, 
+                "based on": {
+                    "wikidata": "based_on"
                 }, 
                 "cast": {
                     "namespace": "ns/knowledge/credit/person", 
@@ -1379,6 +1409,9 @@
                 "description": {
                     "tmdb": "overview"
                 }, 
+                "filming locations": {
+                    "wikidata": "filming_location"
+                }, 
                 "genres": {
                     "tmdb": "genres"
                 }, 
@@ -1391,7 +1424,8 @@
                 }, 
                 "image url": null, 
                 "imdb tv show id": {
-                    "tmdb": "imdb_id"
+                    "tmdb": "imdb_id", 
+                    "wikidata": "imdb_id"
                 }, 
                 "itunes tv show id": {
                     "itunes": "artistId"
@@ -1399,7 +1433,13 @@
                 "knowledge uri": null, 
                 "language": null, 
                 "long description": null, 
+                "main subjects": {
+                    "wikidata": "main_subject"
+                }, 
                 "media kind": null, 
+                "narrative locations": {
+                    "wikidata": "narrative_location"
+                }, 
                 "networks": {
                     "tmdb": "networks"
                 }, 
@@ -1417,11 +1457,15 @@
                 "release year": null, 
                 "runtime": null, 
                 "simple tv show name": null, 
+                "time periods": {
+                    "wikidata": "set_in_period"
+                }, 
                 "tmdb popularity": {
                     "tmdb": "popularity"
                 }, 
                 "tmdb tv show id": {
-                    "tmdb": "id"
+                    "tmdb": "id", 
+                    "wikidata": "tmdb_id"
                 }, 
                 "tmdb vote average": {
                     "tmdb": "vote_average"
@@ -1455,9 +1499,12 @@
                     "tmdb": "tvdb_id"
                 }, 
                 "wikidata tv show id": {
-                    "tmdb": "wikidata_id"
+                    "tmdb": "wikidata_id", 
+                    "wikidata": "id"
                 }, 
-                "wikipedia url": null
+                "wikipedia url": {
+                    "wikidata": "wikipedia_url"
+                }
             }, 
             "normalize": [
                 {
@@ -1565,7 +1612,8 @@
             "synonym": [
                 "keyword", 
                 "itunes", 
-                "tmdb"
+                "tmdb", 
+                "wikidata"
             ]
         }, 
         "ns/medium/m4a/resource": {
@@ -3016,7 +3064,9 @@
                 "tv show uuid": null, 
                 "tvdb tv episode id": null, 
                 "tvdb tv season id": null, 
-                "tvdb tv show id": null
+                "tvdb tv show id": null, 
+                "wikidata movie id": null, 
+                "wikidata tv show id": null
             }, 
             "rule": [
                 "rule/home/qualified/collection/uri", 

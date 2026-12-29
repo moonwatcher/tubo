@@ -48,6 +48,10 @@
             "plural": true, 
             "type": "object"
         }, 
+        "awards": {
+            "plural": true, 
+            "type": "string"
+        }, 
         "b adapt": {
             "type": "integer"
         }, 
@@ -73,6 +77,10 @@
             "namespace": "ns/knowledge/image", 
             "plural": true, 
             "type": "object"
+        }, 
+        "based on": {
+            "plural": true, 
+            "type": "string"
         }, 
         "biography": {
             "type": "string"
@@ -391,6 +399,10 @@
         "ffmpeg parameters": {
             "type": "dict"
         }, 
+        "filming locations": {
+            "plural": true, 
+            "type": "string"
+        }, 
         "forced": {
             "type": "boolean"
         }, 
@@ -680,6 +692,10 @@
         "macroblock tree": {
             "type": "integer"
         }, 
+        "main subjects": {
+            "plural": true, 
+            "type": "string"
+        }, 
         "max length": {
             "type": "integer"
         }, 
@@ -776,6 +792,10 @@
             "namespace": "ns/knowledge/music/track", 
             "plural": true, 
             "type": "object"
+        }, 
+        "narrative locations": {
+            "plural": true, 
+            "type": "string"
         }, 
         "network id": {
             "type": "integer"
@@ -1213,6 +1233,10 @@
         "thanks": {
             "atom": "©thx", 
             "description": "Notes of acknowledgement or recognition from the artist", 
+            "type": "string"
+        }, 
+        "time periods": {
+            "plural": true, 
             "type": "string"
         }, 
         "time shift": {

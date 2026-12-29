@@ -12,7 +12,10 @@ import json
 import shutil
 import logging
 import tempfile
+import time
 import unittest
+
+from types import SimpleNamespace
 
 from io import BytesIO
 from urllib.parse import urlparse
@@ -36,6 +39,19 @@ ANSWER = {
     '3/movie/2?language=en': dict(movie('en', 'Second'), id=2, imdb_id='tt2', belongs_to_collection={ 'id': 7, 'name': 'Both' }),
     '3/collection/7?language=en': { 'id': 7, 'name': 'Both', 'parts': [ { 'id': 1, 'title': 'First' }, { 'id': 2, 'title': 'Second' } ] },
     '3/movie/33/images?': { 'id': 33, 'posters': [ { 'file_path': '/a.jpg', 'width': 10, 'height': 15, 'iso_639_1': 'en' } ] },
+    'wiki/Special:EntityData/Q104123.json?': { 'entities': { 'Q104123': {
+        'id': 'Q104123',
+        'sitelinks': { 'enwiki': { 'url': 'https://en.wikipedia.org/wiki/Unforgiven' } },
+        'claims': {
+            'P345': [ { 'rank': 'normal', 'mainsnak': { 'datavalue': { 'value': 'tt0105695' } } } ],
+            'P915': [ { 'rank': 'normal', 'mainsnak': { 'datavalue': { 'value': { 'id': i } } } } for i in ('Q1951', 'Q2') ]
+                  + [ { 'rank': 'deprecated', 'mainsnak': { 'datavalue': { 'value': { 'id': 'Q3' } } } }, { 'rank': 'normal', 'mainsnak': {} } ]
+        }
+    } } },
+    'w/api.php?action=wbgetentities&format=json&ids=Q1951%7CQ2&languages=en%7Cmul&props=labels': { 'entities': {
+        'Q1951': { 'labels': { 'en': { 'value': 'Alberta' } } }, 'Q2': { 'labels': {} } } },
+    'w/api.php?action=wbgetentities&format=json&ids=Q1951%7CQ2&languages=he%7Cen%7Cmul&props=labels': { 'entities': {
+        'Q1951': { 'labels': { 'en': { 'value': 'Alberta' }, 'he': { 'value': 'אלברטה' } } } } },
 }
 
 class Documents(unittest.TestCase):
@@ -52,7 +68,7 @@ class Documents(unittest.TestCase):
 
         import service
         from environment import Environment
-        def answer(request):
+        def answer(request, timeout=None):
             url = request.full_url
             # the key and the order of the parameters don't matter
             parsed = urlparse(url)
@@ -61,7 +77,10 @@ class Documents(unittest.TestCase):
             if address in ANSWER:
                 return BytesIO(json.dumps(ANSWER[address]).encode('utf8'))
             raise service.URLError('nothing at {}'.format(url))
+        from module.multimedia.service import wikidata
         cls.original, service.urlopen = service.urlopen, answer
+        wikidata.urlopen = answer
+        wikidata.time = SimpleNamespace(sleep=lambda s: None, monotonic=lambda: 0)
         cls.env = Environment()
         cls.env.ignite({ 'action': 'get' })
         logging.disable(logging.CRITICAL)
@@ -70,7 +89,9 @@ class Documents(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         import service
-        service.urlopen = cls.original
+        from module.multimedia.service import wikidata
+        service.urlopen = wikidata.urlopen = cls.original
+        wikidata.time = time
         cls.env.repository.connection.drop_database(DATABASE)
         cls.env.close()
         shutil.rmtree(cls.home)
@@ -102,6 +123,12 @@ class Documents(unittest.TestCase):
         self.assertEqual((collection['collection name'], collection['movies']), ('Both', None))
         document = self.resolver.resolve('/k/en/collection/{}'.format(collection['collection id']))
         self.assertEqual([ m['tagline'] for m in document.body['movies'] ], ['tag in en', 'tag in en'])
+
+    def test_wikidata_adds_to_the_knowledge_in_its_language(self):
+        english, hebrew = [ self.resolver.resolve(u).body for u in (self.english, self.hebrew) ]
+        self.assertEqual((english['filming locations'], hebrew['filming locations']), (['Alberta'], ['אלברטה']))
+        self.assertEqual(english['wikipedia url'], 'https://en.wikipedia.org/wiki/Unforgiven')
+        self.assertEqual(english['tagline'], 'tag in en')
 
     def test_a_correction_is_the_last_word_and_the_rest_stays(self):
         self.correct(movie_title='Mine')

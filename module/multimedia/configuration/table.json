@@ -2592,8 +2592,8 @@
             ], 
             "namespace": "ns/tmdb/tv/show"
         }, 
-        "wikipedia/movie": {
-            "collection": "wikipedia_movie", 
+        "wikidata/movie": {
+            "collection": "wikidata_movie", 
             "index": [
                 {
                     "key": [
@@ -2617,6 +2617,32 @@
                 }
             ], 
             "namespace": "ns/knowledge/movie"
+        }, 
+        "wikidata/tv/show": {
+            "collection": "wikidata_tv_show", 
+            "index": [
+                {
+                    "key": [
+                        [
+                            "head.canonical", 
+                            1
+                        ]
+                    ], 
+                    "name": "canonical", 
+                    "unique": true
+                }, 
+                {
+                    "key": [
+                        [
+                            "head.alternate", 
+                            1
+                        ]
+                    ], 
+                    "name": "alternate", 
+                    "unique": true
+                }
+            ], 
+            "namespace": "ns/knowledge/tv/show"
         }
     }
 }

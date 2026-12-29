@@ -2100,6 +2100,9 @@
                             "uri": "/c/tmdb/movie/{tmdb movie id}/external"
                         }, 
                         {
+                            "uri": "/c/{language}/wikidata/movie/{wikidata movie id}"
+                        }, 
+                        {
                             "uri": "/c/itunes/movie/{itunes movie id}"
                         }, 
                         {
@@ -2116,7 +2119,8 @@
                         }
                     ], 
                     "collect": [
-                        "/h/movie/{movie id}"
+                        "/h/movie/{movie id}", 
+                        "/c/tmdb/movie/{tmdb movie id}/external"
                     ], 
                     "index": [
                         "movie id", 
@@ -2126,7 +2130,8 @@
                         "imdb movie id", 
                         "rottentomatoes movie id", 
                         "itunes movie id", 
-                        "movie uuid"
+                        "movie uuid", 
+                        "wikidata movie id"
                     ], 
                     "match": [
                         {
@@ -2910,6 +2915,9 @@
                             "uri": "/c/tmdb/tv/show/{tmdb tv show id}/external"
                         }, 
                         {
+                            "uri": "/c/{language}/wikidata/tv/show/{wikidata tv show id}"
+                        }, 
+                        {
                             "uri": "/c/tmdb/tv/show/{tmdb tv show id}/people"
                         }, 
                         {
@@ -2923,7 +2931,8 @@
                         }
                     ], 
                     "collect": [
-                        "/h/tv/show/{tv show id}"
+                        "/h/tv/show/{tv show id}", 
+                        "/c/tmdb/tv/show/{tmdb tv show id}/external"
                     ], 
                     "index": [
                         "tv show id", 
@@ -2933,7 +2942,8 @@
                         "imdb tv show id", 
                         "itunes tv show id", 
                         "media kind", 
-                        "language"
+                        "language", 
+                        "wikidata tv show id"
                     ], 
                     "match": [
                         {
@@ -3901,7 +3911,8 @@
                     "home": "/h/movie/tmdb/{tmdb movie id}", 
                     "index": [
                         "tmdb movie id", 
-                        "imdb movie id"
+                        "imdb movie id", 
+                        "wikidata movie id"
                     ], 
                     "match": [
                         {
@@ -4575,7 +4586,8 @@
                     "index": [
                         "tmdb tv show id", 
                         "imdb tv show id", 
-                        "tvdb tv show id"
+                        "tvdb tv show id", 
+                        "wikidata tv show id"
                     ], 
                     "match": [
                         {
@@ -5005,6 +5017,67 @@
             }, 
             "match": "^/c(?:/[a-z]{2})?/tmdb/.*$", 
             "remote base": "http://api.themoviedb.org/3"
+        }, 
+        "wikidata": {
+            "branch": {
+                "service/document/wikidata/movie": {
+                    "dependency": [
+                        "/k/{language}/movie/{movie id}"
+                    ], 
+                    "home": "/h/movie/tmdb/{tmdb movie id}", 
+                    "index": [
+                        "wikidata movie id", 
+                        "language", 
+                        "imdb movie id", 
+                        "tmdb movie id"
+                    ], 
+                    "match": [
+                        {
+                            "filter": "^/c/(?P<language>[a-z]{2})/wikidata/movie/(?P<wikidata_movie_id>Q[0-9]+)$", 
+                            "remote": "wiki/Special:EntityData/{wikidata movie id}.json"
+                        }
+                    ], 
+                    "preprocess": "describe", 
+                    "resolvable": [
+                        {
+                            "canonical": true, 
+                            "format": "/c/{language}/wikidata/movie/{wikidata movie id}"
+                        }
+                    ], 
+                    "table": "wikidata/movie"
+                }, 
+                "service/document/wikidata/tv/show": {
+                    "dependency": [
+                        "/k/{language}/tv/show/{tv show id}"
+                    ], 
+                    "home": "/h/tv/show/tmdb/{tmdb tv show id}", 
+                    "index": [
+                        "wikidata tv show id", 
+                        "language", 
+                        "imdb tv show id", 
+                        "tmdb tv show id"
+                    ], 
+                    "match": [
+                        {
+                            "filter": "^/c/(?P<language>[a-z]{2})/wikidata/tv/show/(?P<wikidata_tv_show_id>Q[0-9]+)$", 
+                            "remote": "wiki/Special:EntityData/{wikidata tv show id}.json"
+                        }
+                    ], 
+                    "preprocess": "describe", 
+                    "resolvable": [
+                        {
+                            "canonical": true, 
+                            "format": "/c/{language}/wikidata/tv/show/{wikidata tv show id}"
+                        }
+                    ], 
+                    "table": "wikidata/tv/show"
+                }
+            }, 
+            "implementation": {
+                "class": "module.multimedia.service.wikidata.WikidataHandler"
+            }, 
+            "match": "^/c/[a-z]{2}/wikidata/.*$", 
+            "remote base": "https://www.wikidata.org"
         }
     }
 }

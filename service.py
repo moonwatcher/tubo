@@ -57,6 +57,9 @@ class Resolver(object):
                 self.log.error('%s %s', e, type(e))
             else:
                 self.handlers[service['key']] = handler_instance
+                for name, branch in service['branch'].items():
+                    if 'preprocess' in branch and not hasattr(handler_instance, branch['preprocess']):
+                        self.log.warning('%s asks for unknown preprocess function %s', name, branch['preprocess'])
 
     @property
     def repository(self):
@@ -626,26 +629,29 @@ class ResourceHandler(object):
     def fetch(self, query):
         query.prepare()
         if query.remote:
-            request = Request(query.remote, None, { 'Accept': 'application/json' })
-            self.log.debug('fetching %s', query.remote)
+            content = self.ask(query.remote)
+            if content is not None and len(content) > 0:
+                query.sources.append(content)
 
+    def ask(self, url):
+        # returns the decoded answer, or None if there wasn't any
+        self.log.debug('fetching %s', url)
+        content = None
+        try:
+            response = urlopen(Request(url, None, { 'Accept': 'application/json' }))
+        except BadStatusLine as e:
+            self.log.warning('Bad http status error when requesting %s', url)
+        except HTTPError as e:
+            self.log.warning('Server returned an error when requesting %s: %s', url, e.code)
+        except URLError as e:
+            self.log.warning('Could not reach server when requesting %s: %s', url, e.reason)
+        else:
             try:
-                response = urlopen(request)
-            except BadStatusLine as e:
-                self.log.warning('Bad http status error when requesting %s', query.remote)
-            except HTTPError as e:
-                self.log.warning('Server returned an error when requesting %s: %s', query.remote, e.code)
-            except URLError as e:
-                self.log.warning('Could not reach server when requesting %s: %s', query.remote, e.reason)
-            else:
-                try:
-                    content = json.loads(response.read().decode('utf8'))
-                except ValueError as e:
-                    self.log.warning('Failed to decode JSON document %s', query.remote)
-                    self.log.debug('Exception raised %s', e)
-                else:
-                    if content is not None and len(content) > 0:
-                        query.sources.append(content)
+                content = json.loads(response.read().decode('utf8'))
+            except ValueError as e:
+                self.log.warning('Failed to decode JSON document %s', url)
+                self.log.debug('Exception raised %s', e)
+        return content
 
     def parse(self, query):
         # Implemented by the individual handlers
