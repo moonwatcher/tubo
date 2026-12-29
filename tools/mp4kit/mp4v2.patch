@@ -1,0 +1,29 @@
+Read an nclx colour atom without its last byte, which older tools leave out, instead of refusing the file.
+--- a/src/atom_colr.cpp
++++ b/src/atom_colr.cpp
+@@ -88,3 +88,7 @@
+     /* need to create the properties based on the colour type */
+-    const string type = ((MP4StringProperty*)m_pProperties[0])->GetValue();
++    string type = ((MP4StringProperty*)m_pProperties[0])->GetValue();
++    if (type == type_nclx && GetSize() < 11) {
++        type = type_nclc;
++        ((MP4StringProperty*)m_pProperties[0])->SetValue(type.c_str());
++    }
+     AddProperties(type);
+Leave room after the index of an optimized file, so that it can stay in front when the tags change.
+--- a/src/atom_root.cpp
++++ b/src/atom_root.cpp
+@@ -141,4 +141,13 @@
+     WriteAtomType("udta", Many);
+ 
++    uint64_t media = 0;
++    for (uint32_t i = 0; i < m_pChildAtoms.Size(); i++)
++        if (strequal("mdat", m_pChildAtoms[i]->GetType()))
++            media += m_pChildAtoms[i]->GetSize();
++    MP4Atom* pRoom = MP4Atom::CreateAtom(m_File, NULL, "free");
++    pRoom->SetSize(min(max(media / 1000, (uint64_t)4096), (uint64_t)1 << 20));
++    pRoom->Write();
++    delete pRoom;
++
+     m_pChildAtoms[GetLastMdatIndex()]->BeginWrite(m_File.Use64Bits("mdat"));
+ }
