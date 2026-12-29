@@ -1,5 +1,34 @@
 {
     "service": {
+        "fragment": {
+            "branch": {
+                "service/medium/resource/fragment": {
+                    "dependency": [
+                        "/m/asset/{home id}"
+                    ], 
+                    "index": [
+                        "path digest", 
+                        "kind"
+                    ], 
+                    "match": [
+                        {
+                            "filter": "^/m/resource/(?P<kind>[a-z0-9]{3})/sha1/(?P<path_digest>[0-9a-f]{40})$"
+                        }
+                    ], 
+                    "resolvable": [
+                        {
+                            "canonical": true, 
+                            "format": "/m/resource/{kind}/sha1/{path digest}"
+                        }
+                    ], 
+                    "table": "medium/resource"
+                }
+            }, 
+            "implementation": {
+                "class": "module.multimedia.service.fragment.FragmentHandler"
+            }, 
+            "match": "^/m/resource/(srt|ass|chp|ac3|dts|flac|aac|mp3|png|jpg)/.*$"
+        }, 
         "home": {
             "branch": {
                 "service/home/collection": {

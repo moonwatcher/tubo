@@ -8,32 +8,32 @@
             "binary": "HandBrakeCLI", 
             "namespace": "ns/program/handbrake"
         }, 
-        "mediainfo": {
-            "binary": "mediainfo", 
-            "namespace": "ns/program/mediainfo", 
-            "style": "mediainfo"
-        }, 
         "mkvextract": {
             "binary": "mkvextract", 
             "namespace": "ns/program/mkvextract"
         }, 
         "mkvmerge": {
             "binary": "mkvmerge", 
+            "error code": [
+                {
+                    "code": 0, 
+                    "message": "Success"
+                }, 
+                {
+                    "code": 1, 
+                    "message": "Finished with warnings"
+                }, 
+                {
+                    "code": 2, 
+                    "message": "Failed"
+                }
+            ], 
             "namespace": "ns/program/mkvmerge"
         }, 
-        "mp4art": {
-            "binary": "mp4art", 
-            "enable": false, 
-            "namespace": "ns/program/mp4art"
-        }, 
-        "mp4file": {
-            "binary": "mp4file", 
-            "enable": false, 
-            "namespace": "ns/program/mp4file"
-        }, 
-        "subler": {
-            "binary": "SublerCLI", 
-            "namespace": "ns/program/subler"
+        "mp4kit": {
+            "binary": "mp4kit", 
+            "namespace": "ns/program/mp4kit", 
+            "stdout": "pipe"
         }
     }
 }

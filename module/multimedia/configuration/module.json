@@ -30,6 +30,12 @@
                     "path": "interface.json"
                 }, 
                 {
+                    "path": "preset.json"
+                }, 
+                {
+                    "path": "subtitle.json"
+                }, 
+                {
                     "path": "service.json"
                 }
             ]

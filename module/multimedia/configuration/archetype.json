@@ -199,6 +199,10 @@
         "constant frame rate": {
             "type": "float"
         }, 
+        "content": {
+            "description": "The slides of a caption, or the chapters of a menu", 
+            "type": "list"
+        }, 
         "content advisory annotation": {
             "type": "string"
         }, 
@@ -315,9 +319,6 @@
             "plural": true, 
             "type": "string"
         }, 
-        "directory": {
-            "type": "string"
-        }, 
         "disc count": {
             "type": "integer"
         }, 
@@ -330,6 +331,9 @@
         }, 
         "display aspect ratio": {
             "type": "float"
+        }, 
+        "dolby vision profile": {
+            "type": "integer"
         }, 
         "domain": {
             "type": "string"
@@ -384,11 +388,20 @@
         "exploded path": {
             "type": "string"
         }, 
-        "file name": {
-            "type": "string"
+        "ffmpeg parameters": {
+            "type": "dict"
+        }, 
+        "forced": {
+            "type": "boolean"
         }, 
         "format profile": {
             "plural": true, 
+            "type": "string"
+        }, 
+        "fragment basename": {
+            "type": "string"
+        }, 
+        "fragment dirname": {
             "type": "string"
         }, 
         "frame count": {
@@ -408,6 +421,9 @@
         }, 
         "frame rate mode": {
             "type": "string"
+        }, 
+        "free space": {
+            "type": "integer"
         }, 
         "freshness": {
             "type": "string"
@@ -469,6 +485,9 @@
         "height": {
             "format": "pixel", 
             "type": "integer"
+        }, 
+        "hint": {
+            "type": "object"
         }, 
         "homepage": {
             "type": "string"
@@ -661,6 +680,9 @@
         "macroblock tree": {
             "type": "integer"
         }, 
+        "max length": {
+            "type": "integer"
+        }, 
         "maximum quantizer": {
             "type": "integer"
         }, 
@@ -670,25 +692,26 @@
         "me range": {
             "type": "integer"
         }, 
-        "mediainfo full": {
-            "type": "boolean"
-        }, 
-        "mediainfo language": {
-            "type": "string"
-        }, 
-        "mediainfo output": {
-            "type": "string"
-        }, 
         "menu stream": {
             "namespace": "ns/medium/resource/stream/text", 
             "plural": true, 
             "type": "object"
+        }, 
+        "meta": {
+            "type": "object"
+        }, 
+        "min length": {
+            "type": "integer"
         }, 
         "minimum quantizer": {
             "type": "integer"
         }, 
         "mixed references": {
             "type": "integer"
+        }, 
+        "mkvmerge flags": {
+            "plural": true, 
+            "type": "string"
         }, 
         "modified date": {
             "type": "date"
@@ -798,6 +821,9 @@
         "open gop": {
             "type": "integer"
         }, 
+        "optimized": {
+            "type": "boolean"
+        }, 
         "order": {
             "type": "integer"
         }, 
@@ -848,6 +874,9 @@
         }, 
         "pixel aspect ratio": {
             "type": "float"
+        }, 
+        "pixel format": {
+            "type": "string"
         }, 
         "place of birth": {
             "type": "string"
@@ -992,6 +1021,9 @@
         "sample count": {
             "type": "integer"
         }, 
+        "sample entry": {
+            "type": "string"
+        }, 
         "sample rate": {
             "format": "frequency", 
             "type": "integer"
@@ -1114,6 +1146,10 @@
             "plural": true, 
             "type": "object"
         }, 
+        "stream": {
+            "description": "Every stream has the namespace of its stream kind, so they are kept as they are", 
+            "type": "list"
+        }, 
         "stream id": {
             "type": "integer"
         }, 
@@ -1147,6 +1183,10 @@
         }, 
         "sub me": {
             "type": "integer"
+        }, 
+        "subtitle filters": {
+            "plural": true, 
+            "type": "string"
         }, 
         "tag date": {
             "type": "date"
@@ -1233,6 +1273,9 @@
         }, 
         "track genealogy": {
             "type": "string"
+        }, 
+        "track id": {
+            "type": "integer"
         }, 
         "track name": {
             "atom": "©nam", 

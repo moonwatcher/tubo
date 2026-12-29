@@ -108,6 +108,234 @@
                 "asset uri"
             ]
         }, 
+        "rule/container/implementation": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.Matroska"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "mkv"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.MP4"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "m4v"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.MP4"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "m4a"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.MP4"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "mp4"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.AudioVideo"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "avi"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.AudioVideo"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "mov"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.Subtitles"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "srt"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.Subtitles"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "ass"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.TableOfContent"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "chp"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.RawAudio"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "ac3"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.RawAudio"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "dts"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.RawAudio"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "flac"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.RawAudio"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "aac"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.RawAudio"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "mp3"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.Image"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "png"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.Image"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "jpg"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }
+            ]
+        }, 
         "rule/genealogy/asset/uri": {
             "branch": [
                 {
@@ -1341,6 +1569,234 @@
                 "album name"
             ]
         }, 
+        "rule/itunes/content/advisory": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "mpaa"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 100
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "G", 
+                        "media kind": 9
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "mpaa"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 200
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "PG", 
+                        "media kind": 9
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "mpaa"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 300
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "PG-13", 
+                        "media kind": 9
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "mpaa"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 400
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "R", 
+                        "media kind": 9
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "mpaa"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 500
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "NC-17", 
+                        "media kind": 9
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "us-tv"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 100
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "TV-Y", 
+                        "media kind": 10
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "us-tv"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 200
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "TV-Y7", 
+                        "media kind": 10
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "us-tv"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 300
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "TV-G", 
+                        "media kind": 10
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "us-tv"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 400
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "TV-PG", 
+                        "media kind": 10
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "us-tv"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 500
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "TV-14", 
+                        "media kind": 10
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "content advisory standard", 
+                            "value": "us-tv"
+                        }, 
+                        {
+                            "property": "content advisory score", 
+                            "value": 600
+                        }
+                    ], 
+                    "equal": {
+                        "content advisory rating": "TV-MA", 
+                        "media kind": 10
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "content advisory rating"
+                    ]
+                }
+            ], 
+            "provide": [
+                "content advisory standard", 
+                "content advisory score"
+            ]
+        }, 
         "rule/itunes/itunextc/parse": {
             "branch": [
                 {
@@ -1386,7 +1842,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "module.core.multimedia.unknow.UnknownJob"
+                            "value": "module.multimedia.queue.container.ContainerJob"
                         }
                     ], 
                     "equal": {
@@ -1400,7 +1856,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "module.core.multimedia.unknow.UnknownJob"
+                            "value": "module.multimedia.queue.container.ContainerJob"
                         }
                     ], 
                     "equal": {
@@ -1414,7 +1870,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "module.core.multimedia.unknow.UnknownJob"
+                            "value": "module.multimedia.queue.container.ContainerJob"
                         }
                     ], 
                     "equal": {
@@ -1428,7 +1884,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "module.core.multimedia.unknow.UnknownJob"
+                            "value": "module.multimedia.queue.container.ContainerJob"
                         }
                     ], 
                     "equal": {
@@ -1442,7 +1898,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "module.core.multimedia.unknow.UnknownJob"
+                            "value": "module.multimedia.queue.container.ContainerJob"
                         }
                     ], 
                     "equal": {
@@ -1456,7 +1912,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "module.core.multimedia.unknow.UnknownJob"
+                            "value": "module.multimedia.queue.container.ContainerJob"
                         }
                     ], 
                     "equal": {
@@ -1470,7 +1926,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "module.core.multimedia.unknow.UnknownJob"
+                            "value": "module.multimedia.queue.container.ContainerJob"
                         }
                     ], 
                     "equal": {
@@ -1643,6 +2099,46 @@
                 "knowledge uri"
             ]
         }, 
+        "rule/knowledge/default/album/name": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "album name", 
+                            "reference": "music album name"
+                        }
+                    ], 
+                    "equal": {
+                        "media kind": 1
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "music album name"
+                    ]
+                }
+            ], 
+            "provide": [
+                "album name"
+            ]
+        }, 
+        "rule/knowledge/default/description": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "description", 
+                            "reference": "long description"
+                        }
+                    ], 
+                    "requires": [
+                        "long description"
+                    ]
+                }
+            ], 
+            "provide": [
+                "description"
+            ]
+        }, 
         "rule/knowledge/default/disc/count": {
             "branch": [
                 {
@@ -1676,6 +2172,24 @@
             ], 
             "provide": [
                 "disc count"
+            ]
+        }, 
+        "rule/knowledge/default/long/description": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "long description", 
+                            "reference": "description"
+                        }
+                    ], 
+                    "requires": [
+                        "description"
+                    ]
+                }
+            ], 
+            "provide": [
+                "long description"
             ]
         }, 
         "rule/knowledge/default/music/track": {
@@ -1739,6 +2253,58 @@
             ], 
             "provide": [
                 "track count"
+            ]
+        }, 
+        "rule/knowledge/default/track/name": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "track name", 
+                            "reference": "movie title"
+                        }
+                    ], 
+                    "equal": {
+                        "media kind": 9
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "movie title"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "track name", 
+                            "reference": "tv episode name"
+                        }
+                    ], 
+                    "equal": {
+                        "media kind": 10
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "tv episode name"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "track name", 
+                            "reference": "music track name"
+                        }
+                    ], 
+                    "equal": {
+                        "media kind": 1
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "music track name"
+                    ]
+                }
+            ], 
+            "provide": [
+                "track name"
             ]
         }, 
         "rule/knowledge/default/tv/episode": {
@@ -3813,6 +4379,298 @@
                 "home uri"
             ]
         }, 
+        "rule/medium/kind": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "mkv"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "mkv", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "m4v"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "m4v", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "m4a"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "m4a", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "mp4"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "mp4", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "avi"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "avi", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "mov"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "mov", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "srt"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "srt", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "ass"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "ass", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "chp"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "chp", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "ac3"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "ac3", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "dts"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "dts", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "flac"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "flac", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "aac"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "aac", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "mp3"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "mp3", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "png"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "png", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "jpg"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "jpg", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "jpg"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "jpeg", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
+                            "value": "ass"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "ssa", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }
+            ]
+        }, 
         "rule/medium/knowledge/uri": {
             "branch": [
                 {
@@ -4100,23 +4958,257 @@
                 "people uri"
             ]
         }, 
+        "rule/medium/resource/basename/canonic": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "format": "{simple tv show name} {track genealogy} {simple tv episode name}.{umid}.{kind}", 
+                            "property": "canonic basename"
+                        }
+                    ], 
+                    "equal": {
+                        "localized": false, 
+                        "media kind": 10
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "simple tv show name", 
+                        "track genealogy", 
+                        "simple tv episode name", 
+                        "umid", 
+                        "kind", 
+                        "localized"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "format": "{simple tv show name} {track genealogy} {simple tv episode name}.{language}.{umid}.{kind}", 
+                            "property": "canonic basename"
+                        }
+                    ], 
+                    "equal": {
+                        "localized": true, 
+                        "media kind": 10
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "simple tv show name", 
+                        "track genealogy", 
+                        "simple tv episode name", 
+                        "umid", 
+                        "kind", 
+                        "language", 
+                        "localized"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "format": "{simple music album name} {track genealogy} {simple music track name}.{umid}.{kind}", 
+                            "property": "canonic basename"
+                        }
+                    ], 
+                    "equal": {
+                        "localized": false, 
+                        "media kind": 1
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "simple music album name", 
+                        "track genealogy", 
+                        "simple music track name", 
+                        "umid", 
+                        "kind", 
+                        "localized"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "format": "{simple music album name} {track genealogy} {simple music track name}.{language}.{umid}.{kind}", 
+                            "property": "canonic basename"
+                        }
+                    ], 
+                    "equal": {
+                        "localized": true, 
+                        "media kind": 1
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "simple music album name", 
+                        "track genealogy", 
+                        "simple music track name", 
+                        "umid", 
+                        "kind", 
+                        "language", 
+                        "localized"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "format": "{simple movie title} {release year}.{umid}.{kind}", 
+                            "property": "canonic basename"
+                        }
+                    ], 
+                    "equal": {
+                        "localized": false, 
+                        "media kind": 9
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "simple movie title", 
+                        "release year", 
+                        "umid", 
+                        "kind", 
+                        "localized"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "format": "{simple movie title} {release year}.{language}.{umid}.{kind}", 
+                            "property": "canonic basename"
+                        }
+                    ], 
+                    "equal": {
+                        "localized": true, 
+                        "media kind": 9
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "simple movie title", 
+                        "release year", 
+                        "umid", 
+                        "kind", 
+                        "language", 
+                        "localized"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "format": "{simple movie title}.{umid}.{kind}", 
+                            "property": "canonic basename"
+                        }
+                    ], 
+                    "equal": {
+                        "localized": false, 
+                        "media kind": 9
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "simple movie title", 
+                        "umid", 
+                        "kind", 
+                        "localized"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "format": "{simple movie title}.{language}.{umid}.{kind}", 
+                            "property": "canonic basename"
+                        }
+                    ], 
+                    "equal": {
+                        "localized": true, 
+                        "media kind": 9
+                    }, 
+                    "requires": [
+                        "media kind", 
+                        "simple movie title", 
+                        "umid", 
+                        "kind", 
+                        "language", 
+                        "localized"
+                    ]
+                }
+            ]
+        }, 
+        "rule/medium/resource/basename/fragment": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "format": "{resource path digest}.{language}.{stream order:>02}.{umid}.{kind}", 
+                            "property": "fragment basename"
+                        }
+                    ], 
+                    "equal": {
+                        "localized": true
+                    }, 
+                    "requires": [
+                        "resource path digest", 
+                        "language", 
+                        "stream order", 
+                        "umid", 
+                        "kind", 
+                        "localized"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "format": "{resource path digest}.{stream order:>02}.{umid}.{kind}", 
+                            "property": "fragment basename"
+                        }
+                    ], 
+                    "equal": {
+                        "localized": false
+                    }, 
+                    "requires": [
+                        "resource path digest", 
+                        "stream order", 
+                        "umid", 
+                        "kind", 
+                        "localized"
+                    ]
+                }
+            ], 
+            "provide": [
+                "fragment basename"
+            ]
+        }, 
+        "rule/medium/resource/basename/implicit": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "basename", 
+                            "reference": "fragment basename"
+                        }
+                    ], 
+                    "equal": {
+                        "routing type": "fragment"
+                    }, 
+                    "order": -1, 
+                    "requires": [
+                        "fragment basename", 
+                        "routing type"
+                    ]
+                }
+            ]
+        }, 
         "rule/medium/resource/basename/parse": {
             "branch": [
                 {
                     "decode": [
                         {
-                            "expression": "^(?P<resource_path_digest>[0-9a-f]{40})(?:\\.(?P<language>[a-z]{2}))?\\.(?P<stream_order>[0-9]{2})\\.(?P<umid>[0-9a-f]{13})\\.(?P<kind>[^\\.]{3})$", 
+                            "expression": "^(?P<resource_path_digest>[0-9a-f]{40})(?:\\.(?P<language>[a-z]{2}))?\\.(?P<stream_order>[0-9]{2})\\.(?P<umid>[0-9a-f]{14})\\.(?P<kind>[^\\.]{3})$", 
                             "flags": 34, 
-                            "property": "file name"
+                            "property": "basename"
                         }
                     ], 
                     "match": {
-                        "expression": "^[0-9a-f]{40}(?:\\.[a-z]{2})?\\.[0-9]{2}\\.[0-9a-f]{13}\\.[^\\.]{3}$", 
+                        "expression": "^[0-9a-f]{40}(?:\\.[a-z]{2})?\\.[0-9]{2}\\.[0-9a-f]{14}\\.[^\\.]{3}$", 
                         "flags": 34, 
-                        "property": "file name"
+                        "property": "basename"
                     }, 
                     "requires": [
-                        "file name"
+                        "basename"
                     ]
                 }, 
                 {
@@ -4296,13 +5388,13 @@
                 "stream order"
             ]
         }, 
-        "rule/medium/resource/directory/canonic": {
+        "rule/medium/resource/dirname/canonic": {
             "branch": [
                 {
                     "apply": [
                         {
                             "format": "{volume path}/tv show/{kind}/{profile}/{simple tv show name}.{tv show umid}/{disc number}.{tv season umid}", 
-                            "property": "canonic directory"
+                            "property": "canonic dirname"
                         }
                     ], 
                     "equal": {
@@ -4323,7 +5415,7 @@
                     "apply": [
                         {
                             "format": "{volume path}/music/{kind}/{profile}/{music album id}/{disc number}", 
-                            "property": "canonic directory"
+                            "property": "canonic dirname"
                         }
                     ], 
                     "equal": {
@@ -4342,7 +5434,7 @@
                     "apply": [
                         {
                             "format": "{volume path}/movie/{kind}/{profile}", 
-                            "property": "canonic directory"
+                            "property": "canonic dirname"
                         }
                     ], 
                     "equal": {
@@ -4355,18 +5447,15 @@
                         "profile"
                     ]
                 }
-            ], 
-            "provide": [
-                "canonic directory"
             ]
         }, 
-        "rule/medium/resource/directory/fragment": {
+        "rule/medium/resource/dirname/fragment": {
             "branch": [
                 {
                     "apply": [
                         {
                             "format": "{temp path}", 
-                            "property": "fragment directory"
+                            "property": "fragment dirname"
                         }
                     ], 
                     "requires": [
@@ -4375,298 +5464,27 @@
                 }
             ], 
             "provide": [
-                "fragment directory"
+                "fragment dirname"
             ]
         }, 
-        "rule/medium/resource/directory/implicit": {
+        "rule/medium/resource/dirname/implicit": {
             "branch": [
                 {
                     "apply": [
                         {
-                            "property": "directory", 
-                            "reference": "canonic directory"
-                        }
-                    ], 
-                    "equal": {
-                        "routing type": "repository"
-                    }, 
-                    "requires": [
-                        "canonic directory", 
-                        "routing type"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "property": "directory", 
-                            "reference": "fragment directory"
+                            "property": "dirname", 
+                            "reference": "fragment dirname"
                         }
                     ], 
                     "equal": {
                         "routing type": "fragment"
                     }, 
+                    "order": -1, 
                     "requires": [
-                        "fragment directory", 
+                        "fragment dirname", 
                         "routing type"
                     ]
                 }
-            ], 
-            "provide": [
-                "directory"
-            ]
-        }, 
-        "rule/medium/resource/filename/canonic": {
-            "branch": [
-                {
-                    "apply": [
-                        {
-                            "format": "{simple tv show name} {track genealogy} {simple tv episode name}.{umid}.{kind}", 
-                            "property": "canonic file name"
-                        }
-                    ], 
-                    "equal": {
-                        "localized": false, 
-                        "media kind": 10
-                    }, 
-                    "requires": [
-                        "media kind", 
-                        "simple tv show name", 
-                        "track genealogy", 
-                        "simple tv episode name", 
-                        "umid", 
-                        "kind", 
-                        "localized"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "{simple tv show name} {track genealogy} {simple tv episode name}.{language}.{umid}.{kind}", 
-                            "property": "canonic file name"
-                        }
-                    ], 
-                    "equal": {
-                        "localized": true, 
-                        "media kind": 10
-                    }, 
-                    "requires": [
-                        "media kind", 
-                        "simple tv show name", 
-                        "track genealogy", 
-                        "simple tv episode name", 
-                        "umid", 
-                        "kind", 
-                        "language", 
-                        "localized"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "{simple music album name} {track genealogy} {simple music track name}.{umid}.{kind}", 
-                            "property": "canonic file name"
-                        }
-                    ], 
-                    "equal": {
-                        "localized": false, 
-                        "media kind": 1
-                    }, 
-                    "requires": [
-                        "media kind", 
-                        "simple music album name", 
-                        "track genealogy", 
-                        "simple music track name", 
-                        "umid", 
-                        "kind", 
-                        "localized"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "{simple music album name} {track genealogy} {simple music track name}.{language}.{umid}.{kind}", 
-                            "property": "canonic file name"
-                        }
-                    ], 
-                    "equal": {
-                        "localized": true, 
-                        "media kind": 1
-                    }, 
-                    "requires": [
-                        "media kind", 
-                        "simple music album name", 
-                        "track genealogy", 
-                        "simple music track name", 
-                        "umid", 
-                        "kind", 
-                        "language", 
-                        "localized"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "{simple movie title} {release year}.{umid}.{kind}", 
-                            "property": "canonic file name"
-                        }
-                    ], 
-                    "equal": {
-                        "localized": false, 
-                        "media kind": 9
-                    }, 
-                    "requires": [
-                        "media kind", 
-                        "simple movie title", 
-                        "release year", 
-                        "umid", 
-                        "kind", 
-                        "localized"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "{simple movie title} {release year}.{language}.{umid}.{kind}", 
-                            "property": "canonic file name"
-                        }
-                    ], 
-                    "equal": {
-                        "localized": true, 
-                        "media kind": 9
-                    }, 
-                    "requires": [
-                        "media kind", 
-                        "simple movie title", 
-                        "release year", 
-                        "umid", 
-                        "kind", 
-                        "language", 
-                        "localized"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "{simple movie title}.{umid}.{kind}", 
-                            "property": "canonic file name"
-                        }
-                    ], 
-                    "equal": {
-                        "localized": false, 
-                        "media kind": 9
-                    }, 
-                    "requires": [
-                        "media kind", 
-                        "simple movie title", 
-                        "umid", 
-                        "kind", 
-                        "localized"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "{simple movie title}.{language}.{umid}.{kind}", 
-                            "property": "canonic file name"
-                        }
-                    ], 
-                    "equal": {
-                        "localized": true, 
-                        "media kind": 9
-                    }, 
-                    "requires": [
-                        "media kind", 
-                        "simple movie title", 
-                        "umid", 
-                        "kind", 
-                        "language", 
-                        "localized"
-                    ]
-                }
-            ], 
-            "provide": [
-                "canonic file name"
-            ]
-        }, 
-        "rule/medium/resource/filename/fragment": {
-            "branch": [
-                {
-                    "apply": [
-                        {
-                            "format": "{resource path digest}.{language}.{stream order:>02}.{umid}.{kind}", 
-                            "property": "fragment file name"
-                        }
-                    ], 
-                    "equal": {
-                        "localized": true
-                    }, 
-                    "requires": [
-                        "resource path digest", 
-                        "language", 
-                        "stream order", 
-                        "umid", 
-                        "kind", 
-                        "localized"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "{resource path digest}.{stream order:>02}.{umid}.{kind}", 
-                            "property": "fragment file name"
-                        }
-                    ], 
-                    "equal": {
-                        "localized": false
-                    }, 
-                    "requires": [
-                        "resource path digest", 
-                        "stream order", 
-                        "umid", 
-                        "kind", 
-                        "localized"
-                    ]
-                }
-            ], 
-            "provide": [
-                "fragment file name"
-            ]
-        }, 
-        "rule/medium/resource/filename/implicit": {
-            "branch": [
-                {
-                    "apply": [
-                        {
-                            "property": "file name", 
-                            "reference": "canonic file name"
-                        }
-                    ], 
-                    "equal": {
-                        "routing type": "repository"
-                    }, 
-                    "requires": [
-                        "canonic file name", 
-                        "routing type"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "property": "file name", 
-                            "reference": "fragment file name"
-                        }
-                    ], 
-                    "equal": {
-                        "routing type": "fragment"
-                    }, 
-                    "requires": [
-                        "fragment file name", 
-                        "routing type"
-                    ]
-                }
-            ], 
-            "provide": [
-                "file name"
             ]
         }, 
         "rule/medium/resource/fragment/uri": {
@@ -4860,44 +5678,6 @@
             ], 
             "provide": [
                 "localized"
-            ]
-        }, 
-        "rule/medium/resource/path/canonic": {
-            "branch": [
-                {
-                    "apply": [
-                        {
-                            "format": "{canonic directory}/{canonic file name}", 
-                            "property": "canonic path"
-                        }
-                    ], 
-                    "requires": [
-                        "canonic directory", 
-                        "canonic file name"
-                    ]
-                }
-            ], 
-            "provide": [
-                "canonic path"
-            ]
-        }, 
-        "rule/medium/resource/path/implicit": {
-            "branch": [
-                {
-                    "apply": [
-                        {
-                            "format": "{directory}/{file name}", 
-                            "property": "path"
-                        }
-                    ], 
-                    "requires": [
-                        "directory", 
-                        "file name"
-                    ]
-                }
-            ], 
-            "provide": [
-                "path"
             ]
         }, 
         "rule/medium/resource/track/genealogy": {

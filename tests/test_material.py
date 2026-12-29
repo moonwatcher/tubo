@@ -1,0 +1,103 @@
+# -*- coding: utf-8 -*-
+"""
+Which files take part in an action, and in what order they are preferred.
+
+Run with: python3 tests/test_material.py
+"""
+
+import json
+import logging
+import os
+import sys
+import tempfile
+import unittest
+
+# appended, not inserted: the project must not hide modules python itself needs
+sys.path.append(os.environ.get('TUBO_SOURCE') or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+try:
+    from environment import Environment
+    from ontology import Ontology
+    from module.multimedia.queue.container import Pivot, Transform
+except ImportError as e:
+    raise unittest.SkipTest('environment can not be loaded here: {}'.format(e))
+
+logging.disable(logging.CRITICAL)
+home = tempfile.TemporaryDirectory()
+with open(os.path.join(home.name, 'setting.json'), 'w') as f:
+    json.dump({ 'system': { 'host': 'test', 'repository': 'test', 'language': 'en' }, 'repository': { 'test': { 'mongodb': { 'host': 'localhost', 'database': 'none' } } } }, f)
+before = os.environ.get('TUBO_HOME')
+os.environ['TUBO_HOME'] = home.name
+env = Environment()
+env.ignite({ 'action': 'get' })
+if before is None: del os.environ['TUBO_HOME']
+else: os.environ['TUBO_HOME'] = before
+logging.disable(logging.NOTSET)
+
+class Resource(object):
+    def __init__(self, uri, location, stream):
+        self.env = env
+        self.uri = uri
+        self.location = Ontology(env, 'ns/service/genealogy', location)
+        self.stream = [ Ontology(env, env.enumeration['stream kind'].find(s['stream kind']).node['namespace'], s) for s in stream ]
+
+def transform(setting, *resource):
+    result = Transform(resource[0], None)
+    result.pivot = [ Pivot(r) for r in resource ]
+    result.choose(setting)
+    return [ (p.resource.uri, s['language'], s['stream kind']) for p in result.pivot for s in p.stream ]
+
+ENGLISH = Resource('en', { 'kind': 'srt', 'profile': 'clean', 'language': 'en' }, [ { 'stream kind': 'caption', 'language': 'en' } ])
+HEBREW = Resource('he', { 'kind': 'srt', 'profile': 'clean', 'language': 'he' }, [ { 'stream kind': 'caption', 'language': 'he' } ])
+TRACK = [ { 'mode': 'choose', 'branch': [ { 'stream kind': 'caption' } ] } ]
+BRANCH = [ { 'kind': 'srt', 'language': 'en' }, { 'kind': 'srt', 'language': 'he' } ]
+
+class Material(unittest.TestCase):
+    def test_choose_takes_the_first_preferred(self):
+        self.assertEqual(transform({ 'mode': 'choose', 'branch': BRANCH, 'track': TRACK }, HEBREW, ENGLISH), [ ('en', 'en', 'caption') ])
+        self.assertEqual(transform({ 'mode': 'choose', 'branch': BRANCH, 'track': TRACK }, HEBREW), [ ('he', 'he', 'caption') ])
+
+    def test_select_takes_all(self):
+        self.assertEqual(len(transform({ 'mode': 'select', 'branch': BRANCH, 'track': TRACK }, HEBREW, ENGLISH)), 2)
+
+    def location(self, **node):
+        return Ontology(env, 'ns/medium/resource/url/decode', dict(node, **{ 'inode type': 'file' }))
+
+    def test_kind_of_a_file_in_the_library(self):
+        for name, kind in (('unforgiven 1992.09000000000014.mkv', 'mkv'), ('unforgiven 1992.he.09000000000014.srt', 'srt'), ('tmdb33 whatever.mkv', 'mkv')):
+            self.assertEqual(self.location(basename=name, dirname='/x')['kind'], kind)
+
+    def test_every_kind_has_a_class(self):
+        for kind, name in (('mkv', 'Matroska'), ('m4v', 'MP4'), ('srt', 'Subtitles'), ('chp', 'TableOfContent'), ('png', 'Image'), ('ac3', 'RawAudio')):
+            location = Ontology(env, 'ns/service/genealogy', { 'kind': kind })
+            self.assertEqual(location['implementation'], 'module.multimedia.material.' + name)
+
+    def test_subtitles_are_localized(self):
+        self.assertTrue(Ontology(env, 'ns/service/genealogy', { 'kind': 'srt' })['localized'])
+        self.assertFalse(Ontology(env, 'ns/service/genealogy', { 'kind': 'mkv' })['localized'])
+
+    def test_presets_do_not_ask_for_what_is_not_there(self):
+        for name, preset in env.preset.items():
+            for action, setting in (preset['action'] or {}).items():
+                for template in (setting or {}).get('transform', ()):
+                    for rule in template['track']:
+                        for f in (rule.get('override') or {}).get('subtitle filters', ()):
+                            self.assertIn(f, env.subtitle_filter, '{} {}'.format(name, action))
+
+class Tags(unittest.TestCase):
+    def tag(self, **node):
+        return Ontology(env, 'ns/medium/resource/meta/tag', { k.replace('_', ' '): v for k, v in node.items() })
+
+    def test_movie(self):
+        tag = self.tag(media_kind=9, movie_title='The Full Monty', directors=['Peter Cattaneo'], content_advisory_rating='R', description='Six men')
+        for k, v in { 'track name': 'The Full Monty', 'sort name': 'Full Monty', 'artist name': 'Peter Cattaneo', 'long description': 'Six men',
+                      'content advisory standard': 'mpaa', 'content advisory score': 400 }.items():
+            self.assertEqual(tag[k], v)
+
+    def test_episode(self):
+        tag = self.tag(media_kind=10, tv_show_name='Fawlty Towers', tv_episode_name='A Touch of Class', disc_number=1, track_number=1)
+        for k, v in { 'track name': 'A Touch of Class', 'album name': 'Fawlty Towers, Season 1', 'artist name': 'Fawlty Towers', 'tv season number': 1 }.items():
+            self.assertEqual(tag[k], v)
+
+if __name__ == '__main__':
+    unittest.main()

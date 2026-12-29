@@ -26,9 +26,16 @@ class Resource(object):
             if 'resource uri' in location:
                 if 'home uri' in location:
                     try:
-                        resource = globals()[location['implementation']](env, location, context)
-                    except TypeError:
-                        raise ConfigurationError('unknown implementation class %s', location['implementation'])
+                        # a module brings its own classes, the way it does for jobs
+                        name = location['implementation']
+                        if '.' in name:
+                            module, name = name.rsplit('.', 1)
+                            implementation = getattr(__import__(module, fromlist=[name]), name)
+                        else:
+                            implementation = globals()[name]
+                    except (ImportError, AttributeError, KeyError) as e:
+                        raise ConfigurationError('unknown implementation class {}: {}'.format(location['implementation'], e))
+                    resource = implementation(env, location, context)
                 else:
                     raise UnresolvableResourceError('insufficient information to determine resource home uri from location:\n{}'.format(env.to_json(location)))
             else:

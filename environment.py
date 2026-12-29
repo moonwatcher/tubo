@@ -1046,6 +1046,10 @@ class Environment(object):
         return self.state['command']
 
     @property
+    def subtitle_filter(self):
+        return self.state['subtitle filter']
+
+    @property
     def preset(self):
         return self.state['preset']
 

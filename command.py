@@ -349,6 +349,10 @@ class Command(object):
                 if self.errorcode is not None:
                     if self.returncode in self.errorcode:
                         message = '{} : {}'.format(message, self.errorcode[self.returncode]['message'])
+
+                # what the program itself said last is usually the reason
+                said = [ line.strip() for line in (self.error or self.output or '').splitlines() if line.strip() ]
+                if said: message = '{} : {}'.format(message, said[-1])
                 raise UnsuccessfulTerminationError(message)
 
         # debug mode only prints the encoded command

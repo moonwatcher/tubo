@@ -1568,8 +1568,32 @@
                 "tmdb"
             ]
         }, 
+        "ns/medium/m4a/resource": {
+            "extend": "ns/medium/resource"
+        }, 
+        "ns/medium/m4v/resource": {
+            "extend": "ns/medium/resource"
+        }, 
+        "ns/medium/mkv/resource": {
+            "extend": "ns/medium/resource"
+        }, 
+        "ns/medium/resource": {
+            "element": {
+                "hint": {
+                    "namespace": "ns/medium/resource/hint", 
+                    "type": "object"
+                }, 
+                "meta": {
+                    "namespace": "ns/medium/resource/meta", 
+                    "type": "object"
+                }, 
+                "stream": null
+            }
+        }, 
         "ns/medium/resource/hint": {
-            "element": {}, 
+            "element": {
+                "delay": null
+            }, 
             "synonym": [
                 "keyword"
             ]
@@ -1653,6 +1677,7 @@
                 "format": {
                     "mediainfo": "Format"
                 }, 
+                "free space": null, 
                 "gapless": null, 
                 "genre name": {
                     "mediainfo": "Genre"
@@ -1727,6 +1752,7 @@
                 "online extras": {
                     "mediainfo": "url"
                 }, 
+                "optimized": null, 
                 "original artist": {
                     "mediainfo": "ope"
                 }, 
@@ -2103,6 +2129,10 @@
                 }
             }, 
             "rule": [
+                "rule/knowledge/default/description", 
+                "rule/knowledge/default/long/description", 
+                "rule/knowledge/default/album/name", 
+                "rule/knowledge/default/track/name", 
                 "rule/knowledge/disc/position", 
                 "rule/knowledge/track/position", 
                 "rule/knowledge/default/track/count", 
@@ -2117,7 +2147,8 @@
                 "rule/knowledge/sort/show", 
                 "rule/knowledge/artist/info", 
                 "rule/itunes/itunextc/parse", 
-                "rule/itunes/album/name"
+                "rule/itunes/album/name", 
+                "rule/itunes/content/advisory"
             ], 
             "synonym": [
                 "subler", 
@@ -2164,6 +2195,7 @@
                 "encoded date": {
                     "mediainfo": "Encoded_Date"
                 }, 
+                "ffmpeg parameters": null, 
                 "format": {
                     "mediainfo": "Format"
                 }, 
@@ -2176,10 +2208,12 @@
                     "mediainfo": "Language_String3"
                 }, 
                 "primary": null, 
+                "resource path digest": null, 
                 "routing type": null, 
                 "sample count": {
                     "mediainfo": "SamplingCount"
                 }, 
+                "sample entry": null, 
                 "sample rate": {
                     "format": "frequency", 
                     "mediainfo": "SamplingRate"
@@ -2203,7 +2237,9 @@
                 }, 
                 "stream type": {
                     "mediainfo": "StreamKind"
-                }
+                }, 
+                "tasks": null, 
+                "track id": null
             }, 
             "rule": [
                 "rule/medium/stream/default/position", 
@@ -2252,10 +2288,15 @@
                     "format": "pixel", 
                     "mediainfo": "Height"
                 }, 
+                "kind": null, 
                 "language": {
                     "mediainfo": "Language_String3"
                 }, 
+                "max length": null, 
+                "min length": null, 
+                "pixel format": null, 
                 "primary": null, 
+                "resource path digest": null, 
                 "routing type": null, 
                 "stream kind": null, 
                 "stream kind position": {
@@ -2277,6 +2318,7 @@
                 "stream type": {
                     "mediainfo": "StreamKind"
                 }, 
+                "tasks": null, 
                 "width": {
                     "format": "pixel", 
                     "mediainfo": "Width"
@@ -2309,6 +2351,7 @@
                 "bit rate mode": {
                     "mediainfo": "BitRate_Mode"
                 }, 
+                "content": null, 
                 "default": {
                     "mediainfo": "Default"
                 }, 
@@ -2321,6 +2364,7 @@
                 "encoded date": {
                     "mediainfo": "Encoded_Date"
                 }, 
+                "forced": null, 
                 "format": {
                     "mediainfo": "Format"
                 }, 
@@ -2328,11 +2372,14 @@
                     "mediainfo": "Format_Profile", 
                     "plural format": "mediainfo value list"
                 }, 
+                "kind": null, 
                 "language": {
                     "mediainfo": "Language_String3"
                 }, 
                 "primary": null, 
+                "resource path digest": null, 
                 "routing type": null, 
+                "sample entry": null, 
                 "stream kind": null, 
                 "stream kind position": {
                     "mediainfo": "StreamKindPos"
@@ -2352,7 +2399,10 @@
                 }, 
                 "stream type": {
                     "mediainfo": "StreamKind"
-                }
+                }, 
+                "subtitle filters": null, 
+                "tasks": null, 
+                "track id": null
             }, 
             "rule": [
                 "rule/medium/stream/default/position", 
@@ -2397,6 +2447,7 @@
                 "display aspect ratio": {
                     "mediainfo": "DisplayAspectRatio"
                 }, 
+                "dolby vision profile": null, 
                 "duration": {
                     "mediainfo": "Duration"
                 }, 
@@ -2436,14 +2487,18 @@
                     "format": "pixel", 
                     "mediainfo": "Height"
                 }, 
+                "kind": null, 
                 "language": {
                     "mediainfo": "Language_String3"
                 }, 
                 "pixel aspect ratio": {
                     "mediainfo": "PixelAspectRatio"
                 }, 
+                "pixel format": null, 
                 "primary": null, 
+                "resource path digest": null, 
                 "routing type": null, 
+                "sample entry": null, 
                 "stream kind": null, 
                 "stream kind position": {
                     "mediainfo": "StreamKindPos"
@@ -2464,6 +2519,8 @@
                 "stream type": {
                     "mediainfo": "StreamKind"
                 }, 
+                "tasks": null, 
+                "track id": null, 
                 "video profile": null, 
                 "width": {
                     "format": "pixel", 
@@ -2486,7 +2543,6 @@
                 "album handle": null, 
                 "album name": null, 
                 "character name": null, 
-                "directory": null, 
                 "disc number": null, 
                 "imdb movie id": null, 
                 "imdb person id": null, 
@@ -2699,17 +2755,72 @@
                 "mediainfo"
             ]
         }, 
-        "ns/program/mediainfo": {
+        "ns/program/ffmpeg": {
             "element": {
-                "mediainfo full": {
-                    "cli": "--Full"
-                }, 
-                "mediainfo language": {
-                    "cli": "--Language"
-                }, 
-                "mediainfo output": {
-                    "cli": "--Output"
-                }, 
+                "positional": null, 
+                "stderr path": null, 
+                "stdout path": null, 
+                "work directory": null
+            }, 
+            "rule": [
+                "rule/system/default/stdout/path", 
+                "rule/system/default/stderr/path"
+            ], 
+            "synonym": [
+                "cli", 
+                "keyword"
+            ]
+        }, 
+        "ns/program/handbrake": {
+            "element": {
+                "positional": null, 
+                "stderr path": null, 
+                "stdout path": null, 
+                "work directory": null
+            }, 
+            "rule": [
+                "rule/system/default/stdout/path", 
+                "rule/system/default/stderr/path"
+            ], 
+            "synonym": [
+                "cli", 
+                "keyword"
+            ]
+        }, 
+        "ns/program/mkvextract": {
+            "element": {
+                "positional": null, 
+                "stderr path": null, 
+                "stdout path": null, 
+                "work directory": null
+            }, 
+            "rule": [
+                "rule/system/default/stdout/path", 
+                "rule/system/default/stderr/path"
+            ], 
+            "synonym": [
+                "cli", 
+                "keyword"
+            ]
+        }, 
+        "ns/program/mkvmerge": {
+            "element": {
+                "positional": null, 
+                "stderr path": null, 
+                "stdout path": null, 
+                "work directory": null
+            }, 
+            "rule": [
+                "rule/system/default/stdout/path", 
+                "rule/system/default/stderr/path"
+            ], 
+            "synonym": [
+                "cli", 
+                "keyword"
+            ]
+        }, 
+        "ns/program/mp4kit": {
+            "element": {
                 "positional": null, 
                 "stderr path": null, 
                 "stdout path": null, 
@@ -2752,9 +2863,10 @@
                 "credit uri": null, 
                 "department id": null, 
                 "department uuid": null, 
-                "directory": null, 
                 "disc number": null, 
                 "essence": null, 
+                "fragment basename": null, 
+                "fragment dirname": null, 
                 "genre id": null, 
                 "genre name": null, 
                 "genre type": null, 
@@ -2799,6 +2911,8 @@
                 "language": {
                     "tmdb": "language"
                 }, 
+                "mkvmerge flags": null, 
+                "movie asset uri": null, 
                 "movie handle": null, 
                 "movie id": null, 
                 "movie title": {
@@ -2812,6 +2926,7 @@
                     "itunes": "term"
                 }, 
                 "music album uuid": null, 
+                "music track asset uri": null, 
                 "music track id": null, 
                 "music track name": null, 
                 "music track uuid": null, 
@@ -2877,11 +2992,13 @@
                 "tmdb tv episode id": null, 
                 "tmdb tv season id": null, 
                 "tmdb tv show id": null, 
+                "track genealogy": null, 
                 "track name": null, 
                 "track number": null, 
                 "trimmed imdb movie id": {
                     "rottentomatoes": "id"
                 }, 
+                "tv episode asset uri": null, 
                 "tv episode id": null, 
                 "tv episode name": null, 
                 "tv episode uuid": null, 
@@ -2934,13 +3051,16 @@
                 "rule/local/qualified/tv/episode/uri", 
                 "rule/local/qualified/tv/season/uri", 
                 "rule/local/qualified/tv/show/uri", 
+                "rule/asset/qualified/movie/uri", 
+                "rule/asset/qualified/music/track/uri", 
+                "rule/asset/qualified/tv/episode/uri", 
                 "rule/medium/home/uri", 
                 "rule/medium/knowledge/uri", 
                 "rule/medium/people/uri", 
                 "rule/medium/credit/uri", 
                 "rule/system/essence", 
-                "rule/medium/resource/filename/fragment", 
-                "rule/medium/resource/directory/fragment", 
+                "rule/medium/resource/basename/fragment", 
+                "rule/medium/resource/dirname/fragment", 
                 "rule/system/temp/location", 
                 "rule/system/volume/location", 
                 "rule/medium/resource/track/genealogy", 
@@ -2994,6 +3114,7 @@
                 "crop": null, 
                 "quantizer": null, 
                 "query": null, 
+                "routing type": null, 
                 "source frame rate": null, 
                 "target frame rate": null, 
                 "time shift": null

@@ -20,7 +20,7 @@
                                 {
                                     "branch": [
                                         {
-                                            "language": "he", 
+                                            "language": "en", 
                                             "stream kind": "caption"
                                         }
                                     ], 
@@ -46,7 +46,7 @@
                                 {
                                     "branch": [
                                         {
-                                            "language": "en", 
+                                            "language": "he", 
                                             "stream kind": "caption"
                                         }
                                     ], 
@@ -121,7 +121,8 @@
                                         "tasks": [
                                             {
                                                 "action": "transcode", 
-                                                "kind": "chp"
+                                                "kind": "chp", 
+                                                "preset": "default"
                                             }
                                         ]
                                     }
@@ -260,532 +261,6 @@
             }, 
             "description": "A preset for prepare to explode, transcode DTS and FLAC tracks to AC3 and repack the fragments"
         }, 
-        "atv2": {
-            "action": {
-                "transcode": {
-                    "pivot": [
-                        {
-                            "operator": "this"
-                        }
-                    ], 
-                    "transform": [
-                        {
-                            "branch": [
-                                {
-                                    "kind": "mkv"
-                                }, 
-                                {
-                                    "kind": "m4v"
-                                }
-                            ], 
-                            "description": "Audio and video streams from a matroska or m4v file", 
-                            "mode": "choose", 
-                            "override": {
-                                "profile": "High@L3.1"
-                            }, 
-                            "track": [
-                                {
-                                    "branch": [
-                                        {
-                                            "stream kind": "video"
-                                        }
-                                    ], 
-                                    "description": "Transcode the main video track to H.264", 
-                                    "mode": "choose", 
-                                    "override": {
-                                        "handbrake parameters": {
-                                            "--encoder": "x264", 
-                                            "--h264-level": "3.1", 
-                                            "--large-file": null, 
-                                            "--loose-anamorphic": null, 
-                                            "--maxHeight": 720, 
-                                            "--maxWidth": 1280, 
-                                            "--modulus": 2, 
-                                            "--pfr": null, 
-                                            "--quality": 18, 
-                                            "--rate": 30, 
-                                            "--x264-preset": "slow", 
-                                            "--x264-profile": "high"
-                                        }, 
-                                        "handbrake x264 settings": {
-                                            "subme": 9, 
-                                            "trellis": 2, 
-                                            "vbv-bufsize": 17500, 
-                                            "vbv-maxrate": 17500
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "kind": "ac3", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "kind": "aac", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Copy aac and ac3 audio tracks", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": "auto", 
-                                            "--aencoder": "copy", 
-                                            "--mixdown": "auto"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "channels": 6, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 5, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 4, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 6, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 5, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 4, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode 6,5 and 4 channels flac or dts to 448kbps ac3", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 448, 
-                                            "--aencoder": "ac3"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "channels": 3, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 2, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 3, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 2, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode 3 and 2 channels flac or dts to 256kbps ac3", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 256, 
-                                            "--aencoder": "ac3"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "channels": 1, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 1, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode 1 channel flac or dts to 192kbps ac3", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 192, 
-                                            "--aencoder": "ac3"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode flac or dts to 256kbps Dolby Pro Logic II aac", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 256, 
-                                            "--aencoder": "ca_aac", 
-                                            "--mixdown": "dpl2"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "kind": "ac3", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode ac3 to 160kbps Dolby Pro Logic II aac", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 160, 
-                                            "--aencoder": "ca_aac", 
-                                            "--mixdown": "dpl2"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "channels": 2, 
-                                            "kind": "mp3", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 2, 
-                                            "kind": "ogg", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode mp3 or vorbis stereo tracks to 128kbps stereo aac", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 128, 
-                                            "--aencoder": "ca_aac", 
-                                            "--mixdown": "stereo"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "channels": 1, 
-                                            "kind": "mp3", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 1, 
-                                            "kind": "ogg", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode mono mp3 or vorbis tracks to 64kbps mono aac", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 64, 
-                                            "--aencoder": "ca_aac", 
-                                            "--mixdown": "mono"
-                                        }
-                                    }
-                                }
-                            ]
-                        }
-                    ]
-                }
-            }, 
-            "description": "Apple TV 2 transcoding presets"
-        }, 
-        "atv3": {
-            "action": {
-                "transcode": {
-                    "pivot": [
-                        {
-                            "operator": "this"
-                        }
-                    ], 
-                    "transform": [
-                        {
-                            "branch": [
-                                {
-                                    "kind": "mkv"
-                                }, 
-                                {
-                                    "kind": "m4v"
-                                }
-                            ], 
-                            "description": "Audio and video streams from a matroska or m4v file", 
-                            "mode": "choose", 
-                            "override": {
-                                "profile": "High@L4.0"
-                            }, 
-                            "track": [
-                                {
-                                    "branch": [
-                                        {
-                                            "stream kind": "video"
-                                        }
-                                    ], 
-                                    "description": "Transcode the main video track to H.264", 
-                                    "mode": "choose", 
-                                    "override": {
-                                        "handbrake parameters": {
-                                            "--encoder": "x264", 
-                                            "--h264-level": "4.0", 
-                                            "--large-file": null, 
-                                            "--loose-anamorphic": null, 
-                                            "--maxHeight": 1080, 
-                                            "--maxWidth": 1920, 
-                                            "--modulus": 2, 
-                                            "--pfr": null, 
-                                            "--quality": 18, 
-                                            "--rate": 30, 
-                                            "--x264-preset": "slow", 
-                                            "--x264-profile": "high"
-                                        }, 
-                                        "handbrake x264 settings": {
-                                            "subme": 9, 
-                                            "trellis": 2, 
-                                            "vbv-bufsize": 31250, 
-                                            "vbv-maxrate": 25000
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "kind": "ac3", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "kind": "aac", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Copy aac and ac3 audio tracks", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": "auto", 
-                                            "--aencoder": "copy", 
-                                            "--mixdown": "auto"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "channels": 6, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 5, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 4, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 6, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 5, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 4, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode 6,5 and 4 channels flac or dts to 448kbps ac3", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 448, 
-                                            "--aencoder": "ac3"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "channels": 3, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 2, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 3, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 2, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode 3 and 2 channels flac or dts to 256kbps ac3", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 256, 
-                                            "--aencoder": "ac3"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "channels": 1, 
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 1, 
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode 1 channel flac or dts to 192kbps ac3", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 192, 
-                                            "--aencoder": "ac3"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "kind": "dts", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode flac or dts to 256kbps Dolby Pro Logic II aac", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 256, 
-                                            "--aencoder": "ca_aac", 
-                                            "--mixdown": "dpl2"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "kind": "ac3", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode ac3 to 160kbps Dolby Pro Logic II aac", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 160, 
-                                            "--aencoder": "ca_aac", 
-                                            "--mixdown": "dpl2"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "channels": 2, 
-                                            "kind": "mp3", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 2, 
-                                            "kind": "ogg", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode mp3 or vorbis stereo tracks to 128kbps stereo aac", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 128, 
-                                            "--aencoder": "ca_aac", 
-                                            "--mixdown": "stereo"
-                                        }
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "channels": 1, 
-                                            "kind": "mp3", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "channels": 1, 
-                                            "kind": "ogg", 
-                                            "stream kind": "audio"
-                                        }
-                                    ], 
-                                    "description": "Transcode mono mp3 or vorbis tracks to 64kbps mono aac", 
-                                    "mode": "select", 
-                                    "override": {
-                                        "handbrake audio encoder settings": {
-                                            "--ab": 64, 
-                                            "--aencoder": "ca_aac", 
-                                            "--mixdown": "mono"
-                                        }
-                                    }
-                                }
-                            ]
-                        }
-                    ]
-                }
-            }, 
-            "description": "Apple TV 3 transcoding presets"
-        }, 
         "clean": {
             "action": {
                 "transcode": {
@@ -810,6 +285,24 @@
                                 {
                                     "branch": [
                                         {
+                                            "language": "en", 
+                                            "stream kind": "caption"
+                                        }
+                                    ], 
+                                    "description": "English subtitles", 
+                                    "mode": "choose", 
+                                    "override": {
+                                        "subtitle filters": [
+                                            "noise", 
+                                            "typo", 
+                                            "english typo", 
+                                            "leftover"
+                                        ]
+                                    }
+                                }, 
+                                {
+                                    "branch": [
+                                        {
                                             "language": "he", 
                                             "stream kind": "caption"
                                         }
@@ -822,24 +315,6 @@
                                             "hebrew noise", 
                                             "typo", 
                                             "punctuation", 
-                                            "leftover"
-                                        ]
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
-                                            "language": "en", 
-                                            "stream kind": "caption"
-                                        }
-                                    ], 
-                                    "description": "English subtitles", 
-                                    "mode": "choose", 
-                                    "override": {
-                                        "subtitle filters": [
-                                            "noise", 
-                                            "typo", 
-                                            "english typo", 
                                             "leftover"
                                         ]
                                     }
@@ -874,12 +349,12 @@
                                     "branch": [
                                         {
                                             "kind": "srt", 
-                                            "language": "he", 
+                                            "language": "en", 
                                             "stream kind": "caption"
                                         }, 
                                         {
                                             "kind": "ass", 
-                                            "language": "he", 
+                                            "language": "en", 
                                             "stream kind": "caption"
                                         }
                                     ], 
@@ -906,12 +381,12 @@
                                     "branch": [
                                         {
                                             "kind": "srt", 
-                                            "language": "en", 
+                                            "language": "he", 
                                             "stream kind": "caption"
                                         }, 
                                         {
                                             "kind": "ass", 
-                                            "language": "en", 
+                                            "language": "he", 
                                             "stream kind": "caption"
                                         }
                                     ], 
@@ -1025,18 +500,6 @@
                                 {
                                     "branch": [
                                         {
-                                            "language": "he", 
-                                            "stream kind": "caption"
-                                        }
-                                    ], 
-                                    "mode": "choose", 
-                                    "override": {
-                                        "stream name": "Normal"
-                                    }
-                                }, 
-                                {
-                                    "branch": [
-                                        {
                                             "language": "en", 
                                             "stream kind": "caption"
                                         }
@@ -1045,35 +508,17 @@
                                     "override": {
                                         "stream name": "Normal"
                                     }
-                                }
-                            ]
-                        }, 
-                        {
-                            "branch": [
-                                {
-                                    "kind": "srt", 
-                                    "language": "he", 
-                                    "profile": "clean"
                                 }, 
-                                {
-                                    "kind": "srt", 
-                                    "language": "en", 
-                                    "profile": "clean"
-                                }
-                            ], 
-                            "description": "First of hebrew or english subtitles as swedish", 
-                            "mode": "choose", 
-                            "track": [
                                 {
                                     "branch": [
                                         {
+                                            "language": "he", 
                                             "stream kind": "caption"
                                         }
                                     ], 
                                     "mode": "choose", 
                                     "override": {
-                                        "language": "sv", 
-                                        "stream name": "Smart"
+                                        "stream name": "Normal"
                                     }
                                 }
                             ]
@@ -1082,17 +527,17 @@
                             "branch": [
                                 {
                                     "kind": "chp", 
-                                    "language": "he"
+                                    "language": "en"
                                 }, 
                                 {
                                     "kind": "chp", 
-                                    "language": "en"
+                                    "language": "he"
                                 }, 
                                 {
                                     "kind": "chp"
                                 }
                             ], 
-                            "description": "First of hebrew or english or other chapter track", 
+                            "description": "First of english or hebrew or other chapter track", 
                             "mode": "choose", 
                             "track": [
                                 {
@@ -1389,22 +834,9 @@
                                     "profile": "clean"
                                 }
                             ], 
-                            "description": "All hebrew and english subtitles of the clean profile", 
+                            "description": "All english and hebrew subtitles of the clean profile", 
                             "mode": "select", 
                             "track": [
-                                {
-                                    "branch": [
-                                        {
-                                            "language": "he", 
-                                            "stream kind": "caption"
-                                        }
-                                    ], 
-                                    "mode": "choose", 
-                                    "override": {
-                                        "height": 0.132, 
-                                        "stream name": "Normal"
-                                    }
-                                }, 
                                 {
                                     "branch": [
                                         {
@@ -1417,36 +849,18 @@
                                         "height": 0.132, 
                                         "stream name": "Normal"
                                     }
-                                }
-                            ]
-                        }, 
-                        {
-                            "branch": [
-                                {
-                                    "kind": "srt", 
-                                    "language": "he", 
-                                    "profile": "clean"
                                 }, 
-                                {
-                                    "kind": "srt", 
-                                    "language": "en", 
-                                    "profile": "clean"
-                                }
-                            ], 
-                            "description": "First of hebrew or english subtitles as swedish", 
-                            "mode": "choose", 
-                            "track": [
                                 {
                                     "branch": [
                                         {
+                                            "language": "he", 
                                             "stream kind": "caption"
                                         }
                                     ], 
                                     "mode": "choose", 
                                     "override": {
-                                        "height": 0.148, 
-                                        "language": "sv", 
-                                        "stream name": "Smart"
+                                        "height": 0.132, 
+                                        "stream name": "Normal"
                                     }
                                 }
                             ]
@@ -1455,16 +869,16 @@
                             "branch": [
                                 {
                                     "kind": "png", 
-                                    "language": "he", 
+                                    "language": "en", 
                                     "profile": "normal"
                                 }, 
                                 {
                                     "kind": "png", 
-                                    "language": "en", 
+                                    "language": "he", 
                                     "profile": "normal"
                                 }
                             ], 
-                            "description": "First of hebrew or english artwork", 
+                            "description": "First of english or hebrew artwork", 
                             "mode": "choose", 
                             "track": [
                                 {
@@ -1481,14 +895,14 @@
                             "branch": [
                                 {
                                     "kind": "chp", 
-                                    "language": "he"
+                                    "language": "en"
                                 }, 
                                 {
                                     "kind": "chp", 
-                                    "language": "en"
+                                    "language": "he"
                                 }
                             ], 
-                            "description": "First of hebrew or english chapter track", 
+                            "description": "First of english or hebrew chapter track", 
                             "mode": "choose", 
                             "track": [
                                 {

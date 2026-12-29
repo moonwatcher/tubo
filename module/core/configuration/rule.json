@@ -8,7 +8,8 @@
                             "property": "implementation", 
                             "value": "Resource"
                         }
-                    ]
+                    ], 
+                    "order": 1000
                 }
             ], 
             "provide": [
@@ -693,7 +694,8 @@
                             "property": "localized", 
                             "value": false
                         }
-                    ]
+                    ], 
+                    "order": 1000
                 }
             ], 
             "provide": [

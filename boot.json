@@ -79,6 +79,10 @@
             "order": 90, 
             "pad key": true
         }, 
+        "subtitle filter": {
+            "order": 115, 
+            "pad key": true
+        }, 
         "system": {
             "order": 30
         }, 

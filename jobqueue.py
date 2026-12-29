@@ -946,8 +946,11 @@ class Task(object):
             'canonic basename',
             'canonic dirname',
             'dirname',
+            'essence',
             'home id',
             'host',
+            'implementation',
+            'localized',
             'path digest',
             'path',
             'umid',
@@ -1038,7 +1041,8 @@ class Task(object):
                         del o['threads']
                         o['action'] = 'crawl'
                         t = ResourceTask(self.job, o, product.location)
-                        t.group = self.uuid
+                        # whoever waits for the group of this task also waits for its products to be known
+                        t.group = self.group
                         t.constrain(
                             {
                                 'condition scope': 'task',
@@ -1103,9 +1107,12 @@ class ResourceJob(Job):
         if scanner.results:
             count = 0
             for location in scanner.results:
-                self.push(ResourceTask(self, self.ontology, location))
+                self.push(self.make_task(location))
                 count += 1
             self.log.debug('%d %s tasks queued in job %s', count, self.action, self.uuid)
+
+    def make_task(self, location):
+        return ResourceTask(self, self.ontology, location)
 
 class ResourceTask(Task):
     def __init__(self, job, ontology, location):

@@ -1,0 +1,620 @@
+{
+    "subtitle filter": {
+        "english typo": {
+            "action": "replace", 
+            "expression": [
+                [
+                    "Theysaid", 
+                    "They said"
+                ], 
+                [
+                    "\\bIast\\b", 
+                    "last"
+                ], 
+                [
+                    "\\bIook\\b", 
+                    "look"
+                ], 
+                [
+                    "\\bIetting\\b", 
+                    "letting"
+                ], 
+                [
+                    "\\bIet\\b", 
+                    "let"
+                ], 
+                [
+                    "\\bIooking\\b", 
+                    "looking"
+                ], 
+                [
+                    "\\bIife\\b", 
+                    "life"
+                ], 
+                [
+                    "\\bIeft\\b", 
+                    "left"
+                ], 
+                [
+                    "\\bIike\\b", 
+                    "like"
+                ], 
+                [
+                    "\\bIittle\\b", 
+                    "little"
+                ], 
+                [
+                    "\\bIadies\\b", 
+                    "ladies"
+                ], 
+                [
+                    "\\bIearn\\b", 
+                    "learn"
+                ], 
+                [
+                    "\\bIanded\\b", 
+                    "landed"
+                ], 
+                [
+                    "\\bIocked\\b", 
+                    "locked"
+                ], 
+                [
+                    "\\bIie\\b", 
+                    "lie"
+                ], 
+                [
+                    "\\bIong\\b", 
+                    "long"
+                ], 
+                [
+                    "\\bIine\\b", 
+                    "line"
+                ], 
+                [
+                    "\\bIives\\b", 
+                    "lives"
+                ], 
+                [
+                    "\\bIeave\\b", 
+                    "leave"
+                ], 
+                [
+                    "\\bIawyer\\b", 
+                    "lawyer"
+                ], 
+                [
+                    "\\bIogs\\b", 
+                    "logs"
+                ], 
+                [
+                    "\\bIack\\b", 
+                    "lack"
+                ], 
+                [
+                    "\\bIove\\b", 
+                    "love"
+                ], 
+                [
+                    "\\bIot\\b", 
+                    "lot"
+                ], 
+                [
+                    "\\bIanding\\b", 
+                    "landing"
+                ], 
+                [
+                    "\\bIet\\'s\\b", 
+                    "let's"
+                ], 
+                [
+                    "\\bIand\\b", 
+                    "land"
+                ], 
+                [
+                    "\\bIying\\b", 
+                    "lying"
+                ], 
+                [
+                    "\\bIist\\b", 
+                    "list"
+                ], 
+                [
+                    "\\bIoved\\b", 
+                    "loved"
+                ], 
+                [
+                    "\\bIoss\\b", 
+                    "loss"
+                ], 
+                [
+                    "\\bIied\\b", 
+                    "lied"
+                ], 
+                [
+                    "\\bIaugh\\b", 
+                    "laugh"
+                ], 
+                [
+                    "\\b(h|H)avert\\b", 
+                    "\\1aven't"
+                ], 
+                [
+                    "\\b(w|W)asrt\\b", 
+                    "\\1asn't"
+                ], 
+                [
+                    "\\b(d|D)oesrt\\b", 
+                    "\\1oesn't"
+                ], 
+                [
+                    "\\b(d|D)ort\\b", 
+                    "\\1on't"
+                ], 
+                [
+                    "\\b(d|D)idrt\\b", 
+                    "\\1idn't"
+                ], 
+                [
+                    "\\b(a|A)irt\\b", 
+                    "\\1in't"
+                ], 
+                [
+                    "\\b(i|I)srt\\b", 
+                    "\\1sn't"
+                ], 
+                [
+                    "\\b(w|W)ort\\b", 
+                    "\\1on't"
+                ], 
+                [
+                    "\\b(c|C|w|W|s|S)ouldrt\\b", 
+                    "\\1ouldn't"
+                ], 
+                [
+                    "\\barert\\b", 
+                    "aren't"
+                ], 
+                [
+                    "\\bls\\b", 
+                    "Is"
+                ], 
+                [
+                    "\\b(L|l)f\\b", 
+                    "If"
+                ], 
+                [
+                    "\\blt\\b", 
+                    "It"
+                ], 
+                [
+                    "\\blt\\'s\\b", 
+                    "It's"
+                ], 
+                [
+                    "\\bl\\'m\\b", 
+                    "I'm"
+                ], 
+                [
+                    "\\bl\\'ll\\b", 
+                    "I'll"
+                ], 
+                [
+                    "\\bl\\'ve\\b", 
+                    "I've"
+                ], 
+                [
+                    "\\bl\\b", 
+                    "I"
+                ], 
+                [
+                    "\\bln\\b", 
+                    "In"
+                ], 
+                [
+                    "\\blmpossible\\b", 
+                    "Impossible"
+                ], 
+                [
+                    "\\bIight\\b", 
+                    "light"
+                ], 
+                [
+                    "\\bIevitation\\b", 
+                    "levitation"
+                ], 
+                [
+                    "\\bIeaving\\b", 
+                    "leaving"
+                ], 
+                [
+                    "\\bIooked\\b", 
+                    "looked"
+                ], 
+                [
+                    "\\bIucky\\b", 
+                    "lucky"
+                ], 
+                [
+                    "\\bIuck\\b", 
+                    "luck"
+                ], 
+                [
+                    "\\bIater\\b", 
+                    "later"
+                ], 
+                [
+                    "\\bIift\\b", 
+                    "lift"
+                ], 
+                [
+                    "\\bIip\\b", 
+                    "lip"
+                ], 
+                [
+                    "\\bIooks\\b", 
+                    "looks"
+                ], 
+                [
+                    "\\bIaid\\b", 
+                    "laid"
+                ], 
+                [
+                    "\\bIikely\\b", 
+                    "likely"
+                ], 
+                [
+                    "\\bIow\\b", 
+                    "low"
+                ], 
+                [
+                    "\\bIeast\\b", 
+                    "least"
+                ], 
+                [
+                    "\\bIeader\\b", 
+                    "leader"
+                ], 
+                [
+                    "\\bIocate\\b", 
+                    "locate"
+                ], 
+                [
+                    "\\bIaw\\b", 
+                    "law"
+                ], 
+                [
+                    "\\bIately\\b", 
+                    "lately"
+                ], 
+                [
+                    "\\bIiar\\b", 
+                    "liar"
+                ], 
+                [
+                    "\\bIate\\b", 
+                    "late"
+                ], 
+                [
+                    "\\bIonger\\b", 
+                    "longer"
+                ], 
+                [
+                    "\\bIive\\b", 
+                    "live"
+                ]
+            ], 
+            "ignore case": false, 
+            "scope": "line"
+        }, 
+        "hebrew noise": {
+            "action": "drop", 
+            "expression": [
+                ":סנכרון", 
+                ":תרגום", 
+                ":שיפוץ", 
+                ":לפרטים", 
+                "סונכרן", 
+                "תורגם על ידי", 
+                "תורגם חלקית", 
+                "סנכרן לגרסה זו", 
+                "תורגם ע\"י", 
+                "שופץ ע\"י", 
+                "תורגם משמיעה", 
+                "קריעה וסינכרון", 
+                "תוקן על ידי", 
+                "תורגם על-ידי", 
+                "תורגם ע\"י", 
+                "תוקן ע\"י", 
+                "הובא והוכן ע\"י", 
+                "תורגם וסוכנרן", 
+                "תורגם וסונכרן", 
+                "תוקן קלות ע\"י", 
+                "תרגום זה בוצע על ידי", 
+                "סונכרן לגירסא זו ע\"י", 
+                "תרגום זה נעשה על ידי", 
+                "תורגם עם הרבה זיעה על ידי", 
+                "תורגם מספרדית ע\"י אסף פארי", 
+                "כתוביות ע\"י", 
+                "הגהה וסנכרון ע\"י", 
+                "שנוכל להמשיך לתרגם", 
+                "הפרק מוקדש", 
+                "מצוות טורק", 
+                "shayx ע\"י", 
+                "pusel :סנכרון", 
+                "תרגום: רותם ושמעון", 
+                "שיפוץ: השייח\\' הסעודי", 
+                "שופץ ע\"י השייח\\' הסעודי", 
+                "תרגום: שמעון ורותם אברג\\'יל", 
+                "כתובית זו הובאה", 
+                "שופצה, נערכה וסונכרנה לגרסה זו", 
+                "ברוכה הבאה אלוירה", 
+                "לצוות מתרגמי האוס", 
+                "אלוירה ברוכה הבאה", 
+                "עמוס נמני", 
+                "אינדיאנית שלי", 
+                "יומולדת שמח", 
+                "מוקדש לך", 
+                "מונחים רפואיים - ג\\'ון דו", 
+                "מפורום תפוז", 
+                "מוקדש לפולי שלי", 
+                ":כתוביות", 
+                "^בלעדית עבור$", 
+                "הורד מהאתר", 
+                "על ההגהה workbook", 
+                "מוקדש לכל אוהבי האוס אי שם", 
+                "theterminator נערך ותוקן בשיתוף עם", 
+                "התרגום נעשה על ידי המוריד", 
+                "תורגם וסונוכרן משמיעה ע\"י", 
+                "\\bצפייה מהנה\\b", 
+                "\\bצפיה מהנה\\b", 
+                "נקרע ותוקן", 
+                "אבי דניאלי", 
+                "אוהבים את התרגומים שלנו", 
+                "נקלענו למאבק", 
+                "משפטי מתמשך", 
+                "לבילד המתקשה בהבנת קרדיטים", 
+                "אנא תרמו לנו כדי", 
+                "הגהה על-ידי", 
+                "^עריכה לשונית$", 
+                "^white fang-תרגום: עמית יקיר ו$", 
+                "ערן טלמור", 
+                "\\bעדי-בלי-בצל\\b", 
+                "\\bבקרו אותנו בפורום\\b", 
+                "הודה בוז", 
+                "\\b-תודה מיוחדת ל\\b", 
+                "^extreme מקבוצת$", 
+                "ialfan-ו mb0:עברית", 
+                "י ביצה קשה", 
+                "^ב$", 
+                "^בי$", 
+                "^ביצ$", 
+                "^ביצה$", 
+                "^ביצה ק$", 
+                "^ביצה קש$", 
+                "^ביצה קשה$", 
+                "ליונהארט", 
+                "\\bמצוות פושל\\b", 
+                "\\bassem נקרע ע\"י\\b", 
+                "\\bkawa: סנכרון\\b", 
+                "אוהבת לנצח, שרון"
+            ], 
+            "ignore case": true, 
+            "scope": "slide"
+        }, 
+        "leftover": {
+            "action": "drop", 
+            "expression": [
+                "^\\([^\\)]+\\)$", 
+                "^[\\[\\]\\(\\)]*$", 
+                "^[-?\\.,!:;\"\\'\\s]*$"
+            ], 
+            "ignore case": true, 
+            "scope": "line"
+        }, 
+        "noise": {
+            "action": "drop", 
+            "expression": [
+                "www\\.allsubs\\.org", 
+                "\\bswsub\\b", 
+                "\\bresync\\b", 
+                "\\b[a-za-z0-9\\.]+@gmail.\\s*com\\b", 
+                "cync\\sby\\slanmao", 
+                "www\\.1000fr\\.com", 
+                "www\\.tvsubtitles\\.net", 
+                "ytet-vicky8800", 
+                "www\\.ydy\\.com", 
+                "sync:gagegao", 
+                "frm-lanma", 
+                "nowa\\swizja", 
+                "ssmink", 
+                "\\blinx\\b", 
+                "torec", 
+                "\\byanx26\\b", 
+                "\\bgreenscorpion\\b", 
+                "\\bneotrix\\b", 
+                "\\bglfinish\\b", 
+                "\\bshloogy\\b", 
+                "\\.co\\.il", 
+                "\\by0natan\\b", 
+                "\\belad\\b", 
+                "sratim", 
+                "donkey cr3w", 
+                "r-subs", 
+                "\\[d-s\\]", 
+                "ponkoit", 
+                "\\bsubbie\\b", 
+                "\\bxsesa\\b", 
+                "napisy pobrane", 
+                "\\bphaelox\\b", 
+                "divxstation", 
+                "\\bpetabit\\b", 
+                "\\bronkey\\b", 
+                "chococat3@walla", 
+                "warez", 
+                "\\bdrsub\\b", 
+                "\\beliavgold\\b", 
+                "^elvira$", 
+                "\\blob93\\b", 
+                "\\belvir\\b", 
+                "\\boofir\\b", 
+                "\\bkrok\\b", 
+                "\\bqsubd\\b", 
+                "\\bariel046\\b", 
+                "\\bzipc\\b", 
+                "\\btecnodrom\\b", 
+                "visiontext subtitles", 
+                "english sdh", 
+                "srulikg", 
+                "lh translators team", 
+                "[-=\\s]+sub-zero[-=\\s]+", 
+                "lionetwork", 
+                "^eric$", 
+                "subz3ro", 
+                "^david-z$", 
+                "drziv@yahoo", 
+                "elran_o", 
+                "mcsnagel", 
+                "\\boutwit\\b", 
+                "^gimly$", 
+                "\\btinyurl\\b", 
+                "\\bfoxriver\\b", 
+                "\\bextremesubs\\b", 
+                "megalomania tree", 
+                "xmonwow", 
+                "\\bciwan\\b", 
+                "\\bnata4ever\\b", 
+                "\\byosefff\\b", 
+                "\\bhentaiman\\b", 
+                "\\bfoxi9\\b", 
+                "\\bgamby\\b", 
+                "\\bbrassica nigra\\b", 
+                "\\bqsubs\\b", 
+                "\\bsharetw\\b", 
+                "\\bserethd\\b", 
+                "hazy7868", 
+                "subscenter\\.org\\blakota\\b", 
+                "\\bnzigi\\b\\bqwer90\\b", 
+                "roni_eliav", 
+                "subscenter", 
+                "\\bkuniva\\b", 
+                "hdbits.org", 
+                "addic7ed", 
+                "hdsubs", 
+                "corrected by elderman"
+            ], 
+            "ignore case": true, 
+            "scope": "slide"
+        }, 
+        "punctuation": {
+            "action": "replace", 
+            "expression": [
+                [
+                    "^[-?\\.,!:;\"\\'\\s]+(.*)$", 
+                    "\\1"
+                ], 
+                [
+                    "^(.*)[-?\\.,!:;\"\\'\\s]+$", 
+                    "\\1"
+                ]
+            ], 
+            "ignore case": false, 
+            "scope": "line"
+        }, 
+        "typo": {
+            "action": "replace", 
+            "expression": [
+                [
+                    "♪", 
+                    ""
+                ], 
+                [
+                    "¶", 
+                    ""
+                ], 
+                [
+                    "\\b +(,|\\.|\\?|%|!)\\b", 
+                    "\\1 "
+                ], 
+                [
+                    "\\b(,|\\.|\\?|%|!) +\\b", 
+                    "\\1 "
+                ], 
+                [
+                    "\\.\\s*\\.\\s*\\.\\.?", 
+                    "..."
+                ], 
+                [
+                    "</?[^>]+/?>", 
+                    ""
+                ], 
+                [
+                    "\\'{2}", 
+                    "\""
+                ], 
+                [
+                    "\\s+\\)", 
+                    ")"
+                ], 
+                [
+                    "\\(\\s+", 
+                    "("
+                ], 
+                [
+                    "\\s+\\]", 
+                    "]"
+                ], 
+                [
+                    "\\[\\s+", 
+                    "["
+                ], 
+                [
+                    "\\[[^\\]]+\\]\\s*", 
+                    ""
+                ], 
+                [
+                    "^[^\\]]+\\]", 
+                    ""
+                ], 
+                [
+                    "\\[[^\\]]+$", 
+                    ""
+                ], 
+                [
+                    "\\([#a-zA-Z0-9l\\s]+\\)", 
+                    ""
+                ], 
+                [
+                    "\\([#a-zA-Z0-9l\\s]+$", 
+                    ""
+                ], 
+                [
+                    "^[#a-zA-Z0-9l\\s]+\\)", 
+                    ""
+                ], 
+                [
+                    "^[-\\s]+", 
+                    ""
+                ], 
+                [
+                    "[-\\s]+$", 
+                    ""
+                ], 
+                [
+                    "\\b^[-A-Z\\s]+[0-9]*:\\s*", 
+                    ""
+                ], 
+                [
+                    "(?<=[a-zA-Z\\'])I", 
+                    "l"
+                ], 
+                [
+                    "^[-\\s]*$", 
+                    ""
+                ]
+            ], 
+            "ignore case": false, 
+            "scope": "line"
+        }
+    }
+}
