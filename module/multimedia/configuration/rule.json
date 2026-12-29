@@ -862,17 +862,6 @@
                     "requires": [
                         "imdb person id"
                     ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "/h/person/freebase{freebase person mid}", 
-                            "property": "person home uri"
-                        }
-                    ], 
-                    "requires": [
-                        "freebase person mid"
-                    ]
                 }
             ], 
             "provide": [
@@ -1011,42 +1000,6 @@
                     ], 
                     "requires": [
                         "tvdb tv show id", 
-                        "disc number", 
-                        "track number"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "/h/tv/episode/freebase{freebase tv episode id}", 
-                            "property": "tv episode home uri"
-                        }
-                    ], 
-                    "requires": [
-                        "freebase tv episode id"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "/h/tv/episode/freebase{freebase tv season id}/{track number}", 
-                            "property": "tv episode home uri"
-                        }
-                    ], 
-                    "requires": [
-                        "freebase tv season id", 
-                        "track number"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "/h/tv/episode/freebase{freebase tv show id}/{disc number}/{track number}", 
-                            "property": "tv episode home uri"
-                        }
-                    ], 
-                    "requires": [
-                        "freebase tv show id", 
                         "disc number", 
                         "track number"
                     ]
@@ -1201,29 +1154,6 @@
                 {
                     "apply": [
                         {
-                            "format": "/h/tv/season/tmdb/freebase{freebase tv season mid}", 
-                            "property": "tv season home uri"
-                        }
-                    ], 
-                    "requires": [
-                        "freebase tv season mid"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "/h/tv/season/tmdb/freebase{freebase tv show mid}/{disc number}", 
-                            "property": "tv season home uri"
-                        }
-                    ], 
-                    "requires": [
-                        "freebase tv show mid", 
-                        "disc number"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
                             "format": "/h/tv/season/itunes/{itunes tv season id}", 
                             "property": "tv season home uri"
                         }
@@ -1327,17 +1257,6 @@
                     ], 
                     "requires": [
                         "imdb tv show id"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "/h/tv/show/freebase{freebase tv show mid}", 
-                            "property": "tv show home uri"
-                        }
-                    ], 
-                    "requires": [
-                        "freebase tv show mid"
                     ]
                 }
             ], 
@@ -3781,21 +3700,6 @@
                     "requires": [
                         "media kind", 
                         "itunes person id"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "/h/person/freebase{freebase person mid}", 
-                            "property": "home uri"
-                        }
-                    ], 
-                    "equal": {
-                        "media kind": 100
-                    }, 
-                    "requires": [
-                        "media kind", 
-                        "freebase person mid"
                     ]
                 }, 
                 {

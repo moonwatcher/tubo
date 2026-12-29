@@ -560,7 +560,6 @@
                     "index": [
                         "tmdb person id", 
                         "imdb person id", 
-                        "freebase person mid", 
                         "itunes person id", 
                         "media kind"
                     ], 
@@ -576,10 +575,6 @@
                         {
                             "depend": "/c/tmdb/person/imdb/{imdb person id}", 
                             "filter": "^/h/person/imdb/(?P<imdb_person_id>nm[0-9]+)$"
-                        }, 
-                        {
-                            "depend": "/c/tmdb/person/freebase{freebase person mid}", 
-                            "filter": "^/h/person/freebase(?P<freebase_person_mid>/m/[a-z0-9_]+)$"
                         }
                     ], 
                     "override": {
@@ -594,9 +589,6 @@
                         }, 
                         {
                             "format": "/h/person/imdb/{imdb person id}"
-                        }, 
-                        {
-                            "format": "/h/person/freebase{freebase person mid}"
                         }
                     ], 
                     "table": "home"
@@ -606,7 +598,6 @@
                         "/h/tv/show/{tv show id}", 
                         "/h/tv/show/tmdb/{tmdb tv show id}", 
                         "/h/tv/show/tvdb/{tvdb tv show id}", 
-                        "/h/tv/show/freebase/{freebase tv show mid}", 
                         "/h/tv/show/imdb/{imdb tv show id}", 
                         "/h/tv/show/itunes/{itunes tv show id}", 
                         "/h/tv/season/{tv season id}", 
@@ -615,8 +606,6 @@
                         "/h/tv/season/tmdb/{tmdb tv season id}", 
                         "/h/tv/season/tvdb/{tvdb tv show id}/{disc number}", 
                         "/h/tv/season/tvdb/{tvdb tv season id}", 
-                        "/h/tv/season/freebase{freebase tv show mid}/{disc number}", 
-                        "/h/tv/season/freebase{freebase tv season mid}", 
                         "/h/tv/season/imdb/{imdb tv show id}/{disc number}", 
                         "/h/tv/season/itunes/{itunes tv show id}/{disc number}", 
                         "/h/tv/season/itunes/{itunes tv season id}", 
@@ -636,9 +625,6 @@
                         "tmdb tv show id", 
                         "tmdb tv season id", 
                         "tmdb tv episode id", 
-                        "freebase tv show mid", 
-                        "freebase tv season mid", 
-                        "freebase tv episode mid", 
                         "imdb tv show id", 
                         "imdb tv episode id", 
                         "itunes tv show id", 
@@ -694,18 +680,6 @@
                         {
                             "depend": "/c/{language}/tmdb/tv/episode/tvdb/{tvdb tv show id}/{disc number}/{track number}", 
                             "filter": "^/h/tv/episode/tvdb/(?P<tvdb_tv_show_id>[0-9]+)/(?P<disc_number>[0-9]+)/(?P<track_number>[0-9]+)$"
-                        }, 
-                        {
-                            "depend": "/c/{language}/tmdb/tv/episode/freebase{freebase tv episode mid}", 
-                            "filter": "^/h/tv/episode/freebase(?P<freebase_tv_episode_mid>/m/[a-z0-9_]+)$"
-                        }, 
-                        {
-                            "depend": "/c/{language}/tmdb/tv/episode/freebase{freebase tv season mid}/{track number}", 
-                            "filter": "^/h/tv/episode/freebase(?P<freebase_tv_season_mid>/m/[a-z0-9_]+)/(?P<track_number>[0-9]+)$"
-                        }, 
-                        {
-                            "depend": "/c/{language}/tmdb/tv/episode/freebase{freebase tv show mid}/{disc number}/{track number}", 
-                            "filter": "^/h/tv/episode/freebase(?P<freebase_tv_show_mid>/m/[a-z0-9_]+)/(?P<disc_number>[0-9]+)/(?P<track_number>[0-9]+)$"
                         }, 
                         {
                             "depend": "/c/{language}/tmdb/tv/episode/imdb/{imdb tv episode id}", 
@@ -774,15 +748,6 @@
                             "format": "/h/tv/episode/tvdb/{tvdb tv show id}/{disc number}/{track number}"
                         }, 
                         {
-                            "format": "/h/tv/episode/freebase{freebase tv episode id}"
-                        }, 
-                        {
-                            "format": "/h/tv/episode/freebase{freebase tv season id}/{track number}"
-                        }, 
-                        {
-                            "format": "/h/tv/episode/freebase{freebase tv show id}/{disc number}/{track number}"
-                        }, 
-                        {
                             "format": "/h/tv/episode/imdb/{imdb tv episode id}"
                         }, 
                         {
@@ -805,7 +770,6 @@
                         "/h/tv/show/{tv show id}", 
                         "/h/tv/show/tmdb/{tmdb tv show id}", 
                         "/h/tv/show/tvdb/{tvdb tv show id}", 
-                        "/h/tv/show/freebase{freebase tv show mid}", 
                         "/h/tv/show/imdb/{imdb tv show id}", 
                         "/h/tv/show/itunes/{itunes tv show id}", 
                         "/c/local/tv/season/{tv season uuid}"
@@ -817,14 +781,12 @@
                         "tmdb tv show id", 
                         "imdb tv show id", 
                         "tvdb tv show id", 
-                        "freebase tv show mid", 
                         "media kind", 
                         "tv season id", 
                         "tv season uuid", 
                         "itunes tv season id", 
                         "tmdb tv season id", 
                         "tvdb tv season id", 
-                        "freebase tv season mid", 
                         "tv show handle", 
                         "disc number", 
                         "tv show name", 
@@ -906,12 +868,6 @@
                             "format": "/h/tv/season/tvdb/{tvdb tv show id}/{disc number}"
                         }, 
                         {
-                            "format": "/h/tv/season/tmdb/freebase{freebase tv season mid}"
-                        }, 
-                        {
-                            "format": "/h/tv/season/tmdb/freebase{freebase tv show mid}/{disc number}"
-                        }, 
-                        {
                             "format": "/h/tv/season/itunes/{itunes tv season id}"
                         }, 
                         {
@@ -934,7 +890,6 @@
                         "tvdb tv show id", 
                         "imdb tv show id", 
                         "tmdb tv show id", 
-                        "freebase tv show mid", 
                         "itunes tv show id", 
                         "tv show handle", 
                         "tv show name", 
@@ -964,10 +919,6 @@
                         {
                             "depend": "/c/{language}/tmdb/tv/show/imdb/{imdb tv show id}", 
                             "filter": "^/h/tv/show/imdb/(?P<imdb_tv_show_id>tt[0-9]+)$"
-                        }, 
-                        {
-                            "depend": "/c/{language}/tmdb/tv/show/freebase{freebase tv show mid}", 
-                            "filter": "^/h/tv/show/freebase(?P<freebase_tv_show_mid>/m/[a-z0-9_]+)$"
                         }, 
                         {
                             "depend": "/c/itunes/tv/show/{itunes tv show id}", 
@@ -1006,9 +957,6 @@
                         }, 
                         {
                             "format": "/h/tv/show/imdb/{imdb tv show id}"
-                        }, 
-                        {
-                            "format": "/h/tv/show/freebase{freebase tv show mid}"
                         }
                     ], 
                     "table": "home"
@@ -2429,8 +2377,7 @@
                     "index": [
                         "tmdb person id", 
                         "itunes person id", 
-                        "imdb person id", 
-                        "freebase person mid"
+                        "imdb person id"
                     ], 
                     "table": "knowledge/person"
                 }, 
@@ -2817,7 +2764,6 @@
                         "tmdb tv show id", 
                         "tvdb tv show id", 
                         "imdb tv show id", 
-                        "freebase tv show mid", 
                         "itunes tv show id", 
                         "media kind", 
                         "language"
@@ -3844,7 +3790,6 @@
                     "index": [
                         "tmdb person id", 
                         "imdb person id", 
-                        "freebase person mid", 
                         "person name", 
                         "simple person name"
                     ], 
@@ -3861,12 +3806,6 @@
                             "trigger": [
                                 "/c/tmdb/person/imdb/{imdb person id}/find"
                             ]
-                        }, 
-                        {
-                            "filter": "^/c/tmdb/person/freebase(?P<freebase_person_mid>/m/[a-z0-9_]+)$", 
-                            "trigger": [
-                                "/c/tmdb/person/freebase{freebase person mid}/find"
-                            ]
                         }
                     ], 
                     "resolvable": [
@@ -3876,9 +3815,6 @@
                         }, 
                         {
                             "format": "/c/tmdb/person/imdb/{imdb person id}"
-                        }, 
-                        {
-                            "format": "/c/tmdb/person/freebase{freebase person mid}"
                         }
                     ], 
                     "table": "tmdb/person"
@@ -3908,8 +3844,7 @@
                 "service/document/tmdb/person/external": {
                     "index": [
                         "tmdb person id", 
-                        "imdb person id", 
-                        "freebase person mid"
+                        "imdb person id"
                     ], 
                     "match": [
                         {
@@ -3954,21 +3889,17 @@
                         "/c/{language}/tmdb/tv/season/{tmdb tv show id}/{disc number}", 
                         "/c/{language}/tmdb/tv/season/tvdb/{tvdb tv show id}/{disc number}", 
                         "/c/{language}/tmdb/tv/season/imdb/{imdb tv show id}/{disc number}", 
-                        "/c/{language}/tmdb/tv/season/freebase{freebase tv show mid}/{disc number}", 
                         "/c/tmdb/tv/episode/{tmdb tv show id}/{disc number}/{track number}/external"
                     ], 
                     "index": [
                         "tmdb tv show id", 
                         "imdb tv show id", 
                         "tvdb tv show id", 
-                        "freebase tv show mid", 
                         "tmdb tv season id", 
                         "tvdb tv season id", 
-                        "freebase tv season mid", 
                         "tmdb tv episode id", 
                         "imdb tv episode id", 
                         "tvdb tv episode id", 
-                        "freebase tv episode mid", 
                         "disc number", 
                         "track number", 
                         "tv show name", 
@@ -4009,20 +3940,6 @@
                             "remote": "tv/{tmdb tv show id}/season/{disc number}/episode/{track number}"
                         }, 
                         {
-                            "filter": "^/c/(?P<language>[a-z]{2})/tmdb/tv/episode/freebase(?P<freebase_tv_episode_mid>/m/[a-z0-9_]+)$"
-                        }, 
-                        {
-                            "filter": "^/c/(?P<language>[a-z]{2})/tmdb/tv/episode/freebase(?P<freebase_tv_season_mid>/m/[a-z0-9_]+)/(?P<track_number>[0-9]+)$"
-                        }, 
-                        {
-                            "filter": "^/c/(?P<language>[a-z]{2})/tmdb/tv/episode/freebase(?P<freebase_tv_show_mid>/m/[a-z0-9_]+)/(?P<disc_number>[0-9]+)/(?P<track_number>[0-9]+)$", 
-                            "query parameter": [
-                                "api key", 
-                                "language"
-                            ], 
-                            "remote": "tv/{tmdb tv show id}/season/{disc number}/episode/{track number}"
-                        }, 
-                        {
                             "filter": "^/c/(?P<language>[a-z]{2})/tmdb/tv/episode/imdb/(?P<imdb_tv_episode_id>tt[0-9]+)$"
                         }, 
                         {
@@ -4053,15 +3970,6 @@
                         }, 
                         {
                             "format": "/c/{language}/tmdb/tv/episode/tvdb/{tvdb tv show id}/{disc number}/{track number}"
-                        }, 
-                        {
-                            "format": "/c/{language}/tmdb/tv/episode/freebase{freebase tv episode mid}"
-                        }, 
-                        {
-                            "format": "/c/{language}/tmdb/tv/episode/freebase{freebase tv season mid}/{track number}"
-                        }, 
-                        {
-                            "format": "/c/{language}/tmdb/tv/episode/freebase{freebase tv show mid}/{disc number}/{track number}"
                         }, 
                         {
                             "format": "/c/{language}/tmdb/tv/episode/imdb/{imdb tv episode id}"
@@ -4146,17 +4054,14 @@
                         "/c/{language}/tmdb/tv/show/{tmdb tv show id}", 
                         "/c/{language}/tmdb/tv/show/tvdb/{tvdb tv show id}", 
                         "/c/{language}/tmdb/tv/show/imdb/{imdb tv show id}", 
-                        "/c/{language}/tmdb/tv/show/freebase{freebase tv show mid}", 
                         "/c/tmdb/tv/season/{tmdb tv show id}/{disc number}/external"
                     ], 
                     "index": [
                         "tmdb tv show id", 
                         "imdb tv show id", 
                         "tvdb tv show id", 
-                        "freebase tv show mid", 
                         "tmdb tv season id", 
                         "tvdb tv season id", 
-                        "freebase tv season mid", 
                         "disc number", 
                         "tv show name", 
                         "simple tv show name", 
@@ -4194,17 +4099,6 @@
                                 "language"
                             ], 
                             "remote": "tv/{tmdb tv show id}/season/{disc number}"
-                        }, 
-                        {
-                            "filter": "^/c/(?P<language>[a-z]{2})/tmdb/tv/season/freebase(?P<freebase_tv_season_mid>/m/[a-z0-9_]+)$"
-                        }, 
-                        {
-                            "filter": "^/c/(?P<language>[a-z]{2})/tmdb/tv/season/freebase(?P<freebase_tv_show_mid>/m/[a-z0-9_]+)/(?P<disc_number>[0-9]+)$", 
-                            "query parameter": [
-                                "api key", 
-                                "language"
-                            ], 
-                            "remote": "tv/{tmdb tv show id}/season/{disc number}"
                         }
                     ], 
                     "preprocess": "expand_tv_episode", 
@@ -4224,12 +4118,6 @@
                         }, 
                         {
                             "format": "/c/{language}/tmdb/tv/season/imdb/{imdb tv show id}/{disc number}"
-                        }, 
-                        {
-                            "format": "/c/{language}/tmdb/tv/season/freebase{freebase tv season mid}"
-                        }, 
-                        {
-                            "format": "/c/{language}/tmdb/tv/season/freebase{freebase tv show mid}/{disc number}"
                         }
                     ], 
                     "table": "tmdb/tv/season"
@@ -4308,7 +4196,6 @@
                         "tmdb tv show id", 
                         "imdb tv show id", 
                         "tvdb tv show id", 
-                        "freebase tv show mid", 
                         "tv show name", 
                         "simple tv show name", 
                         "release date", 
@@ -4334,12 +4221,6 @@
                             "trigger": [
                                 "/c/tmdb/tv/show/tvdb/{tvdb tv show id}/find"
                             ]
-                        }, 
-                        {
-                            "filter": "^/c/(?P<language>[a-z]{2})/tmdb/tv/show/freebase(?P<freebase_tv_show_mid>/m/[a-z0-9_]+)$", 
-                            "trigger": [
-                                "/c/tmdb/tv/show/freebase{freebase tv show mid}/find"
-                            ]
                         }
                     ], 
                     "preprocess": "expand_tv_season", 
@@ -4353,9 +4234,6 @@
                         }, 
                         {
                             "format": "/c/{language}/tmdb/tv/show/tvdb/{tvdb tv show id}"
-                        }, 
-                        {
-                            "format": "/c/{language}/tmdb/tv/show/freebase{freebase tv show mid}"
                         }
                     ], 
                     "table": "tmdb/tv/show"
@@ -4364,8 +4242,7 @@
                     "index": [
                         "tmdb tv show id", 
                         "imdb tv show id", 
-                        "tvdb tv show id", 
-                        "freebase tv show mid"
+                        "tvdb tv show id"
                     ], 
                     "match": [
                         {
@@ -4463,41 +4340,6 @@
                     ], 
                     "style": "discover"
                 }, 
-                "service/find/tmdb/person/freebase": {
-                    "container": "person_results", 
-                    "index": [
-                        "tmdb person id", 
-                        "imdb person id", 
-                        "freebase person mid", 
-                        "person name", 
-                        "simple person name"
-                    ], 
-                    "match": [
-                        {
-                            "filter": "^/c/tmdb/person/freebase(?P<freebase_person_mid>/m/[a-z0-9_]+)/find$", 
-                            "query parameter": [
-                                "api key", 
-                                "language", 
-                                "freebase person mid"
-                            ], 
-                            "remote": "find{freebase person mid}?external_source=freebase_mid"
-                        }
-                    ], 
-                    "namespace": "ns/service/query", 
-                    "produce": [
-                        {
-                            "reference": "service/document/tmdb/person", 
-                            "style": "resolve"
-                        }
-                    ], 
-                    "resolvable": [
-                        {
-                            "canonical": true, 
-                            "format": "/c/tmdb/person/freebase{freebase person mid}/find"
-                        }
-                    ], 
-                    "style": "discover"
-                }, 
                 "service/find/tmdb/person/imdb": {
                     "container": "person_results", 
                     "index": [
@@ -4532,48 +4374,12 @@
                     ], 
                     "style": "discover"
                 }, 
-                "service/find/tmdb/tv/show/freebase": {
-                    "container": "tv_results", 
-                    "index": [
-                        "tmdb tv show id", 
-                        "imdb tv show id", 
-                        "freebase tv show mid", 
-                        "tv show name", 
-                        "simple tv show name"
-                    ], 
-                    "match": [
-                        {
-                            "filter": "^/c/tmdb/tv/show/freebase(?P<freebase_tv_show_mid>/m/[a-z0-9_]+)/find$", 
-                            "query parameter": [
-                                "api key", 
-                                "language", 
-                                "freebase tv show mid"
-                            ], 
-                            "remote": "find{freebase tv show mid}?external_source=freebase_mid"
-                        }
-                    ], 
-                    "namespace": "ns/service/query", 
-                    "produce": [
-                        {
-                            "reference": "service/document/tmdb/tv/show", 
-                            "style": "resolve"
-                        }
-                    ], 
-                    "resolvable": [
-                        {
-                            "canonical": true, 
-                            "format": "/c/tmdb/tv/show/freebase{freebase tv show mid}/find"
-                        }
-                    ], 
-                    "style": "discover"
-                }, 
                 "service/find/tmdb/tv/show/imdb": {
                     "container": "tv_results", 
                     "index": [
                         "tmdb tv show id", 
                         "tvdb tv show id", 
                         "imdb tv show id", 
-                        "freebase tv show mid", 
                         "tv show name", 
                         "simple tv show name"
                     ], 
@@ -4609,7 +4415,6 @@
                         "tmdb tv show id", 
                         "tvdb tv show id", 
                         "imdb tv show id", 
-                        "freebase tv show mid", 
                         "tv show name", 
                         "simple tv show name"
                     ], 

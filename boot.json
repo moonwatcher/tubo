@@ -96,11 +96,6 @@
         }, 
         {
             "enabled": true, 
-            "name": "bio", 
-            "path": "module/bio/configuration"
-        }, 
-        {
-            "enabled": false, 
             "name": "multimedia", 
             "path": "module/multimedia/configuration"
         }

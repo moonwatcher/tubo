@@ -409,36 +409,6 @@
         "frame rate mode": {
             "type": "string"
         }, 
-        "freebase company mid": {
-            "type": "string"
-        }, 
-        "freebase id": {
-            "type": "string"
-        }, 
-        "freebase mid": {
-            "type": "string"
-        }, 
-        "freebase movie mid": {
-            "type": "string"
-        }, 
-        "freebase music album mid": {
-            "type": "string"
-        }, 
-        "freebase music track mid": {
-            "type": "string"
-        }, 
-        "freebase person mid": {
-            "type": "string"
-        }, 
-        "freebase tv episode mid": {
-            "type": "string"
-        }, 
-        "freebase tv season mid": {
-            "type": "string"
-        }, 
-        "freebase tv show mid": {
-            "type": "string"
-        }, 
         "freshness": {
             "type": "string"
         }, 

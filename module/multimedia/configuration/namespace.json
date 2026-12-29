@@ -750,9 +750,6 @@
                 "department name": {
                     "tmdb": "department"
                 }, 
-                "freebase person mid": {
-                    "tmdb": "freebase_mid"
-                }, 
                 "homepage": {
                     "tmdb": "homepage"
                 }, 
@@ -928,11 +925,6 @@
                 "disc number": {
                     "tmdb": "season_number"
                 }, 
-                "freebase tv episode mid": {
-                    "tmdb": "freebase_mid"
-                }, 
-                "freebase tv season mid": null, 
-                "freebase tv show mid": null, 
                 "guests": {
                     "tmdb": "guest_stars"
                 }, 
@@ -1125,10 +1117,6 @@
                 "disc number": {
                     "tmdb": "season_number"
                 }, 
-                "freebase tv season mid": {
-                    "tmdb": "freebase_mid"
-                }, 
-                "freebase tv show mid": null, 
                 "guests": {
                     "tmdb": "guest_stars"
                 }, 
@@ -1287,9 +1275,6 @@
                 }, 
                 "description": {
                     "tmdb": "overview"
-                }, 
-                "freebase tv show mid": {
-                    "tmdb": "freebase_mid"
                 }, 
                 "genres": {
                     "tmdb": "genres"
@@ -2386,16 +2371,6 @@
                 "character name": null, 
                 "directory": null, 
                 "disc number": null, 
-                "freebase company mid": null, 
-                "freebase id": null, 
-                "freebase mid": null, 
-                "freebase movie mid": null, 
-                "freebase music album mid": null, 
-                "freebase music track mid": null, 
-                "freebase person mid": null, 
-                "freebase tv episode mid": null, 
-                "freebase tv season mid": null, 
-                "freebase tv show mid": null, 
                 "imdb movie id": null, 
                 "imdb person id": null, 
                 "imdb tv episode id": null, 
@@ -2663,16 +2638,6 @@
                 "directory": null, 
                 "disc number": null, 
                 "essence": null, 
-                "freebase company mid": null, 
-                "freebase id": null, 
-                "freebase mid": null, 
-                "freebase movie mid": null, 
-                "freebase music album mid": null, 
-                "freebase music track mid": null, 
-                "freebase person mid": null, 
-                "freebase tv episode mid": null, 
-                "freebase tv season mid": null, 
-                "freebase tv show mid": null, 
                 "genre id": null, 
                 "genre name": null, 
                 "genre uuid": null, 

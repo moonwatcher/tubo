@@ -1,10 +1,12 @@
 tubo
 ====
-tubo is a genomic data processing pipeline written for python 3.
+tubo turns media files into an organized library, and keeps what is known about them. It is written for python 3. See `ARCHITECTURE.md`.
+
+The genomic data processing pipeline built on the same engine is on the branch `main`.
 
 Python dependencies: `pymongo`, `xmltodict` and `flask` 
 
-Command line utilities: `picard` `bcl2fastq` `make` `mongodump` `mongoexport` `mongoimport` `mongorestore` `pheniqs` `rm` `rsync` `tar`  `pigz` `pixz` `pbzip2`
+Command line utilities: `make` `mongodump` `mongoexport` `mongoimport` `mongorestore` `rm` `rsync` `tar`  `pigz` `pixz` `pbzip2`
 
 tubo requires a mongodb instance and several JSON config files. 
 tubo refers to two environment variables called `TUBO_HOME` and `TUBO_SYSTEM_HOME`, defaulting to `~/.tubo` and `/usr/local/etc/tubo` respectively, 
@@ -32,15 +34,10 @@ in those it will look for the `repository.json`, `host.json` and `setting.json` 
         symlink             symlink resource to location
         move                move resource into location
         delete              delete resource
-        tar                 create a compressed tar archive
-        untar               extract a compressed tar archive
         get                 get documents
         drop                drop documents
         backup              create a BSON database snapshot
         restore             restore database from BSON snapshot
-        basecall            convert BCL files to FASTQ
-        demux               demultiplex reads
-        filter              filter reads
 
 repository.json
 ===============

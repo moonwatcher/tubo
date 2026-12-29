@@ -42,7 +42,6 @@ class RestResolver(object):
 
         # self.application.add_url_rule('/web/', view_func=self.resolve_web_home, methods=['GET', 'POST'])
         self.application.add_url_rule('/web/<path:uri>', view_func=self.resolve_web_view, methods=['GET', 'POST'])
-        # self.application.add_url_rule('/chart/<path:uri>', view_func=self.resolve_chart, methods=['GET', 'POST'])
 
         self.application.add_url_rule('/<path:uri>', view_func=self.resolve_uri, methods=['GET', 'POST'])
         self.application.add_url_rule('/', view_func=self.resolve_home, methods=['GET', 'POST'])
@@ -99,18 +98,6 @@ class RestResolver(object):
             'base': request.url[:-len(request.path)+1],
         }
         return render_template('index.html', context=context, document=document)
-
-    def resolve_chart(self, uri):
-        result = None
-        if uri.startswith("m/resource/"):
-            document = self.env.resolver.resolve('/{}'.format(uri), None, None)
-            if document:  
-                numbers = document['body']['lane']['cycle quality report']['cycle quality distribution']
-                numbers = [list(e) for e in zip(numbers['cycle quality min'],numbers['cycle quality first quartile'],numbers['cycle quality median'],numbers['cycle quality third quartile'],numbers['cycle quality max'])]
-                result = jsonify({'numbers':numbers})
-                result.headers['Access-Control-Allow-Origin'] = '*'
-                return result
-        abort(404)
 
     def resolve_shutdown(self):
         self.shutdown()
