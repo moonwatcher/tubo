@@ -371,9 +371,7 @@
                 "tmdb": null
             }, 
             "element": {
-                "artist name": {
-                    "itunes": "artistName"
-                }, 
+                "artist name": null, 
                 "backdrops": {
                     "tmdb": "backdrops"
                 }, 
@@ -392,7 +390,6 @@
                     "rottentomatoes": "mpaa_rating"
                 }, 
                 "country code": {
-                    "itunes": "country", 
                     "tmdb": "iso_3166_1"
                 }, 
                 "crew": {
@@ -430,7 +427,6 @@
                 "movie id": null, 
                 "movie knowledge uri": null, 
                 "movie title": {
-                    "itunes": "trackName", 
                     "rottentomatoes": "title", 
                     "tmdb": "title"
                 }, 
@@ -453,7 +449,6 @@
                     "tmdb": "production_companies"
                 }, 
                 "release date": {
-                    "itunes": "releaseDate", 
                     "rottentomatoes": "release_date", 
                     "tmdb": "release_date"
                 }, 
@@ -504,7 +499,11 @@
                 }, 
                 "tmdb vote count": {
                     "tmdb": "vote_count"
-                }
+                }, 
+                "wikidata movie id": {
+                    "tmdb": "wikidata_id"
+                }, 
+                "wikipedia url": null
             }, 
             "normalize": [
                 {
@@ -576,7 +575,9 @@
                 "rule/knowledge/movie/uri", 
                 "rule/knowledge/qualified/movie/uri", 
                 "rule/knowledge/simple/name/movie", 
-                "rule/knowledge/release/year"
+                "rule/knowledge/release/year", 
+                "rule/knowledge/movie/wikipedia/url", 
+                "rule/knowledge/long/description"
             ], 
             "similarity": [
                 [
@@ -993,9 +994,7 @@
                 "content rating": {
                     "itunes": "collectionExplicitness"
                 }, 
-                "country code": {
-                    "itunes": "country"
-                }, 
+                "country code": null, 
                 "crew": {
                     "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "crew"
@@ -1047,7 +1046,6 @@
                 "person": null, 
                 "pictures": null, 
                 "release date": {
-                    "itunes": "releaseDate", 
                     "tmdb": "air_date"
                 }, 
                 "release year": null, 
@@ -1080,7 +1078,6 @@
                 "tv episode id": null, 
                 "tv episode knowledge uri": null, 
                 "tv episode name": {
-                    "itunes": "trackName", 
                     "tmdb": "name"
                 }, 
                 "tv episode number": null, 
@@ -1194,9 +1191,7 @@
                 "copyright": {
                     "itunes": "copyright"
                 }, 
-                "country code": {
-                    "itunes": "country"
-                }, 
+                "country code": null, 
                 "crew": {
                     "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "crew"
@@ -1232,7 +1227,6 @@
                     "tmdb": "posters"
                 }, 
                 "release date": {
-                    "itunes": "releaseDate", 
                     "tmdb": "air_date"
                 }, 
                 "release year": null, 
@@ -1361,9 +1355,7 @@
                     "tmdb": "cast"
                 }, 
                 "content advisory rating": null, 
-                "country code": {
-                    "itunes": "country"
-                }, 
+                "country code": null, 
                 "creators": {
                     "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "created_by"
@@ -1394,6 +1386,7 @@
                 }, 
                 "knowledge uri": null, 
                 "language": null, 
+                "long description": null, 
                 "media kind": null, 
                 "networks": {
                     "tmdb": "networks"
@@ -1440,7 +1433,6 @@
                 "tv show id": null, 
                 "tv show knowledge uri": null, 
                 "tv show name": {
-                    "itunes": "artistName", 
                     "tmdb": "name"
                 }, 
                 "tv show status": {
@@ -1449,7 +1441,11 @@
                 "tv show uuid": null, 
                 "tvdb tv show id": {
                     "tmdb": "tvdb_id"
-                }
+                }, 
+                "wikidata tv show id": {
+                    "tmdb": "wikidata_id"
+                }, 
+                "wikipedia url": null
             }, 
             "normalize": [
                 {
@@ -1545,7 +1541,9 @@
                 "rule/knowledge/tv/show/uri", 
                 "rule/knowledge/qualified/tv/show/uri", 
                 "rule/knowledge/simple/name/tv/show", 
-                "rule/knowledge/release/year"
+                "rule/knowledge/release/year", 
+                "rule/knowledge/tv/show/wikipedia/url", 
+                "rule/knowledge/long/description"
             ], 
             "similarity": [
                 [

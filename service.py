@@ -517,7 +517,9 @@ class ResourceHandler(object):
                             else:
                                 document = self.resolver.resolve(uri, None, query.context)
                                 if document is not None:
-                                    query.result.body['references'].append(document.head)
+                                    # several results can lead to the same document
+                                    if not any([ document.canonical == r['canonical'] for r in query.result.body['references'] ]):
+                                        query.result.body['references'].append(document.head)
                                     break
                     elif entry['style'] == 'persist':
                         persistent.append(entry)

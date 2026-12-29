@@ -1236,15 +1236,15 @@
                                 "release date", 
                                 "simple tv show name"
                             ], 
-                            "remote": "search?entity=tvShow&attribute=showTerm"
+                            "remote": "search?entity=tvSeason&attribute=showTerm"
                         }
                     ], 
                     "namespace": "ns/service/query", 
                     "produce": [
                         {
                             "condition": {
-                                "artistType": "TV Show", 
-                                "wrapperType": "artist"
+                                "collectionType": "TV Season", 
+                                "wrapperType": "collection"
                             }, 
                             "reference": "service/document/itunes/tv/show", 
                             "style": "resolve"
@@ -1968,6 +1968,9 @@
                         }, 
                         {
                             "uri": "/c/{language}/tmdb/movie/{tmdb movie id}"
+                        }, 
+                        {
+                            "uri": "/c/tmdb/movie/{tmdb movie id}/external"
                         }, 
                         {
                             "uri": "/c/itunes/movie/{itunes movie id}"
@@ -2744,6 +2747,9 @@
                     "aggregate": [
                         {
                             "uri": "/c/{language}/tmdb/tv/show/{tmdb tv show id}"
+                        }, 
+                        {
+                            "uri": "/c/tmdb/tv/show/{tmdb tv show id}/external"
                         }, 
                         {
                             "uri": "/c/tmdb/tv/show/{tmdb tv show id}/people"
@@ -3654,6 +3660,28 @@
                         }
                     ], 
                     "table": "tmdb/movie/clip"
+                }, 
+                "service/document/tmdb/movie/external": {
+                    "index": [
+                        "tmdb movie id", 
+                        "imdb movie id"
+                    ], 
+                    "match": [
+                        {
+                            "filter": "^/c/tmdb/movie/(?P<tmdb_movie_id>[0-9]+)/external$", 
+                            "query parameter": [
+                                "api key"
+                            ], 
+                            "remote": "movie/{tmdb movie id}/external_ids"
+                        }
+                    ], 
+                    "resolvable": [
+                        {
+                            "canonical": true, 
+                            "format": "/c/tmdb/movie/{tmdb movie id}/external"
+                        }
+                    ], 
+                    "table": "tmdb/movie/external"
                 }, 
                 "service/document/tmdb/movie/image": {
                     "index": [

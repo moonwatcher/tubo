@@ -14,9 +14,9 @@ class iTunesHandler(ResourceHandler):
             if 'preprocess' in query.branch:
                 action = getattr(self, query.branch['preprocess'], None)
                 if action is not None:
-                    source = action(source)
+                    source = action(query, source)
                 else:
-                    self.log.warning('Ignoring unknown process function %s', query.branch['process'])
+                    self.log.warning('Ignoring unknown preprocess function %s', query.branch['preprocess'])
 
             if not source['resultCount'] > 0:
                 self.log.debug('No results found for query %s', query.remote)
@@ -59,7 +59,7 @@ class iTunesHandler(ResourceHandler):
                                     entry['record'].genealogy.absorb(entry['record'].body, query.index)
                                     query.add_entry(entry)
 
-    def parse_itunes_genres(self, document):
+    def parse_itunes_genres(self, query, document):
         def _recursive_parse_itunes_genres(node, parent=None):
             result = []
             if node:

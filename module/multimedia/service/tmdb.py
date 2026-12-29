@@ -16,7 +16,7 @@ class TMDbHandler(ResourceHandler):
                 if action is not None:
                     source = action(query, source)
                 else:
-                    self.log.warning('Ignoring unknown process function %s', query.branch['process'])
+                    self.log.warning('Ignoring unknown preprocess function %s', query.branch['preprocess'])
             if query.style == 'lookup':
                 entry = {
                     'branch':query.branch,

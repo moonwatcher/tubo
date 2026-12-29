@@ -1994,6 +1994,32 @@
             ], 
             "namespace": "ns/knowledge/movie"
         }, 
+        "tmdb/movie/external": {
+            "collection": "tmdb_movie_external", 
+            "index": [
+                {
+                    "key": [
+                        [
+                            "head.canonical", 
+                            1
+                        ]
+                    ], 
+                    "name": "canonical", 
+                    "unique": true
+                }, 
+                {
+                    "key": [
+                        [
+                            "head.alternate", 
+                            1
+                        ]
+                    ], 
+                    "name": "alternate", 
+                    "unique": true
+                }
+            ], 
+            "namespace": "ns/knowledge/movie"
+        }, 
         "tmdb/movie/image": {
             "collection": "tmdb_movie_image", 
             "index": [

@@ -1826,6 +1826,25 @@
                 "knowledge uri"
             ]
         }, 
+        "rule/knowledge/long/description": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "format": "{description}", 
+                            "property": "long description"
+                        }
+                    ], 
+                    "requires": [
+                        "description"
+                    ]
+                }
+            ], 
+            "name": "Long description from the description", 
+            "provide": [
+                "long description"
+            ]
+        }, 
         "rule/knowledge/movie/imdb/trimmed": {
             "branch": [
                 {
@@ -1860,6 +1879,26 @@
             ], 
             "provide": [
                 "knowledge uri"
+            ]
+        }, 
+        "rule/knowledge/movie/wikipedia/url": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "format": "https://www.wikidata.org/wiki/Special:GoToLinkedPage/{language}wiki/{wikidata movie id}", 
+                            "property": "wikipedia url"
+                        }
+                    ], 
+                    "requires": [
+                        "wikidata movie id", 
+                        "language"
+                    ]
+                }
+            ], 
+            "name": "Wikipedia article of a movie", 
+            "provide": [
+                "wikipedia url"
             ]
         }, 
         "rule/knowledge/music/album/uri": {
@@ -2676,6 +2715,26 @@
             ], 
             "provide": [
                 "knowledge uri"
+            ]
+        }, 
+        "rule/knowledge/tv/show/wikipedia/url": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "format": "https://www.wikidata.org/wiki/Special:GoToLinkedPage/{language}wiki/{wikidata tv show id}", 
+                            "property": "wikipedia url"
+                        }
+                    ], 
+                    "requires": [
+                        "wikidata tv show id", 
+                        "language"
+                    ]
+                }
+            ], 
+            "name": "Wikipedia article of a tv show", 
+            "provide": [
+                "wikipedia url"
             ]
         }, 
         "rule/local/collection/uri": {

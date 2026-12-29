@@ -1368,6 +1368,15 @@
             "format": "pixel", 
             "type": "integer"
         }, 
+        "wikidata movie id": {
+            "type": "string"
+        }, 
+        "wikidata tv show id": {
+            "type": "string"
+        }, 
+        "wikipedia url": {
+            "type": "string"
+        }, 
         "xid": {
             "atom": "xid", 
             "type": "string"
