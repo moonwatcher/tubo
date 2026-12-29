@@ -3,7 +3,7 @@
 import os
 from service import ResourceHandler
 from ontology import Ontology, Document
-from queue import Scanner
+from jobqueue import Scanner
 from error import *
 
 # Generic crawling handler

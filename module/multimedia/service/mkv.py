@@ -7,7 +7,7 @@ import xmltodict
 from module.core.service.crawler import CrawlHandler
 from ontology import Ontology, Document
 from command import Command
-from queue import Scanner
+from jobqueue import Scanner
 from error import *
 
 class MatroskaHandler(CrawlHandler):

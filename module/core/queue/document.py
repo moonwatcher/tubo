@@ -3,7 +3,7 @@
 
 import logging
 import json
-from queue import Job, Task
+from jobqueue import Job, Task
 from ontology import Ontology
 from error import *
 

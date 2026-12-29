@@ -13,6 +13,8 @@ import sys
 from datetime import datetime, timedelta
 import threading
 
+from pymongo import ReturnDocument
+
 from error import *
 from ontology import Ontology, Document
 from material import Resource
@@ -446,10 +448,10 @@ class Queue(object):
             if self.demonized:
                 # When running in demonized mode the queue feeds from the job queue table
                 collection = self.env.repository.database['system_job_queue']
-                reference = collection.find_and_modify (
+                reference = collection.find_one_and_update (
                     sort = [('_id', 1)],
-                    new = True,
-                    query = {
+                    return_document = ReturnDocument.AFTER,
+                    filter = {
                         'head.genealogy.job status': 'pending',
                         'head.genealogy.host': self.env.host
                     },
@@ -479,11 +481,10 @@ class Queue(object):
         if self.demonized:
             with self.token:
                 collection = self.env.repository.database['system_job_queue']
-                cursor = collection.find({
+                self.ontology['number of pending jobs'] = collection.count_documents({
                     'head.genealogy.job status': 'pending',
                     'head.genealogy.host': self.env.host
                 })
-                self.ontology['number of pending jobs'] = cursor.count()
                 self.ontology['synchronized at'] = datetime.utcnow()
 
     def run(self):
@@ -752,7 +753,13 @@ class Job(object):
                 self.node['number of pending tasks'] = len(self.pending)
 
     def run(self):
-        self.load()
+        try:
+            self.load()
+        except Exception as e:
+            self.log.debug('', exc_info=True)
+            self.log.error('job %s aborted because %s: %s', str(self), type(e).__name__, e)
+            self.status = 'aborted'
+
         if self.valid:
             while not self.stopped.is_set():
                 with self.token:
@@ -793,8 +800,11 @@ class Job(object):
         if not self.node['task executions']: del self.node['task executions']
         if self.valid: self.status = 'completed'
         self.env.resolver.remove(self.ontology['job uri'])
-        self.queue.remove(self)
-        if self.node['job']['save job execution']: self.save()
+        # the queue may close the database as soon as the last job is removed
+        try:
+            if self.node['job']['save job execution']: self.save()
+        finally:
+            self.queue.remove(self)
         self.log.info('job %s done in %s', str(self), str(timedelta(seconds=self.node['duration'])))
 
     def save(self):
@@ -1004,7 +1014,17 @@ class Task(object):
                 self.action()
         except (TuboError) as e:
             self.abort(str(e))
-        self.unload()
+        except Exception as e:
+            # a task that ends without saying so leaves its job waiting forever
+            self.log.debug('', exc_info=True)
+            self.abort('{}: {}'.format(type(e).__name__, e))
+
+        try:
+            self.unload()
+        except Exception as e:
+            self.log.debug('', exc_info=True)
+            self.abort('{}: {}'.format(type(e).__name__, e))
+            self.release()
 
     def unload(self):
         if self.products:
@@ -1055,6 +1075,9 @@ class Task(object):
 
         if self.valid: self.status = 'completed'
 
+        self.release()
+
+    def release(self):
         self.queue.free(self)
         self.job.free(self)
         self.job.remove(self)

@@ -7,6 +7,7 @@ import unicodedata
 import plistlib
 import hashlib
 import json
+import textwrap
 
 from error import *
 from datetime import datetime
@@ -206,7 +207,7 @@ class Ontology(dict):
                     if prototype.type == 'object':
                         if prototype.plural:
                             for e in self[key]:
-                                e.touch(keys, recusrive)
+                                e.touch(keys, recursive)
                         else:
                             self[key].touch(keys, recursive)
 
@@ -338,7 +339,8 @@ class Ontology(dict):
                 if all([isinstance(o, dict) for o in element]):
                     if any(['order' in o for o in element]):
                         if not all(['order' in o for o in element]):
-                            position = max([ o['order'] in o for o in element if 'order' in o ])
+                            # those without an order come first, so a high order marks a fallback
+                            position = 0
                             for o in element:
                                  if 'order' not in o:
                                     o['order'] = position
@@ -822,7 +824,7 @@ class Prototype(Element):
         result = value
         result = self.env.expression['clean xml'].sub('', result).strip()
         try:
-            result = plistlib.readPlistFromString(result.encode('utf-8'))
+            result = plistlib.loads(result.encode('utf-8'))
         except Exception as e:
             self.log.error('Failed to parse plist for %s', self.key)
             result = None

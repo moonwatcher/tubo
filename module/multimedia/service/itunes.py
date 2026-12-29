@@ -2,11 +2,8 @@
 
 import json
 import os
-from service import ResourceHandler
+from service import ResourceHandler, satisfies
 from ontology import Ontology, Document
-
-def satisfies(dictionary, condition):
-    return all((k in dictionary and dictionary[k] == v) for k,v in condition.items())
 
 class iTunesHandler(ResourceHandler):
     def __init__(self, resolver, node):

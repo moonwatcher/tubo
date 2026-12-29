@@ -1782,6 +1782,7 @@
                         "media kind": 10
                     }, 
                     "requires": [
+                        "media kind", 
                         "disc number", 
                         "disc count"
                     ]
@@ -1797,6 +1798,7 @@
                         "media kind": 1
                     }, 
                     "requires": [
+                        "media kind", 
                         "disc number", 
                         "disc count"
                     ]
@@ -3834,7 +3836,7 @@
                     "requires": [
                         "media kind", 
                         "tv show id", 
-                        "tv season number", 
+                        "disc number", 
                         "language"
                     ]
                 }, 

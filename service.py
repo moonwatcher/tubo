@@ -16,10 +16,14 @@ from io import StringIO
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 from http.client import BadStatusLine
+from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 from error import *
 
 split_class = lambda x: (x[0:x.rfind('.')], x[x.rfind('.') + 1:])
+
+def satisfies(dictionary, condition):
+    return all((k in dictionary and dictionary[k] == v) for k,v in condition.items())
 
 class Resolver(object):
     def __init__(self, env):
@@ -41,7 +45,7 @@ class Resolver(object):
                 handler_class = getattr(handler_module, implementation['class name'])
                 handler_instance = handler_class(self, service)
             except ImportError as e:
-                self.log.error('no module named %s found when attempting to register service %s', implementation['module'], service['key'])
+                self.log.error('failed to load module %s for service %s: %s', implementation['module'], service['key'], e)
                 self.log.debug(e)
             except AttributeError as e:
                 self.log.error('module %s does not define %s when attempting to register service %s', implementation['module'], implementation['class name'], service['key'])
@@ -97,10 +101,10 @@ class Resolver(object):
         if name == 'local':
             result = str(uuid.uuid4())
         else:
-            issued = self.repository.database.counters.find_and_modify(
-                query={'_id':name},
-                update={'$inc':{'next':1}, '$set':{'modified':datetime.utcnow()}},
-                new=True,
+            issued = self.repository.database.counters.find_one_and_update(
+                {'_id':name},
+                {'$inc':{'next':1}, '$set':{'modified':datetime.utcnow()}},
+                return_document=ReturnDocument.AFTER,
                 upsert=True
             )
             if issued is not None:
@@ -405,7 +409,7 @@ class ResourceHandler(object):
                             record = collection.find_one({'head.alternate':uri})
                             if record:
                                 document = Document(self.env, None, record)
-                                collection.remove({'head.alternate':uri})
+                                collection.delete_many({'head.alternate':uri})
                                 self.log.debug('dropped %s', uri)
                                 self.remove_dependencies(document, branch)
                     break
@@ -565,7 +569,7 @@ class ResourceHandler(object):
                     content = json.loads(response.read().decode('utf8'))
                 except ValueError as e:
                     self.log.warning('Failed to decode JSON document %s', query.remote)
-                    self.log.debug('Exception raised %s', unicode(e))
+                    self.log.debug('Exception raised %s', e)
                 else:
                     if content is not None and len(content) > 0:
                         query.sources.append(content)
@@ -630,7 +634,10 @@ class ResourceHandler(object):
                                     self.log.debug('saving %s', str(document))
 
                                     try:
-                                        collection.save(document)
+                                        if '_id' in document:
+                                            collection.replace_one({'_id':document['_id']}, document, upsert=True)
+                                        else:
+                                            collection.insert_one(document)
                                     except DuplicateKeyError as error:
                                         self.log.error(str(error))
                                         raise InconsistencyError(str(error))

@@ -5,7 +5,7 @@ import os
 import logging
 import json
 
-from queue import Job, Task
+from jobqueue import Job, Task
 from ontology import Ontology
 from material import Resource
 from command import Command

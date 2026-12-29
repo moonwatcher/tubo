@@ -2,11 +2,11 @@
 # -*- coding: utf-8 -*-
 
 from flask import Flask, request, jsonify, abort, render_template, url_for
-from flask.json import JSONEncoder
+from flask.json.provider import DefaultJSONProvider
+from werkzeug.serving import make_server
 from flask.views import View
 from bson.objectid import ObjectId
 from datetime import datetime
-from urllib.request import Request, urlopen
 
 import threading
 import logging
@@ -14,15 +14,16 @@ import sys
 
 HOST = '0.0.0.0'
 
-class OntologyJSONEncoder(JSONEncoder):
-    def default(self, o):
+class OntologyJSONProvider(DefaultJSONProvider):
+    @staticmethod
+    def default(o):
         if isinstance(o, datetime):
             return o.isoformat()
         if isinstance(o, ObjectId):
             return str(o)
         if isinstance(o, set):
             return list(o)
-        return JSONEncoder.default(self, o)
+        return DefaultJSONProvider.default(o)
 
 class RestResolver(object):
     def __init__(self, env, queue=None):
@@ -30,9 +31,10 @@ class RestResolver(object):
         self.env = env
         self.queue = queue
         self.thread = None
+        self.server = None
 
         self.application = Flask(__name__)
-        self.application.json_encoder = OntologyJSONEncoder
+        self.application.json = OntologyJSONProvider(self.application)
 
         if self.queue is not None:
             self.application.add_url_rule('/queue', view_func=self.resolve_queue, methods=['GET', 'POST'])
@@ -50,15 +52,18 @@ class RestResolver(object):
         logging.getLogger('werkzeug').setLevel(logging.ERROR)
 
     def close(self):
-        request = Request('http://localhost:5000/shutdown')
-        response = urlopen(request)
+        self.shutdown()
+        if self.thread is not None:
+            self.thread.join()
+            self.thread = None
 
     def run(self):
-        self.application.run(host=HOST, port=self.env.system['api port'])
+        self.server.serve_forever()
 
     def ignite(self):
         try:
             self.log.debug('starting REST api')
+            self.server = make_server(HOST, self.env.system['api port'], self.application, threaded=True)
             self.thread = threading.Thread(target=self.run, name='rest api')
             self.thread.start()
 
@@ -117,8 +122,8 @@ class RestResolver(object):
         return result
 
     def shutdown(self):
-        halt = request.environ.get('werkzeug.server.shutdown')
-        if halt is None:
-            self.log.error('Not running with the Werkzeug server')
-        self.log.debug('REST api is shutting down')
-        halt()
+        if self.server is not None:
+            self.log.debug('REST api is shutting down')
+            # a request can't wait for the server that is answering it
+            threading.Thread(target=self.server.shutdown).start()
+            self.server = None

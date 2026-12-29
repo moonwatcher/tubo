@@ -1129,10 +1129,7 @@
                     "source": [
                         "cast", 
                         "crew", 
-                        "guests", 
-                        "actors", 
-                        "directors", 
-                        "screenwriters"
+                        "guests"
                     ], 
                     "target": "people"
                 }, 
@@ -2750,7 +2747,9 @@
                 "essence": null, 
                 "genre id": null, 
                 "genre name": null, 
+                "genre type": null, 
                 "genre uuid": null, 
+                "id3 genre type": null, 
                 "imdb character id": null, 
                 "imdb movie id": {
                     "tmdb": "query"
@@ -2809,6 +2808,8 @@
                 "network id": null, 
                 "network name": null, 
                 "network uuid": null, 
+                "occupation id": null, 
+                "occupation uuid": null, 
                 "people uri": null, 
                 "person name": {
                     "itunes": "term", 

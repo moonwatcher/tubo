@@ -213,7 +213,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "queue.ResourceJob"
+                            "value": "jobqueue.ResourceJob"
                         }
                     ], 
                     "equal": {
@@ -227,7 +227,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "queue.ResourceJob"
+                            "value": "jobqueue.ResourceJob"
                         }
                     ], 
                     "equal": {
@@ -241,7 +241,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "queue.ResourceJob"
+                            "value": "jobqueue.ResourceJob"
                         }
                     ], 
                     "equal": {
@@ -255,7 +255,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "queue.ResourceJob"
+                            "value": "jobqueue.ResourceJob"
                         }
                     ], 
                     "equal": {
@@ -269,7 +269,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "queue.ResourceJob"
+                            "value": "jobqueue.ResourceJob"
                         }
                     ], 
                     "equal": {
@@ -283,7 +283,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "queue.ResourceJob"
+                            "value": "jobqueue.ResourceJob"
                         }
                     ], 
                     "equal": {
@@ -1113,7 +1113,7 @@
                 }
             ], 
             "provide": [
-                "volume"
+                "verbosity"
             ]
         }, 
         "rule/system/mongodb/password/digest": {
@@ -1250,7 +1250,7 @@
                 {
                     "apply": [
                         {
-                            "format": "{tubo major version}.{tubo minfor version}.{tubo git revision} {tubo version comment}", 
+                            "format": "{tubo major version}.{tubo minor version}.{tubo git revision} {tubo version comment}", 
                             "property": "tubo version"
                         }
                     ], 
@@ -1264,7 +1264,7 @@
                 {
                     "apply": [
                         {
-                            "format": "{tubo major version}.{tubo minfor version}.{tubo git revision}", 
+                            "format": "{tubo major version}.{tubo minor version}.{tubo git revision}", 
                             "property": "tubo version"
                         }
                     ], 
@@ -1277,7 +1277,7 @@
                 {
                     "apply": [
                         {
-                            "format": "{tubo major version}.{tubo minfor version} {tubo version comment}", 
+                            "format": "{tubo major version}.{tubo minor version} {tubo version comment}", 
                             "property": "tubo version"
                         }
                     ], 
@@ -1290,7 +1290,7 @@
                 {
                     "apply": [
                         {
-                            "format": "{tubo major version}.{tubo minfor version}", 
+                            "format": "{tubo major version}.{tubo minor version}", 
                             "property": "tubo version"
                         }
                     ], 
@@ -1364,7 +1364,8 @@
                     ], 
                     "requires": [
                         "task uuid", 
-                        "temp path"
+                        "temp path", 
+                        "job uuid"
                     ]
                 }
             ], 

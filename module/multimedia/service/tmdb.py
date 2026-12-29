@@ -2,7 +2,7 @@
 
 import json
 import os
-from service import ResourceHandler
+from service import ResourceHandler, satisfies
 from ontology import Ontology, Document
 
 class TMDbHandler(ResourceHandler):

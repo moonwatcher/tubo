@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-from queue import Job, Task
+from jobqueue import Job, Task
 from ontology import Ontology
 from command import Command
 from error import *

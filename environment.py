@@ -19,6 +19,7 @@ from argparse import ArgumentParser
 from pymongo import MongoClient
 from bson.objectid import ObjectId
 from collections import OrderedDict
+from string import Formatter
 
 from error import *
 from ontology import Ontology, Enumeration, PrototypeSpace, Rule, Space, Umid
@@ -86,6 +87,12 @@ class Configuration(object):
         if self.node['order']:
             # changing the salt will cause a snapshot flush on next load everywhere
             content = [ self.salt ]
+
+            # the snapshot is also made by this code, so a change of the code makes a new one
+            try:
+                with io.open(__file__, 'rb') as f: content.append(hashlib.sha1(f.read()).hexdigest())
+            except OSError: pass
+
             if self.node['order']:
                 content.extend(self.node['order'])
             result = hashlib.sha1(''.join(content).encode('utf8')).hexdigest()
@@ -496,7 +503,102 @@ class Configuration(object):
                     if term not in service or not service[term]:
                         service['enabled'] = False
                         self.log.debug('service %s disabled because it is missing %s', name, term)
-        # check that produce sections in services reference an existing service
+
+        self.validate_reference()
+
+    def validate_reference(self):
+        # Report what refers to something that doesn't exist.
+        # Runs only when the configuration changed. A mistake is a warning.
+        # A concept that rules provide but the namespace doesn't declare still works, so it is only for debug.
+        # Something set to null was disabled on purpose and is not reported.
+        space = self.state['namespace']
+        rule = self.state['rule']
+        archetype = self.state['archetype']
+        # added by apply_default_host_and_language, once the command line is known
+        generated = set([ 'rule/system/default/host', 'rule/system/default/language' ])
+        branch_name = set()
+        for service in self.state['service'].values():
+            if service is not None and service.get('branch'):
+                branch_name.update(service['branch'].keys())
+
+        def concepts(template):
+            # directors[0] refers to the concept directors
+            return set([ re.split(r'[.\[]', e[1])[0] for e in Formatter().parse(template) if e[1] ])
+
+        def check_space(name, where):
+            if name is not None and name not in space:
+                self.log.warning('%s refers to undefined namespace %s', where, name)
+
+        def check_address(template, where):
+            element = space['ns/service/genealogy']['element']
+            for concept in sorted(concepts(template)):
+                if concept not in element:
+                    self.log.warning('%s uses concept %s that ns/service/genealogy does not declare', where, concept)
+
+        for name, node in rule.items():
+            if node is None: continue
+            provide = set(node['provide'])
+            for index, branch in enumerate(node['branch']):
+                where = '{} branch {}'.format(name, index + 1)
+                known = set(branch.get('requires', ()))
+                if 'match' in branch and branch['match']['property'] not in known:
+                    self.log.warning('%s matches %s without requiring it', where, branch['match']['property'])
+                for concept in sorted(set(branch.get('equal', ())) - known):
+                    self.log.warning('%s tests %s without requiring it', where, concept)
+                for term in branch.get('apply', ()):
+                    if term['property'] not in provide:
+                        self.log.warning('%s sets %s but the rule does not provide it', where, term['property'])
+                    if 'format' in term:
+                        for concept in sorted(concepts(term['format']) - known):
+                            self.log.warning('%s uses %s without requiring it', where, concept)
+                    # what was already set in this branch can be used by the next term
+                    known.add(term['property'])
+
+        for name, node in space.items():
+            if node is None: continue
+            element = node['element'] or {}
+            for key, concept in element.items():
+                if concept is not None:
+                    check_space(concept.get('namespace'), '{} in {}'.format(key, name))
+                    if concept.get('type') == 'enum' and concept.get('enumeration') not in self.state['enumeration']:
+                        self.log.warning('%s in %s refers to undefined enumeration %s', key, name, concept.get('enumeration'))
+            for reference in node['rule'] or ():
+                if reference in generated:
+                    continue
+                elif reference not in rule:
+                    self.log.warning('%s refers to undefined rule %s', name, reference)
+                elif rule[reference] is not None:
+                    for concept in sorted(set(rule[reference]['provide']) - set(element)):
+                        self.log.debug('%s provides %s that %s does not declare', reference, concept, name)
+            for key in node['similarity'] or ():
+                for concept in key:
+                    if concept not in element:
+                        self.log.warning('similarity in %s uses undeclared concept %s', name, concept)
+            for action in node['normalize'] or ():
+                used = [ action['target'] ] + list(action['source']) if action['action'] == 'coalesce' else [ action['element'] ]
+                for concept in used:
+                    if concept not in element:
+                        self.log.warning('normalize in %s uses undeclared concept %s', name, concept)
+
+        for name, node in self.state['table'].items():
+            if node is not None: check_space(node.get('namespace'), 'table {}'.format(name))
+
+        for service in self.state['service'].values():
+            if service is None: continue
+            for name, branch in (service.get('branch') or {}).items():
+                if branch is None: continue
+                check_space(branch.get('namespace'), name)
+                if branch.get('table') is not None and branch['table'] not in self.state['table']:
+                    self.log.warning('%s refers to undefined table %s', name, branch['table'])
+                for product in branch.get('produce') or ():
+                    if product['reference'] not in branch_name:
+                        self.log.warning('%s produces undefined branch %s', name, product['reference'])
+                for template in list(branch.get('collect') or ()) + list(branch.get('dependency') or ()):
+                    check_address(template, name)
+                for source in branch.get('aggregate') or ():
+                    check_address(source['uri'], name)
+                for resolvable in branch.get('resolvable') or ():
+                    check_address(resolvable['format'], name)
 
     # always
     def apply_command_availability(self):
@@ -796,7 +898,8 @@ class Configuration(object):
             if all([isinstance(o, dict) for o in element]):
                 if any(['order' in o for o in element]):
                     if not all(['order' in o for o in element]):
-                        position = max([ o['order'] in o for o in element if 'order' in o ])
+                        # those without an order come first, so a high order marks a fallback
+                        position = 0
                         for o in element:
                              if 'order' not in o:
                                 o['order'] = position
@@ -952,6 +1055,8 @@ class Environment(object):
         self.state['system']['pgid'] = os.getpgid(0)
 
         logging.getLogger().setLevel(self.verbosity)
+        # at debug level the mongodb library logs every step of every command
+        logging.getLogger('pymongo').setLevel(max(self.verbosity, logging.INFO))
 
         self.resolver = Resolver(self)
         self.repository = Repository(self, self.state['repository'][self.system['repository']])

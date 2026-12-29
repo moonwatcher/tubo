@@ -7,7 +7,7 @@ import sys
 from interface import CommandLineParser
 from environment import Environment
 from rest import RestResolver
-from queue import Queue
+from jobqueue import Queue
 from ontology import Ontology
 from error import *
 

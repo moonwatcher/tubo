@@ -926,7 +926,6 @@
             "type": "integer"
         }, 
         "query": {
-            "namespace": "ns/search/query", 
             "plural": "dict", 
             "plural format": "eval", 
             "type": "string"
