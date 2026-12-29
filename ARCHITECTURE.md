@@ -447,7 +447,7 @@ When a program fails, the last thing it said is part of the message in the log.
 
 Multimedia declares HandBrake, mkvmerge, mkvextract, ffmpeg and `mp4kit`.
 
-**`mp4kit`** (`tools/mp4kit`) takes the place of mediainfo, SublerCLI, mp4art and mp4file. It is a small C++ program over mp4v2 and the FFmpeg libraries, and `build.sh` builds it. It speaks tubo's vocabulary, so there is nothing to translate:
+**`mp4kit`** (`tools/mp4kit`) takes the place of mediainfo, SublerCLI, mp4art and mp4file. It is a small C++ program over mp4v2 and the FFmpeg libraries, and `build.sh` builds it. The comment at the top of `main.cpp` says which file does what. It speaks tubo's vocabulary, so there is nothing to translate:
 
 - `mp4kit read FILE` describes any media file as JSON, with the concepts of `ns/medium/resource`.
 - `mp4kit write FILE DOCUMENT` changes an mp4 to match a document in the same words: tags, tracks, chapters and artwork.
