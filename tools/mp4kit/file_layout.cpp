@@ -20,9 +20,10 @@ struct Atom {
     string type;
     uint64_t start;
     uint64_t size;
+    uint64_t headerSize;
 
     bool isFree() const { return type == "free" || type == "skip"; }
-    bool isEmptyMedia() const { return type == "mdat" && size <= LONG_HEADER; }
+    bool isEmptyMedia() const { return type == "mdat" && size == headerSize; }
     bool isMedia() const { return type == "mdat" && !isEmptyMedia(); }
 };
 
@@ -36,16 +37,18 @@ vector<Atom> readAtoms(const OpenFile& file) {
         file.readAt(start, header, std::min(left, LONG_HEADER));
 
         uint64_t size = readBigEndian(header, 4);
+        uint64_t headerSize = HEADER;
         if (size == 1) {
+            headerSize = LONG_HEADER;
             size = readBigEndian(header + HEADER, 8);
         } else if (size == 0) {
             size = left;    // the last atom may go on until the end
         }
-        if (size < HEADER || size > left) {
+        if (size < headerSize || size > left) {
             break;          // whatever follows is not mp4
         }
         const string type(reinterpret_cast<const char*>(header) + 4, 4);
-        atoms.push_back({type, start, size});
+        atoms.push_back({type, start, size, headerSize});
         start += size;
     }
     return atoms;
