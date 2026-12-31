@@ -48,6 +48,7 @@ class Ontology(dict):
                     self.log.debug('element %s is not declared in namespace %s', key, namespace)
         self.kernel = dict(self)
         self.dependency = {}
+        self.resolving = set()
 
     def __str__(self):
         return str(self.kernel)
@@ -99,6 +100,15 @@ class Ontology(dict):
         return self.get(key)
 
     def _resolve(self, key):
+        # Two concepts may each be deduced from the other. When both are missing, one that is already
+        # being deduced is not started again
+        if key in self.resolving: return
+        self.resolving.add(key)
+        try:
+            self._deduce(key)
+        finally: self.resolving.discard(key)
+
+    def _deduce(self, key):
         if not dict.__contains__(self, key):
             if key in self.namespace.deduction.dependency:
                 for rule in self.namespace.deduction.dependency[key]:

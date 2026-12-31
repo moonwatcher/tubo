@@ -170,5 +170,28 @@ class Conditions(unittest.TestCase):
         o['kind'] = 'common'
         self.assertEqual(o['greeting'], 'Dear Ada')
 
+class Circle(unittest.TestCase):
+    # a short and a long text, each standing in for the other
+    def make(self, **known):
+        return World({
+            'short': { 'provide': ['short'], 'branch': [ join('short', 'long') ] },
+            'long': { 'provide': ['long'], 'branch': [ join('long', 'short') ] },
+        }).make(**known)
+
+    def test_either_one_provides_the_other(self):
+        self.assertEqual(self.make(short='a')['long'], 'a')
+        self.assertEqual(self.make(long='a')['short'], 'a')
+
+    def test_both_missing(self):
+        o = self.make()
+        self.assertIsNone(o['short'])
+        self.assertNotIn('long', o)
+
+    def test_one_that_comes_later(self):
+        o = self.make()
+        self.assertIsNone(o['short'])
+        o['long'] = 'a'
+        self.assertEqual(o['short'], 'a')
+
 if __name__ == '__main__':
     unittest.main()
