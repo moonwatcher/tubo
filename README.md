@@ -2,7 +2,7 @@ tubo
 ====
 tubo turns media files into an organized library, and keeps what is known about them. It is written for python 3. See `ARCHITECTURE.md`.
 
-The genomic data processing pipeline built on the same engine is on the branch `main`.
+The genomic data processing pipeline built on the same engine is on the branch `original`.
 
 Python dependencies: `pymongo`, `xmltodict` and `flask` 
 

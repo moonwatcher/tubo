@@ -1,6 +1,6 @@
 # How tubo works
 
-This is my reading of the original code, for you to correct. It describes the branch `complete-multimedia`, which is your original commit `bd64844` plus the changes listed in section 13. Line numbers refer to this branch.
+This is my reading of the original code, for you to correct. It describes your original code, commit `bd64844`, plus the changes listed in section 13. The original is kept on the branch `original`. Line numbers refer to the code as it is now.
 
 Three kinds of statement are kept apart:
 
@@ -18,7 +18,7 @@ Tubo keeps two things in step: *what is known* about a work, and *the files* tha
 - A file is only a rendition of something known. Its name, folder and tags can all be derived from the knowledge, so they can always be thrown away and derived again.
 - The Python is a general engine, about 7,000 lines. It knows nothing about movies or sequencing. What it should do is declared in about 40,000 lines of JSON.
 
-The same engine was built to serve two subjects: a media library (`module/multimedia`) and a sequencing pipeline (`module/bio`). Bio is removed from this branch and stays on `main`. Some things multimedia only declares are fully working there, so several examples below come from it.
+The same engine was built to serve two subjects: a media library (`module/multimedia`) and a sequencing pipeline (`module/bio`). Bio is removed, and stays on the branch `original`. Some things multimedia only declares are fully working there, so several examples below come from it.
 
 ### How it came to be
 
@@ -167,7 +167,7 @@ A namespace can list alternative sets, such as `person id` or `person uuid`. Tha
 
 A person credited in a movie, show, season or episode is the worked example. The set is id, occupation and character, so one person can be an actor in two parts, a director and a producer.
 
-**Tested** with live data, original code against this branch:
+**Tested** with live data, original code against the current one:
 
 - Unforgiven has 156 credits on TMDb. The original knowledge record had 149, and Clint Eastwood was only a producer. Now all 156 are there, and he is actor, director and producer.
 - Fawlty Towers went from 11 to 13, gaining its two creators. Its first episode went from 13 to 14.
@@ -355,7 +355,7 @@ The home id is available at the right moment: each source has its embedded objec
 - **People**, in movies, shows, seasons and episodes. Cast, crew and creators are joined into one `people` list, and in an episode the guests as well. Solved, as described in section 5.
 - **Seasons of a show and episodes of a season**, from TMDb and iTunes. **Tested** with live data: Fawlty Towers used to list season 1 twice and its 6 episodes as 12. Now each is there once, with the ids of both sources. This needs the home to know both the TMDb and the iTunes id of the show, and I had to add the iTunes one by hand.
 - **Pictures.** Posters, backdrops and stills are joined into one list. Nothing is matched, only added.
-- **Bio.** Lanes, pools, samples and barcodes, from the lab server and then local. They have sets, most with alternative ids. **Tested** for barcodes only. Bio is only on `main` now.
+- **Bio.** Lanes, pools, samples and barcodes, from the lab server and then local. They have sets, most with alternative ids. **Tested** for barcodes only. Bio is only on `original` now.
 
 Genres, keywords, companies and networks come only from TMDb today. They declare their home id, so they are ready for a second source. Certifications, reviews, pictures, and the credits inside a person or a company have no single id and no `similarity` yet.
 
@@ -423,11 +423,11 @@ Every task crawls whatever it produced (`jobqueue.py:1032`), so the database fol
 
 The queue runs in one of two ways. The command line runs its own list and exits. With `--submit`, the job is saved in MongoDB, and the daemon on the chosen host picks it up. That is how one database drives several machines. Tasks share a pool of slots: cores times a ratio, 1.5 by default.
 
-Core has info, crawl, copy, symlink, move, delete, get, set, drop, backup, restore, export, import and rebuild. A move is an rsync followed by a delete. Bio, on `main`, adds its own.
+Core has info, crawl, copy, symlink, move, delete, get, set, drop, backup, restore, export, import and rebuild. A move is an rsync followed by a delete. Bio, on `original`, adds its own.
 
 ### Bio as the worked example
 
-`demux`, on `main`, shows the design at full stretch (`module/bio/queue/demux.py`):
+`demux`, on `original`, shows the design at full stretch (`module/bio/queue/demux.py`):
 
 1. Group the scanned files by flowcell and lane, one task each.
 2. Get the lane's knowledge: its pools, samples, libraries and barcodes.
@@ -525,9 +525,9 @@ I haven't run any of it on your library or your database. Try it first on copies
 - **Cleaning up.** The extracted pieces stay in the temporary workspace after packing, as they did before.
 - **Dolby Vision, H.265 and burned-in choices.** Nothing in the presets handles them yet.
 
-## 13. What this branch changes
+## 13. What changed since the original code
 
-The aim is to complete the original work, in the way it was designed. An earlier attempt of mine, a website and tools written beside this engine rather than from it, is kept on the branch `lan-library` and is not part of this one.
+The aim is to complete the original work, in the way it was designed. An earlier attempt of mine, a website and tools written beside this engine rather than from it, is kept on the branch `lan-library` and is not part of this.
 
 Changes so far:
 
