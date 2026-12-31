@@ -174,12 +174,32 @@ class AudioVideo(Container):
             if task.command[-1]['return code'] != 1: raise
 
     def implode_m4v(self, task, product):
-        stream = []
+        stream, sound, replaced = [], [], set()
         for pivot in task.transform.pivot:
+            own = pivot.resource.uri == self.uri
             for s in pivot.stream:
-                if pivot.resource.delay: raise InvalidResourceError('{} starts {} milliseconds late, implode it into an mkv first'.format(pivot.resource.path, pivot.resource.delay))
-                stream.append(self.describe(pivot, s))
-        self.edit(task, { 'source': self.path, 'stream': stream, 'optimize': True }, product.path)
+                described = self.describe(pivot, s)
+                if s['stream kind'] != 'audio': stream.append(described)
+                else:
+                    # a piece takes the place of the track it was made from
+                    order = s['stream order'] if own else pivot.resource.location['stream order']
+                    if not own and order is not None: replaced.add(order)
+                    sound.append((order, own, described))
+
+        # mp4kit keeps the sound of the source that it isn't told to leave out
+        for s in self.stream:
+            if s['stream kind'] == 'audio' and s['stream order'] in replaced:
+                stream.append({ 'stream kind': 'audio', 'stream order': s['stream order'], 'enabled': False })
+
+        sound = [ e for e in sound if not (e[1] and e[0] in replaced) ]
+        sound.sort(key=lambda e: (e[0] is None, e[0] or 0))
+        stream.extend([ e[2] for e in sound ])
+
+        # mp4kit never replaces a file, so the new one is made next to it and takes its place when it is done
+        path = product.path
+        if os.path.exists(path): path += '.new'
+        self.edit(task, { 'source': self.path, 'stream': stream, 'optimize': True }, path)
+        if path != product.path and not task.simulated: os.replace(path, product.path)
 
     implode_m4a = implode_m4v
 
@@ -193,6 +213,7 @@ class AudioVideo(Container):
             else: result['path'] = pivot.resource.path
             if stream['language'] is not None: result['language'] = stream['language']
             if dict.get(stream, 'stream name'): result['stream name'] = stream['stream name']
+            if stream['stream kind'] == 'audio' and 'path' in result and pivot.resource.delay: result['delay'] = pivot.resource.delay
             if stream['stream kind'] == 'caption' and stream['forced'] is not None: result['forced'] = stream['forced']
         return result
 

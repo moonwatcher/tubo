@@ -485,7 +485,7 @@ Multimedia declares HandBrake, mkvmerge, mkvextract, ffmpeg and `mp4kit`.
 **`mp4kit`** (`tools/mp4kit`) takes the place of mediainfo, SublerCLI, mp4art and mp4file. It is a small C++ program over mp4v2 and the FFmpeg libraries, built with CMake: `cmake -S tools/mp4kit -B build`, then `cmake --build build`. That also downloads mp4v2 from [our fork](https://github.com/moonwatcher/mp4v2), in the exact version `CMakeLists.txt` names. The fork's `FORK.md` explains where it comes from and how to update it. The comment at the top of `main.cpp` says which file does what. It speaks tubo's vocabulary, so there is nothing to translate:
 
 - `mp4kit read FILE` describes any media file as JSON, with the concepts of `ns/medium/resource`.
-- `mp4kit write FILE DOCUMENT` changes an mp4 to match a document in the same words: tags, tracks, chapters and artwork.
+- `mp4kit write FILE DOCUMENT` changes an mp4 to match a document in the same words: tags, tracks, chapters and artwork. With a `source` it makes a new one, and its audio tracks can come from the source or from files of their own, each with a `delay` after the picture.
 - `mp4kit optimize FILE` rewrites it so it can start playing before it is fully read.
 
 ## 12. Working on media files
@@ -536,7 +536,7 @@ A preset describes a selection. `pivot` says which files take part: this file, i
 - **update:** English and Hebrew subtitles, artwork and chapters.
 - **prepare**, **tag** and **optimize:** supported, with no settings.
 
-A separate preset, `ac3audio`, also takes out DTS and FLAC tracks and packs them as AC3.
+A separate preset, `ac3audio`, also takes out DTS and FLAC tracks and implodes them as AC3, into an mkv or an m4v. In an m4v the converted track takes the place of the original, in the same position and in sync. **Tested** with a beep: 0.3 ms apart.
 
 The cleaning filters are now in `subtitle.json`. They drop credits and advertising in both languages, strip formatting, and repair typical OCR mistakes such as `Iook` for `look`.
 

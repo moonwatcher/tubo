@@ -74,6 +74,9 @@ class ContainerTask(ResourceTask):
         for k in ('resource path digest', 'stream order'):
             if override['routing type'] != 'fragment': del origin[k]
 
+        # a piece stays in the temporary workspace of the host that makes it
+        if override['routing type'] == 'fragment': override['host'] = self.env.host
+
         # without a volume a file stays on the one it is on
         volume = self.ontology['volume'] or self.volume(self.resource)
         if volume is not None: override['volume'] = volume
@@ -136,12 +139,14 @@ class ContainerTask(ResourceTask):
             })
 
     def follow(self, stream, product):
-        # the preset says what to do next with this piece
+        # the preset says what to do next with this piece, and it ends up where this file is.
+        # Looking that up later is not safe, because the pieces are worked on at the same time.
+        volume = self.ontology['volume'] or self.volume(self.resource)
         for change in dict.get(stream, 'tasks') or ():
             if self.simulated:
                 self.log.info('would %s %s', change['action'], product.path)
             else:
-                task = self.make_follower(change, product.location)
+                task = self.make_follower(change if volume is None else dict({ 'volume': volume }, **change), product.location)
                 task.group = self.group
                 self.after(task, self.uuid)
                 self.job.push(task)

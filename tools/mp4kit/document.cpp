@@ -79,6 +79,7 @@ struct Plan {
     vector<Caption> captions;
     vector<MP4TrackId> removedCaptions;
     std::set<int> leftOut;              // video and audio of the source
+    vector<SoundChoice> sounds;
     std::optional<bool> optimize;
 
     bool createsFile() const { return !source.empty(); }
@@ -169,6 +170,8 @@ private:
             readImage(stream, path, enabled, order);
         } else if (kind == "caption") {
             readCaption(stream, path, enabled, order);
+        } else if (kind == "audio" && !path.empty()) {
+            readSoundFile(stream, path, enabled);
         } else if (kind == "video" || kind == "audio") {
             readPictureOrSound(kind, path, enabled, order);
         } else {
@@ -263,6 +266,33 @@ private:
         return false;
     }
 
+    static int64_t readDelay(const json& value) {
+        const int64_t day = 24 * 60 * 60 * 1000;
+        const bool isPossible = value.is_number_integer() && value <= day && value >= -day;
+        if (!isPossible) {
+            fail("'delay' needs a whole number of milliseconds, got " + value.dump());
+        }
+        return value.get<int64_t>();
+    }
+
+    void readSoundFile(const json& stream, const string& path, bool enabled) {
+        if (!plan.createsFile()) {
+            fail("audio from another file needs a 'source', to make a new file from both");
+        }
+        if (!enabled) {
+            return;
+        }
+        SoundChoice sound;
+        sound.path = path;
+        sound.language = textEntry(stream, "language", "und");
+        languageCode(sound.language);       // fails when it is not known
+        sound.name = textEntry(stream, "stream name", "");
+        if (stream.contains("delay")) {
+            sound.delay = readDelay(stream["delay"]);
+        }
+        plan.sounds.push_back(sound);
+    }
+
     void readPictureOrSound(const string& kind, const string& path, bool enabled, int order) {
         const bool removesFromFile = !enabled && !plan.createsFile();
         if (!path.empty() || removesFromFile) {
@@ -271,6 +301,10 @@ private:
         }
         if (!enabled) {
             plan.leftOut.insert(order);
+        } else if (kind == "audio" && order != NOT_IN_SOURCE) {
+            SoundChoice sound;
+            sound.sourceOrder = order;
+            plan.sounds.push_back(sound);
         }
     }
 
@@ -336,6 +370,7 @@ vector<Cue> cuesFromSource(const vector<Cue>& found, bool sourceIsMp4) {
 void fillNewFile(const string& path, Plan& plan) {
     StreamChoice choice;
     choice.leftOut = plan.leftOut;
+    choice.sounds = plan.sounds;
     for (const Caption& caption : plan.captions) {
         if (caption.sourceOrder != NOT_IN_SOURCE) {
             choice.captions.insert(caption.sourceOrder);

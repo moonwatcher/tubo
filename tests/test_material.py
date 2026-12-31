@@ -18,6 +18,7 @@ sys.path.append(os.environ.get('TUBO_SOURCE') or os.path.dirname(os.path.dirname
 try:
     from environment import Environment
     from ontology import Ontology
+    from module.multimedia.material import AudioVideo
     from module.multimedia.queue.container import ContainerTask, Pivot, Transform
 except ImportError as e:
     raise unittest.SkipTest('environment can not be loaded here: {}'.format(e))
@@ -122,6 +123,31 @@ class Change(unittest.TestCase):
         change = self.change(dict(purchase, comment='x'))
         self.assertIn('comment', change)
         for k in purchase: self.assertNotIn(k, change)
+
+class Implode(unittest.TestCase):
+    # what mp4kit is asked to put in the file
+    def piece(self, uri, stream, order=None, delay=None):
+        class Piece(AudioVideo):
+            uri = path = None
+            def __init__(self): pass
+        Piece.uri, Piece.path, Piece.stream, Piece.delay = uri, uri, stream, delay
+        piece = Piece()
+        piece.location = { 'stream order': order }
+        return piece
+
+    def test_a_converted_track_takes_the_place_of_the_original(self):
+        track = lambda order, kind, language: Ontology(env, 'ns/medium/resource/stream/audio', { 'stream kind': 'audio', 'stream order': order, 'kind': kind, 'language': language })
+        movie = self.piece('/m.mkv', [ track(1, 'dts', 'en'), track(2, 'ac3', 'fr') ])
+        converted = self.piece('/1.ac3', [ track(0, 'ac3', 'en') ], order=1, delay=40)
+        pivot = lambda resource, stream: type('Pivot', (), { 'resource': resource, 'stream': stream })()
+        document = []
+        movie.edit = lambda task, content, path: document.append(content)
+        task = type('Task', (), { 'transform': type('Transform', (), { 'pivot': [ pivot(movie, movie.stream), pivot(converted, converted.stream) ] })() })()
+        movie.implode_m4v(task, type('Product', (), { 'path': '/m.m4v' })())
+        self.assertEqual(document[0]['stream'], [
+            { 'stream kind': 'audio', 'stream order': 1, 'enabled': False },
+            { 'stream kind': 'audio', 'path': '/1.ac3', 'language': 'en', 'delay': 40 },
+            { 'stream kind': 'audio', 'stream order': 2, 'language': 'fr' } ])
 
 if __name__ == '__main__':
     unittest.main()

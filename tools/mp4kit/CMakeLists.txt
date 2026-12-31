@@ -24,7 +24,7 @@ pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET libavformat libavfilter libavc
 # Our fork, which FORK.md there explains. It is downloaded, and becomes a part of mp4kit.
 # To build with a copy you are working on: cmake -DFETCHCONTENT_SOURCE_DIR_MP4V2=/path/to/mp4v2
 set(MP4V2_REPOSITORY https://github.com/moonwatcher/mp4v2.git)
-set(MP4V2_COMMIT dc9eb82ae9c7dd4e965e70ef0404dce6682ac899)
+set(MP4V2_COMMIT 18cb341cf0874e12ef150e01ab191f89440788ec)
 
 set(BUILD_SHARED OFF CACHE INTERNAL "mp4v2: build a shared library")
 set(BUILD_UTILS OFF CACHE INTERNAL "mp4v2: build its own tools")

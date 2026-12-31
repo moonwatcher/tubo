@@ -74,14 +74,82 @@ private:
     }
 };
 
+AVStream* firstSound(const MediaInput& file) {
+    for (unsigned i = 0; i < file->nb_streams; i++) {
+        if (file->streams[i]->codecpar->codec_type == AVMEDIA_TYPE_AUDIO) {
+            return file->streams[i];
+        }
+    }
+    return nullptr;
+}
+
+// A file that is read, and the tracks its streams go to.
+struct Input {
+    explicit Input(const string& path)
+        : path(path), media(path, withTimes()), start(startOf(media)),
+          tracksOfStream(media->nb_streams), packet(av_packet_alloc()) {
+        for (unsigned i = 0; i < media->nb_streams; i++) {
+            // FFmpeg skips the packets of a stream that is discarded. addTrack takes that back.
+            media->streams[i]->discard = AVDISCARD_ALL;
+        }
+    }
+
+    // AVI and some others lack a part of the times. FFmpeg can work those out.
+    static AVDictionary* withTimes() {
+        AVDictionary* options = nullptr;
+        av_dict_set(&options, "fflags", "+genpts", 0);
+        return options;
+    }
+
+    // In microseconds. A start before zero is the lead-in of the sound, not where the movie starts.
+    static int64_t startOf(const MediaInput& file) {
+        const bool isKnown = file->start_time != AV_NOPTS_VALUE;
+        return isKnown ? std::max<int64_t>(0, file->start_time) : 0;
+    }
+
+    int64_t sinceStart(int64_t time, AVRational unit) const {
+        return av_rescale_q(time, unit, MICROSECONDS) - start;
+    }
+
+    void readNextPacket() {
+        av_packet_unref(packet.get());
+        const int result = av_read_frame(media.get(), packet.get());
+        hasPacket = result >= 0;
+        if (!hasPacket) {
+            if (result != AVERROR_EOF) {
+                requireFFmpeg(result, "reading " + path);
+            }
+            return;
+        }
+        const int64_t time = packet->dts != AV_NOPTS_VALUE ? packet->dts : packet->pts;
+        if (time != AV_NOPTS_VALUE) {
+            packetTime = sinceStart(time, media->streams[packet->stream_index]->time_base);
+        }
+    }
+
+    const string path;
+    const MediaInput media;
+    int64_t start;                  // the time in this file at which the movie starts
+    vector<vector<OutputTrack*>> tracksOfStream;
+    const Packet packet;            // the next one
+    bool hasPacket = false;
+    int64_t packetTime = 0;         // in microseconds after the start of the movie
+};
+
 class Repackager {
 public:
     Repackager(const string& sourcePath, const string& targetPath, const StreamChoice& choice)
-        : sourcePath(sourcePath), choice(choice), source(sourcePath, withTimes()),
-          sourceStart(startOf(source)) {
-        chooseStreams();
+        : choice(choice) {
+        inputs.push_back(std::make_unique<Input>(sourcePath));
+        chooseVideo();
+        chooseSounds();
+        if (!video && sounds.empty()) {
+            fail("there is no video or audio to take from " + sourcePath);
+        }
+        for (int order : choice.captions) {
+            source()->streams[order]->discard = AVDISCARD_DEFAULT;
+        }
         target = std::make_unique<NewMp4>(targetPath, video != nullptr);
-        tracksOfStream.resize(source->nb_streams);
     }
 
     SourceExtras run() {
@@ -100,41 +168,73 @@ public:
     }
 
 private:
-    // ---- the source
+    // ---- what is read
 
-    // AVI and some others lack a part of the times. FFmpeg can work those out.
-    static AVDictionary* withTimes() {
-        AVDictionary* options = nullptr;
-        av_dict_set(&options, "fflags", "+genpts", 0);
-        return options;
-    }
+    // The first input is the source. The others are files with only a sound track.
+    const Input& main() const { return *inputs.front(); }
+    const MediaInput& source() const { return main().media; }
 
-    // In microseconds. A start before zero is the lead-in of the sound, not where the movie starts.
-    static int64_t startOf(const MediaInput& file) {
-        const bool isKnown = file->start_time != AV_NOPTS_VALUE;
-        return isKnown ? std::max<int64_t>(0, file->start_time) : 0;
-    }
-
-    void chooseStreams() {
-        for (unsigned i = 0; i < source->nb_streams; i++) {
-            AVStream* stream = source->streams[i];
-            // FFmpeg skips the packets of a stream that is discarded. addTrack takes that back.
-            stream->discard = choice.captions.count(i) ? AVDISCARD_DEFAULT : AVDISCARD_ALL;
-            if (choice.leftOut.count(i)) {
-                continue;
+    Input& inputOf(const AVStream* stream) const {
+        for (const auto& input : inputs) {
+            const unsigned index = stream->index;
+            if (index < input->media->nb_streams && input->media->streams[index] == stream) {
+                return *input;
             }
-            const AVMediaType type = stream->codecpar->codec_type;
+        }
+        fail("a stream does not belong to any of the files");
+    }
+
+    void chooseVideo() {
+        for (unsigned i = 0; i < source()->nb_streams && !video; i++) {
+            AVStream* stream = source()->streams[i];
             const bool isPicture = stream->disposition & AV_DISPOSITION_ATTACHED_PIC;
-            if (type == AVMEDIA_TYPE_VIDEO && !isPicture && !video) {
+            const bool isVideo = stream->codecpar->codec_type == AVMEDIA_TYPE_VIDEO && !isPicture;
+            if (isVideo && !choice.leftOut.count(i)) {
                 video = stream;
             }
-            if (type == AVMEDIA_TYPE_AUDIO) {
+        }
+    }
+
+    void chooseSounds() {
+        std::set<int> taken = choice.leftOut;
+        for (const SoundChoice& sound : choice.sounds) {
+            if (!sound.path.empty()) {
+                sounds.push_back(openSound(sound));
+            } else if (taken.insert(sound.sourceOrder).second) {
+                sounds.push_back(source()->streams[sound.sourceOrder]);
+            }
+        }
+        for (unsigned i = 0; i < source()->nb_streams; i++) {
+            AVStream* stream = source()->streams[i];
+            if (stream->codecpar->codec_type == AVMEDIA_TYPE_AUDIO && !taken.count(i)) {
                 sounds.push_back(stream);
             }
         }
-        if (!video && sounds.empty()) {
-            fail("there is no video or audio to take from " + sourcePath);
+    }
+
+    // From here on the stream is like one of the source, with the same settings in the same place.
+    AVStream* openSound(const SoundChoice& sound) {
+        inputs.push_back(std::make_unique<Input>(sound.path));
+        Input& input = *inputs.back();
+        AVStream* stream = firstSound(input.media);
+        if (!stream) {
+            fail("there is no audio in " + sound.path);
         }
+        input.start -= pictureStart() + sound.delay * 1000;
+        if (!sound.language.empty()) {
+            av_dict_set(&stream->metadata, "language", sound.language.c_str(), 0);
+        }
+        if (!sound.name.empty()) {
+            av_dict_set(&stream->metadata, "title", sound.name.c_str(), 0);
+        }
+        return stream;
+    }
+
+    // In microseconds after the start of the source. Usually 0, but sound can come first.
+    int64_t pictureStart() const {
+        const bool isKnown = video && video->start_time != AV_NOPTS_VALUE;
+        return isKnown ? std::max<int64_t>(0, main().sinceStart(video->start_time, video->time_base))
+                       : 0;
     }
 
     // ---- which tracks to make
@@ -143,27 +243,28 @@ private:
     Track* addTrack(std::unique_ptr<Track> track) {
         Track* added = track.get();
         added->stream->discard = AVDISCARD_DEFAULT;
-        tracksOfStream[added->stream->index].push_back(added);
+        inputOf(added->stream).tracksOfStream[added->stream->index].push_back(added);
         tracks.push_back(std::move(track));
         return added;
     }
 
     void addVideo() {
         if (video->codecpar->codec_id == AV_CODEC_ID_HEVC) {
-            fillHevcHeader(sourcePath, video);
+            fillHevcHeader(main().path, video);
         }
-        const AVRational pixelAspect = av_guess_sample_aspect_ratio(source.get(), video, nullptr);
-        addTrack(std::make_unique<VideoTrack>(target->handle, video, pixelAspect, sourceStart));
+        const AVRational pixelAspect = av_guess_sample_aspect_ratio(source().get(), video, nullptr);
+        addTrack(std::make_unique<VideoTrack>(target->handle, video, pixelAspect, main().start));
         std::cout << "video: " << avcodec_get_name(video->codecpar->codec_id) << ", copied\n";
     }
 
     OutputTrack* copySound(AVStream* stream) {
-        return addTrack(std::make_unique<CopiedAudioTrack>(target->handle, stream, sourceStart));
+        return addTrack(
+            std::make_unique<CopiedAudioTrack>(target->handle, stream, inputOf(stream).start));
     }
 
     OutputTrack* convertSound(AVStream* stream, ConvertedAudioTrack::Target kind) {
-        return addTrack(
-            std::make_unique<ConvertedAudioTrack>(target->handle, stream, sourceStart, kind));
+        return addTrack(std::make_unique<ConvertedAudioTrack>(target->handle, stream,
+                                                              inputOf(stream).start, kind));
     }
 
     // Every device plays AAC. Dolby Digital only works on some, so next to it there is always a
@@ -242,36 +343,45 @@ private:
 
     // ---- moving the media
 
+    // Takes the packets of all files in the order they are played, so that what belongs together
+    // ends up close together.
     void readPackets() {
-        const Packet packet(av_packet_alloc());
-        int result = av_read_frame(source.get(), packet.get());
-        while (result >= 0) {
-            for (OutputTrack* track : tracksOfStream[packet->stream_index]) {
-                track->addPacket(packet.get());
-            }
-            if (choice.captions.count(packet->stream_index)) {
-                addCaption(packet.get());
-            }
-            printProgress(packet.get());
-            av_packet_unref(packet.get());
-            result = av_read_frame(source.get(), packet.get());
+        for (const auto& input : inputs) {
+            input->readNextPacket();
         }
-        if (result != AVERROR_EOF) {
-            requireFFmpeg(result, "reading " + sourcePath);
+        while (Input* input = earliestInput()) {
+            const AVPacket* packet = input->packet.get();
+            for (OutputTrack* track : input->tracksOfStream[packet->stream_index]) {
+                track->addPacket(packet);
+            }
+            if (input == inputs.front().get()) {
+                if (choice.captions.count(packet->stream_index)) {
+                    addCaption(packet);
+                }
+                printProgress(packet);
+            }
+            input->readNextPacket();
         }
     }
 
-    int64_t sinceStart(int64_t time, AVRational unit) const {
-        return av_rescale_q(time, unit, MICROSECONDS) - sourceStart;
+    Input* earliestInput() const {
+        Input* earliest = nullptr;
+        for (const auto& input : inputs) {
+            if (input->hasPacket && (!earliest || input->packetTime < earliest->packetTime)) {
+                earliest = input.get();
+            }
+        }
+        return earliest;
     }
 
     void addCaption(const AVPacket* packet) {
         if (packet->size == 0 || packet->pts == AV_NOPTS_VALUE || packet->duration <= 0) {
             return;
         }
-        const AVStream* stream = source->streams[packet->stream_index];
-        const int64_t begin = sinceStart(packet->pts, stream->time_base) / 1000;
-        const int64_t end = sinceStart(packet->pts + packet->duration, stream->time_base) / 1000;
+        const AVStream* stream = source()->streams[packet->stream_index];
+        const int64_t begin = main().sinceStart(packet->pts, stream->time_base) / 1000;
+        const int64_t end =
+            main().sinceStart(packet->pts + packet->duration, stream->time_base) / 1000;
         if (begin < 0 || end <= begin) {
             return;
         }
@@ -287,11 +397,11 @@ private:
     void printProgress(const AVPacket* packet) {
         const AVStream* followed = video ? video : sounds.front();
         if (packet->stream_index != followed->index || packet->pts == AV_NOPTS_VALUE ||
-            source->duration <= 0) {
+            source()->duration <= 0) {
             return;
         }
-        const int64_t done = sinceStart(packet->pts, followed->time_base);
-        const int percent = static_cast<int>(100 * done / source->duration);
+        const int64_t done = main().sinceStart(packet->pts, followed->time_base);
+        const int percent = static_cast<int>(100 * done / source()->duration);
         if (percent > shownPercent) {
             shownPercent = percent;
             std::cout << "progress: " << std::min(percent, 100) << "%" << std::endl;
@@ -336,10 +446,10 @@ private:
     }
 
     void readChapters() {
-        for (unsigned i = 0; i < source->nb_chapters; i++) {
-            const AVChapter* chapter = source->chapters[i];
+        for (unsigned i = 0; i < source()->nb_chapters; i++) {
+            const AVChapter* chapter = source()->chapters[i];
             const string name = metadataEntry(chapter->metadata, "title");
-            const int64_t start = sinceStart(chapter->start, chapter->time_base) / 1000;
+            const int64_t start = main().sinceStart(chapter->start, chapter->time_base) / 1000;
             if (i == 0) {
                 extras.chapters.push_back({0, name});       // the first one has to start the movie
             } else if (start > 0) {
@@ -354,16 +464,13 @@ private:
         OutputTrack* stereo;
     };
 
-    const string sourcePath;
     const StreamChoice& choice;
-    const MediaInput source;
-    const int64_t sourceStart;
+    vector<std::unique_ptr<Input>> inputs;
     AVStream* video = nullptr;
     vector<AVStream*> sounds;
 
     std::unique_ptr<NewMp4> target;
     vector<std::unique_ptr<OutputTrack>> tracks;
-    vector<vector<OutputTrack*>> tracksOfStream;
     vector<Fallback> fallbacks;
     std::map<string, OutputTrack*> newestStereo;        // by language
     int shownPercent = -1;

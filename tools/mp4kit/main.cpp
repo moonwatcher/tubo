@@ -56,6 +56,9 @@ A document has the names of tubo's ns/medium/resource namespaces, like what "rea
 
 With a "source", which is Matroska, mp4 or another container, FILE is created. It never replaces
 a file that exists. When "meta" or "stream" are left out, they come from the source.
+Its audio tracks are in the order of the document. One can come from a file of its own:
+  {"stream kind": "audio", "path": "en.ac3", "language": "en", "delay": 40}
+where "delay" is how many milliseconds after the picture it starts.
 
 Without a "source", FILE itself is changed. What the document leaves out stays as it is, null
 removes a tag, and "enabled": false removes a caption, the cover or the chapters. The change is
