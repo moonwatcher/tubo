@@ -273,6 +273,14 @@
                                         {
                                             "kind": "mp3", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "pcm", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
                                     "mode": "select"
@@ -629,6 +637,14 @@
                                         }, 
                                         {
                                             "kind": "mp3", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "pcm", 
                                             "stream kind": "audio"
                                         }
                                     ], 
@@ -1180,6 +1196,14 @@
                                         {
                                             "kind": "mp3", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "pcm", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
                                     "mode": "select"
@@ -1227,7 +1251,6 @@
                                         "handbrake parameters": {
                                             "--encoder": "x264", 
                                             "--h264-level": "3.1", 
-                                            "--large-file": null, 
                                             "--loose-anamorphic": null, 
                                             "--maxHeight": 640, 
                                             "--maxWidth": 960, 
@@ -1398,7 +1421,6 @@
                                         "handbrake parameters": {
                                             "--encoder": "x264", 
                                             "--h264-level": "3.1", 
-                                            "--large-file": null, 
                                             "--loose-anamorphic": null, 
                                             "--maxHeight": 720, 
                                             "--maxWidth": 1280, 

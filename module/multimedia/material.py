@@ -63,6 +63,12 @@ class Container(Resource):
         command.execute()
         return command
 
+    def trace(self, path):
+        # changes when the file is written again, None when there is nothing in it
+        if not os.path.exists(path) or not os.path.getsize(path): return None
+        status = os.stat(path)
+        return (status.st_ino, status.st_mtime_ns, status.st_size)
+
     def write(self, task, path, content):
         if task.simulated:
             print('write {}'.format(path))
@@ -111,7 +117,7 @@ class AudioVideo(Container):
         product = task.produce_once(kind=task.ontology['kind'] or 'm4v')
         if product is None: return
 
-        argument, audio, video = [], {}, False
+        argument, audio, video = [], [], False
         for pivot in task.transform.pivot:
             for stream in pivot.stream:
                 if stream['stream kind'] == 'video' and not video:
@@ -123,18 +129,25 @@ class AudioVideo(Container):
                     if encoder: argument.extend([ '--encopts', ':'.join([ '{}={}'.format(k, v) for k, v in encoder.items() ]) ])
 
                 elif stream['stream kind'] == 'audio':
-                    audio.setdefault('--audio', []).append(stream['stream kind position'])
-                    for k, v in (stream['handbrake audio encoder settings'] or {}).items():
-                        audio.setdefault(k, []).append(v)
+                    audio.append(dict({ '--audio': stream['stream kind position'] }, **(stream['handbrake audio encoder settings'] or {})))
         if not video: raise InvalidResourceError('the preset selects no video in {}'.format(self.path))
 
-        # one track can be encoded more than once, so every setting is a list as long as the list of tracks
-        for k, v in audio.items(): argument.extend([ k, ','.join([ str(e) for e in v ]) ])
+        # One track can be encoded more than once, so every setting is a list as long as the list of tracks.
+        # A track that does not mention a setting still has a place in it, or the next one's would be taken for it.
+        for k in dict.fromkeys([ k for track in audio for k in track ]):
+            argument.extend([ k, ','.join([ str(track.get(k, 'auto')) for track in audio ]) ])
 
         # what the command line says wins over the preset, HandBrake takes the last
         for k, flag in (('quantizer', '--quality'), ('width', '--maxWidth'), ('crop', '--crop')):
             if k in task.ontology and task.ontology[k] is not None: argument.extend([ flag, task.ontology[k] ])
-        self.run(task, 'handbrake', argument + [ '--input', self.path, '--output', product.path ])
+
+        # HandBrake returns 0 even when it gives up, so look at the file. One that was there before does not count.
+        before = self.trace(product.path)
+        command = self.run(task, 'handbrake', argument + [ '--input', self.path, '--output', product.path ])
+        if not task.simulated and self.trace(product.path) in (None, before):
+            said = [ line.strip() for line in (command.error or command.output or '').splitlines() if line.strip() ]
+            said = [ line for line in said if line != 'HandBrake has exited.' ]
+            raise UnsuccessfulTerminationError('handbrake made no file{}'.format(' : {}'.format(said[-1]) if said else ''))
 
     def implode(self, task):
         kind = task.ontology['kind'] or 'mkv'
