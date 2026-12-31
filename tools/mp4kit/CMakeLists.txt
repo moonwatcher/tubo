@@ -14,7 +14,6 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "How to build: Release or Debug" FORCE)
 endif()
 
-find_package(Git REQUIRED)
 find_package(Threads REQUIRED)
 find_package(nlohmann_json REQUIRED)
 find_package(PkgConfig REQUIRED)
@@ -22,28 +21,19 @@ pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET libavformat libavfilter libavc
 
 # ---- mp4v2
 
-# This is Subler's fork. The project it comes from does not know HEVC, Dolby Vision and E-AC-3.
-# mp4v2.patch holds our own changes. mp4v2 is downloaded, patched, and becomes a part of mp4kit.
-set(MP4V2_REPOSITORY https://github.com/SublerApp/mp4v2.git)
-set(MP4V2_COMMIT 92ce3aa13048c35f70ce815163abf6425fa1b17d)
+# Our fork, which FORK.md there explains. It is downloaded, and becomes a part of mp4kit.
+# To build with a copy you are working on: cmake -DFETCHCONTENT_SOURCE_DIR_MP4V2=/path/to/mp4v2
+set(MP4V2_REPOSITORY https://github.com/moonwatcher/mp4v2.git)
+set(MP4V2_COMMIT dc9eb82ae9c7dd4e965e70ef0404dce6682ac899)
 
 set(BUILD_SHARED OFF CACHE INTERNAL "mp4v2: build a shared library")
 set(BUILD_UTILS OFF CACHE INTERNAL "mp4v2: build its own tools")
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)   # mp4v2 asks for a version that CMake 4 no longer supports
 
-# CMake patches again when this command changes. The checksum makes that happen for a changed patch.
-set(patch ${CMAKE_CURRENT_SOURCE_DIR}/mp4v2.patch)
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${patch})
-file(SHA256 ${patch} patch_checksum)
-
 include(FetchContent)
 FetchContent_Declare(mp4v2
     GIT_REPOSITORY ${MP4V2_REPOSITORY}
     GIT_TAG ${MP4V2_COMMIT}
-    PATCH_COMMAND ${CMAKE_COMMAND} -E echo "Applying mp4v2.patch ${patch_checksum}"
-          COMMAND ${GIT_EXECUTABLE} checkout --quiet -- .
-          COMMAND ${GIT_EXECUTABLE} apply ${patch}
-    UPDATE_DISCONNECTED ON
     EXCLUDE_FROM_ALL
     SYSTEM)
 FetchContent_MakeAvailable(mp4v2)
