@@ -45,7 +45,7 @@ class ContainerTask(ResourceTask):
     def perform(self):
         getattr(self.resource, self.ontology['action'])(self)
 
-    prepare = explode = pack = transcode = update = tag = optimize = perform
+    prepare = explode = implode = transcode = update = tag = optimize = perform
 
     # making files
 
@@ -147,14 +147,14 @@ class ContainerTask(ResourceTask):
                 self.job.push(task)
 
     def chain(self):
-        # take the file apart, and pack the pieces again after everything that was started for them is done
+        # explode the file, and implode the pieces after everything that was started for them is done
         explode = self.make_follower({ 'action': 'explode' }, self.location)
         preset = 'fragment' if self.ontology['preset'] == 'default' else self.ontology['preset']
-        pack = self.make_follower({ 'action': 'pack', 'preset': preset }, self.location)
+        implode = self.make_follower({ 'action': 'implode', 'preset': preset }, self.location)
         self.after(explode, self.uuid)
-        self.after(pack, explode.uuid, 'group')
+        self.after(implode, explode.uuid, 'group')
         self.job.push(explode)
-        self.job.push(pack)
+        self.job.push(implode)
 
     # tags
 

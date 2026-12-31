@@ -431,7 +431,7 @@ The file name doesn't carry the profile, and by the rule above the folder doesn'
 - Audio: `lossless`, `surround` or `lossy`, by codec.
 - Subtitles, chapters and pictures: nothing. `original` and `clean` can't be seen in the content.
 
-Copy, move and pack used that value. Transcode used the profile its preset declares, so `High@L4.0` in a preset is the name of the variation it makes, and a crawl of the result was meant to find the same value. A profile given by hand won over both. This step wasn't ported, because it depends on the open question above.
+Copy, move and implode used that value. Transcode used the profile its preset declares, so `High@L4.0` in a preset is the name of the variation it makes, and a crawl of the result was meant to find the same value. A profile given by hand won over both. This step wasn't ported, because it depends on the open question above.
 
 It tells apart files with a different H.264 level, but not two encodings at the same level.
 
@@ -456,7 +456,9 @@ Core has info, crawl, copy, symlink, move, delete, implode, explode, get, set, d
 
 So core declares `implode` and `explode`, with the options every domain shares, in the `default` interface that others extend. A module says what they do, with a rule for `rule/job/implementation`, and declares only the options it adds. Repeating core's would list them twice, because merging adds to a list. An action no module implements is reported, and nothing runs.
 
-Bio implodes a run folder into a tar archive. In multimedia, `explode` takes a video apart, and `pack` puts one together. It is an implode under another name (section 14).
+Bio implodes a run folder into a tar archive. In multimedia, `explode` takes a video apart, and `implode` puts one together. It was called `pack` until December 2026.
+
+**You said:** keep the odd names. They are easy to search for, and won't clash with anything later.
 
 ### Bio as the worked example
 
@@ -500,9 +502,9 @@ A crawled file is a record with three parts: `meta` for the file and its tags, `
 
 The task (`module/multimedia/queue/container.py`) applies the preset and decides where results go. What is done to each kind of file is in `module/multimedia/material.py`, in a class chosen by the rule `rule/container/implementation`. They are ported from the older code and run on Python 3.
 
-- **prepare** queues two tasks for an mkv: explode it, then pack the pieces again with the `fragment` preset. The second waits until explode and everything it started are done. It is given up if any of them failed.
+- **prepare** queues two tasks for an mkv: explode it, then implode the pieces with the `fragment` preset. The second waits until explode and everything it started are done. It is given up if any of them failed.
 - **explode** takes out the chosen tracks and chapters, and queues what the preset lists for each piece, such as making the clean subtitles.
-- **pack** builds one mkv with `mkvmerge`, or an m4v with `mp4kit` when asked with `-k m4v`.
+- **implode** builds one mkv with `mkvmerge`, or an m4v with `mp4kit` when asked with `-k m4v`.
 - **transcode** depends on the file: HandBrake for video, ffmpeg for audio and pictures, and the cleaning filters for subtitles, along with `--shift`, `--from` and `--to`.
 - **update** puts subtitles, artwork and chapters into an m4v. A subtitle replaces the one in its own language, and other languages stay. The older code dropped them all first.
 - **tag** writes the tags that follow from knowledge, and removes the ones knowledge doesn't have. **You said:** retagging is to derive the tags from the knowledge base, drop the existing ones and apply. The details of a purchase stay: the account and its type, the store's country and the date. Only the file knows those. The older code only printed the result. If nothing differs, the file isn't touched.
@@ -530,7 +532,7 @@ A preset describes a selection. `pivot` says which files take part: this file, i
 
 - **explode:** take English and Hebrew subtitles and the chapters out of the mkv. Keep each subtitle in two profiles, `original` and `clean`.
 - **transcode:** H.264 in an m4v, pictures to at most 1024 pixels, and extracted DTS to AC3 at a bitrate that depends on the number of channels.
-- **pack:** put video, audio, clean subtitles and chapters back into one file.
+- **implode:** put video, audio, clean subtitles and chapters back into one file.
 - **update:** English and Hebrew subtitles, artwork and chapters.
 - **prepare**, **tag** and **optimize:** supported, with no settings.
 
@@ -547,7 +549,7 @@ The presets `iphone` and `jennifer` ask HandBrake for `ca_aac`, an encoder that 
 On files made for the test, with English and Hebrew subtitles, two audio formats, one of them starting 250 milliseconds late, and chapters:
 
 - `prepare` ran six times from nothing and gave the same result each time, with every track in place and the delay kept, also in the m4v.
-- `transcode`, `pack`, `update`, `tag` and `optimize` ran on the result, and `mp4kit` read back what was expected. A second `tag` found nothing to do.
+- `transcode`, `implode`, `update`, `tag` and `optimize` ran on the result, and `mp4kit` read back what was expected. A second `tag` found nothing to do.
 - A damaged file stops with the reason, and nothing is packed from it.
 
 I haven't run any of it on your library or your database. Try it first on copies.
@@ -630,7 +632,6 @@ Changes so far:
 5. Should a correction by hand be able to belong to one language? Today it applies to all of them.
 6. Where should the slides of a subtitle live, so that they outlive the file?
 7. `tag` still removes the iTunes content id and the xid, because they name the work in the store and not the purchase. Should they stay as well?
-8. Should multimedia's `pack` be called `implode`? Until then `implode` has no implementation there.
 
 ## 15. What is left
 

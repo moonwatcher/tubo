@@ -131,7 +131,7 @@
                         }
                     ]
                 }, 
-                "pack": {
+                "implode": {
                     "pivot": [
                         {
                             "operator": "this"
@@ -462,7 +462,7 @@
                 "info": {}, 
                 "move": {}, 
                 "optimize": {}, 
-                "pack": {
+                "implode": {
                     "pivot": [
                         {
                             "operator": "this"
@@ -922,7 +922,7 @@
         }, 
         "fragment": {
             "action": {
-                "pack": {
+                "implode": {
                     "pivot": [
                         {
                             "operator": "this"

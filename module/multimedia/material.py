@@ -53,7 +53,7 @@ class Container(Resource):
     def refuse(self, task):
         raise InvalidResourceError('{} is not possible for {}'.format(task.ontology['action'], self.path))
 
-    explode = pack = transcode = update = tag = optimize = prepare = refuse
+    explode = implode = transcode = update = tag = optimize = prepare = refuse
 
     def run(self, task, name, argument):
         command = Command(name, task.context)
@@ -136,14 +136,14 @@ class AudioVideo(Container):
             if k in task.ontology and task.ontology[k] is not None: argument.extend([ flag, task.ontology[k] ])
         self.run(task, 'handbrake', argument + [ '--input', self.path, '--output', product.path ])
 
-    def pack(self, task):
+    def implode(self, task):
         kind = task.ontology['kind'] or 'mkv'
-        action = getattr(self, 'pack_{}'.format(kind), None)
-        if action is None: raise InvalidResourceError('packing into {} is not possible'.format(kind))
+        action = getattr(self, 'implode_{}'.format(kind), None)
+        if action is None: raise InvalidResourceError('imploding into {} is not possible'.format(kind))
         product = task.produce_once(kind=kind)
         if product is not None: action(task, product)
 
-    def pack_mkv(self, task, product):
+    def implode_mkv(self, task, product):
         argument = [ '--output', product.path ]
         for pivot in task.transform.pivot:
             if not pivot.stream: continue
@@ -173,15 +173,15 @@ class AudioVideo(Container):
         except UnsuccessfulTerminationError:
             if task.command[-1]['return code'] != 1: raise
 
-    def pack_m4v(self, task, product):
+    def implode_m4v(self, task, product):
         stream = []
         for pivot in task.transform.pivot:
             for s in pivot.stream:
-                if pivot.resource.delay: raise InvalidResourceError('{} starts {} milliseconds late, pack it into an mkv first'.format(pivot.resource.path, pivot.resource.delay))
+                if pivot.resource.delay: raise InvalidResourceError('{} starts {} milliseconds late, implode it into an mkv first'.format(pivot.resource.path, pivot.resource.delay))
                 stream.append(self.describe(pivot, s))
         self.edit(task, { 'source': self.path, 'stream': stream, 'optimize': True }, product.path)
 
-    pack_m4a = pack_m4v
+    implode_m4a = implode_m4v
 
     def describe(self, pivot, stream):
         # a stream the way mp4kit takes it: its number in the source, or a file of its own

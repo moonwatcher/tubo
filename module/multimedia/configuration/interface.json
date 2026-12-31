@@ -186,23 +186,13 @@
                             "crawl"
                         ]
                     }, 
-                    "pack": {
+                    "implode": {
                         "argument": [
-                            "scan path", 
                             "kind", 
-                            "volume", 
-                            "profile", 
                             "preset", 
-                            "recursive", 
-                            "overwrite", 
-                            "sync", 
                             "crawl", 
                             "language"
-                        ], 
-                        "instruction": {
-                            "help": "pack streams into a container"
-                        }, 
-                        "order": 350
+                        ]
                     }, 
                     "optimize": {
                         "argument": [

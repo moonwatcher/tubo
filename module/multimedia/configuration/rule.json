@@ -1874,7 +1874,7 @@
                         }
                     ], 
                     "equal": {
-                        "action": "pack"
+                        "action": "implode"
                     }, 
                     "requires": [
                         "action"
