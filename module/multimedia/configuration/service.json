@@ -2115,6 +2115,9 @@
                             "uri": "/k/movie/{movie id}/image"
                         }, 
                         {
+                            "uri": "/c/tmdb/movie/{tmdb movie id}/rating"
+                        }, 
+                        {
                             "uri": "/c/local/movie/{movie uuid}"
                         }
                     ], 
@@ -2925,6 +2928,9 @@
                         }, 
                         {
                             "uri": "/c/itunes/tv/show/{itunes tv show id}/seasons"
+                        }, 
+                        {
+                            "uri": "/c/tmdb/tv/show/{tmdb tv show id}/rating"
                         }, 
                         {
                             "uri": "/c/local/tv/show/{tv show uuid}"
@@ -4008,6 +4014,7 @@
                 }, 
                 "service/document/tmdb/movie/rating": {
                     "dependency": [
+                        "/k/{language}/movie/{movie id}", 
                         "/k/movie/{movie id}/rating"
                     ], 
                     "home": "/h/movie/tmdb/{tmdb movie id}", 
@@ -4023,6 +4030,7 @@
                             "remote": "movie/{tmdb movie id}/releases"
                         }
                     ], 
+                    "preprocess": "find_rating", 
                     "resolvable": [
                         {
                             "canonical": true, 
@@ -4656,6 +4664,32 @@
                         }
                     ], 
                     "table": "tmdb/tv/show/people"
+                }, 
+                "service/document/tmdb/tv/show/rating": {
+                    "dependency": [
+                        "/k/{language}/tv/show/{tv show id}"
+                    ], 
+                    "home": "/h/tv/show/tmdb/{tmdb tv show id}", 
+                    "index": [
+                        "tmdb tv show id"
+                    ], 
+                    "match": [
+                        {
+                            "filter": "^/c/tmdb/tv/show/(?P<tmdb_tv_show_id>[0-9]+)/rating$", 
+                            "query parameter": [
+                                "api key"
+                            ], 
+                            "remote": "tv/{tmdb tv show id}/content_ratings"
+                        }
+                    ], 
+                    "preprocess": "find_rating", 
+                    "resolvable": [
+                        {
+                            "canonical": true, 
+                            "format": "/c/tmdb/tv/show/{tmdb tv show id}/rating"
+                        }
+                    ], 
+                    "table": "tmdb/tv/show/rating"
                 }, 
                 "service/find/tmdb/movie/imdb": {
                     "container": "movie_results", 

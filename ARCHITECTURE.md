@@ -583,7 +583,8 @@ Changes so far:
 7. **The folder layout** in section 9 is mostly still the one you want.
 8. **Purchase details stay** when a file bought from iTunes is tagged. Done, see section 12.
 9. **An iTunes id is used, never looked for.** When a home has one, iTunes is asked about it. When it doesn't, tubo does without. The search addresses exist, but only answer when asked by hand. **Tested:** resolving a movie, a show and an episode without an id made no request to Apple, and the movie with an id made one.
-10. **Extracted pieces are temporary.** Their scope can be tied to the job, so the job can delete them when it ends. Not yet: you want things to be stable first. Subtitles are the exception, because they become metadata.
+10. **Ratings come from TMDb,** and are those of the United States. TMDb wins over iTunes, which often says only "Unrated", and a correction wins over both. A movie has the rating of its first release that has one. When TMDb has none, that of iTunes stays. An episode has the rating of its show, unless iTunes or a correction gives it its own. **Tested** (`tests/test_documents.py`), and on the real service: `tag` wrote R in Unforgiven and TV-MA in an episode of Breaking Bad. Movies stored before this need a refresh.
+11. **Extracted pieces are temporary.** Their scope can be tied to the job, so the job can delete them when it ends. Not yet: you want things to be stable first. Subtitles are the exception, because they become metadata.
 
    You remembered storing subtitles in the database for this. They are there, but in the record of the file. **Tested:** `delete` on an srt drops its record, and the slides with it. So before a job cleans up, the slides need a place that outlives the file.
 
@@ -592,11 +593,10 @@ Changes so far:
 1. What would you change in the folder layout?
 2. How a file says which profile it is once its record is gone (section 9). **You said:** leave it for now. The options are: not at all, in the file name, or in the umid.
 3. After `prepare`, in what order did you run the rest by hand? I assume transcode, update, tag, optimize.
-4. Ratings only come from iTunes, so a work without an iTunes id has none. TMDb has them, by country. Should they come from there?
-5. Does the nibble number mean anything in multimedia?
-6. Should a correction by hand be able to belong to one language? Today it applies to all of them.
-7. Where should the slides of a subtitle live, so that they outlive the file?
-8. `tag` still removes the iTunes content id and the xid, because they name the work in the store and not the purchase. Should they stay as well?
+4. Does the nibble number mean anything in multimedia?
+5. Should a correction by hand be able to belong to one language? Today it applies to all of them.
+6. Where should the slides of a subtitle live, so that they outlive the file?
+7. `tag` still removes the iTunes content id and the xid, because they name the work in the store and not the purchase. Should they stay as well?
 
 ## 15. What is left
 

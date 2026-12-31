@@ -2592,6 +2592,32 @@
             ], 
             "namespace": "ns/tmdb/tv/show"
         }, 
+        "tmdb/tv/show/rating": {
+            "collection": "tmdb_tv_show_rating", 
+            "index": [
+                {
+                    "key": [
+                        [
+                            "head.canonical", 
+                            1
+                        ]
+                    ], 
+                    "name": "canonical", 
+                    "unique": true
+                }, 
+                {
+                    "key": [
+                        [
+                            "head.alternate", 
+                            1
+                        ]
+                    ], 
+                    "name": "alternate", 
+                    "unique": true
+                }
+            ], 
+            "namespace": "ns/knowledge/tv/show"
+        }, 
         "wikidata/movie": {
             "collection": "wikidata_movie", 
             "index": [

@@ -5,6 +5,9 @@ import os
 from service import ResourceHandler, satisfies
 from ontology import Ontology, Document
 
+# what a work without a rating is marked with
+UNRATED = set(( '', 'NR', 'UNRATED' ))
+
 class TMDbHandler(ResourceHandler):
     def __init__(self, resolver, node):
         ResourceHandler.__init__(self, resolver, node)
@@ -72,6 +75,19 @@ class TMDbHandler(ResourceHandler):
         if 'crew' in document:
             for element in document['crew']:
                 resolve_media_kind_for_reference(element)
+        return document
+
+    def find_rating(self, query, document):
+        # TMDb rates a work once for every country, and a movie once for every release.
+        # Tags use the rating in the United States, and the one of the first release that has any.
+        if 'countries' in document:
+            rating = [ (e.get('release_date') or '9999', e.get('certification')) for e in document['countries'] if e['iso_3166_1'] == 'US' ]
+        else:
+            rating = [ ('', e.get('rating')) for e in document.get('results', []) if e['iso_3166_1'] == 'US' ]
+
+        rating = [ e for e in rating if e[1] and e[1].upper() not in UNRATED ]
+        if rating:
+            document['certification'] = min(rating, key=lambda e: e[0])[1]
         return document
 
     def expand_tv_season(self, query, document):

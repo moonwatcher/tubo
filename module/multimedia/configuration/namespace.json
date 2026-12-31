@@ -393,7 +393,8 @@
                 }, 
                 "content advisory rating": {
                     "itunes": "contentAdvisoryRating", 
-                    "rottentomatoes": "mpaa_rating"
+                    "rottentomatoes": "mpaa_rating", 
+                    "tmdb": "certification"
                 }, 
                 "country code": {
                     "tmdb": "iso_3166_1"
@@ -1396,7 +1397,9 @@
                     "namespace": "ns/knowledge/credit/person", 
                     "tmdb": "cast"
                 }, 
-                "content advisory rating": null, 
+                "content advisory rating": {
+                    "tmdb": "certification"
+                }, 
                 "country code": null, 
                 "creators": {
                     "namespace": "ns/knowledge/credit/person", 

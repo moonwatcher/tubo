@@ -39,6 +39,15 @@ ANSWER = {
     '3/movie/2?language=en': dict(movie('en', 'Second'), id=2, imdb_id='tt2', belongs_to_collection={ 'id': 7, 'name': 'Both' }),
     '3/collection/7?language=en': { 'id': 7, 'name': 'Both', 'parts': [ { 'id': 1, 'title': 'First' }, { 'id': 2, 'title': 'Second' } ] },
     '3/movie/33/images?': { 'id': 33, 'posters': [ { 'file_path': '/a.jpg', 'width': 10, 'height': 15, 'iso_639_1': 'en' } ] },
+    '3/movie/33/releases?': { 'id': 33, 'countries': [
+        { 'iso_3166_1': 'GB', 'certification': '15', 'release_date': '1992-09-18' },
+        { 'iso_3166_1': 'US', 'certification': 'PG', 'release_date': '2017-05-16' },
+        { 'iso_3166_1': 'US', 'certification': '', 'release_date': '1992-08-03' },
+        { 'iso_3166_1': 'US', 'certification': 'NR', 'release_date': '1992-08-04' },
+        { 'iso_3166_1': 'US', 'certification': 'R', 'release_date': '1992-08-07' } ] },
+    '3/movie/1/releases?': { 'id': 1, 'countries': [ { 'iso_3166_1': 'GB', 'certification': '15', 'release_date': '1992-09-18' } ] },
+    '3/tv/5?language=en': { 'id': 5, 'name': 'Fawlty Towers', 'first_air_date': '1975-09-19' },
+    '3/tv/5/content_ratings?': { 'id': 5, 'results': [ { 'iso_3166_1': 'GB', 'rating': '12' }, { 'iso_3166_1': 'US', 'rating': 'TV-PG' } ] },
     'wiki/Special:EntityData/Q104123.json?': { 'entities': { 'Q104123': {
         'id': 'Q104123',
         'sitelinks': { 'enwiki': { 'url': 'https://en.wikipedia.org/wiki/Unforgiven' } },
@@ -123,6 +132,24 @@ class Documents(unittest.TestCase):
         self.assertEqual((collection['collection name'], collection['movies']), ('Both', None))
         document = self.resolver.resolve('/k/en/collection/{}'.format(collection['collection id']))
         self.assertEqual([ m['tagline'] for m in document.body['movies'] ], ['tag in en', 'tag in en'])
+
+    def test_a_movie_has_the_rating_of_its_first_release_in_the_united_states(self):
+        self.assertEqual(self.resolver.resolve(self.english).body['content advisory rating'], 'R')
+
+    def test_a_movie_without_a_rating_in_the_united_states_has_none(self):
+        home = self.resolver.resolve('/h/movie/tmdb/1')
+        knowledge = self.resolver.resolve('/k/en/movie/{}'.format(home.genealogy['movie id']))
+        self.assertEqual(knowledge.body['movie title'], 'First')
+        self.assertIsNone(knowledge.body['content advisory rating'])
+
+    def test_a_show_has_its_rating_in_the_united_states(self):
+        home = self.resolver.resolve('/h/tv/show/tmdb/5')
+        knowledge = self.resolver.resolve('/k/en/tv/show/{}'.format(home.genealogy['tv show id']))
+        self.assertEqual(knowledge.body['content advisory rating'], 'TV-PG')
+
+    def test_a_corrected_rating_wins(self):
+        self.correct(content_advisory_rating='PG-13')
+        self.assertEqual(self.resolver.resolve(self.english).body['content advisory rating'], 'PG-13')
 
     def test_wikidata_adds_to_the_knowledge_in_its_language(self):
         english, hebrew = [ self.resolver.resolve(u).body for u in (self.english, self.hebrew) ]
