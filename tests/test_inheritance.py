@@ -64,6 +64,22 @@ class Inheritance(unittest.TestCase):
         with self.assertRaises(ConfigurationError): extend(a={'extend': 'b'}, b={'extend': 'a'})
 
 class Menu(unittest.TestCase):
+    def test_a_container_can_always_be_exploded_and_imploded(self):
+        # core defines the two for every domain, and a module only adds to them
+        import json
+        from interface import CommandLineParser
+        home = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'module')
+        load = lambda module: json.load(open(os.path.join(home, module, 'configuration', 'interface.json'), encoding='utf8'))['interface']
+        for modules in (['core'], ['core', 'multimedia']):
+            configuration = Configuration.__new__(Configuration)
+            section = {}
+            for module in modules: section = configuration.merge_element(section, load(module))
+            configuration.apply_inheritance('interface', section)
+            for name in ('default', 'development'):
+                command = CommandLineParser(section[name]).parser._subparsers._group_actions[0].choices
+                self.assertIn('explode', command)
+                self.assertIn('implode', command)
+
     def test_commands_are_listed_by_their_order(self):
         from interface import CommandLineParser
         command = lambda **node: dict(node, instruction={ 'help': 'x' })

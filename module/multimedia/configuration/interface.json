@@ -182,17 +182,9 @@
                     }, 
                     "explode": {
                         "argument": [
-                            "scan path", 
                             "preset", 
-                            "recursive", 
-                            "overwrite", 
-                            "sync", 
                             "crawl"
-                        ], 
-                        "instruction": {
-                            "help": "explode streams from container"
-                        }, 
-                        "order": 340
+                        ]
                     }, 
                     "pack": {
                         "argument": [

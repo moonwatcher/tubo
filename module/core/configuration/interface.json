@@ -427,6 +427,38 @@
                         }, 
                         "order": 140
                     }, 
+                    "implode": {
+                        "argument": [
+                            "scan path", 
+                            "volume", 
+                            "profile", 
+                            "recursive", 
+                            "overwrite", 
+                            "filter", 
+                            "sync", 
+                            "compression"
+                        ], 
+                        "instruction": {
+                            "help": "pack streams into a container"
+                        }, 
+                        "order": 150
+                    }, 
+                    "explode": {
+                        "argument": [
+                            "scan path", 
+                            "volume", 
+                            "profile", 
+                            "recursive", 
+                            "overwrite", 
+                            "filter", 
+                            "sync", 
+                            "compression"
+                        ], 
+                        "instruction": {
+                            "help": "break a container into its streams"
+                        }, 
+                        "order": 160
+                    }, 
                     "get": {
                         "argument": [
                             "uris", 
@@ -437,7 +469,7 @@
                         "instruction": {
                             "help": "get a document"
                         }, 
-                        "order": 150
+                        "order": 170
                     }, 
                     "set": {
                         "argument": [
@@ -448,7 +480,7 @@
                         "instruction": {
                             "help": "correct a document, or give it another id"
                         }, 
-                        "order": 160
+                        "order": 180
                     }, 
                     "drop": {
                         "argument": [
@@ -457,7 +489,7 @@
                         "instruction": {
                             "help": "drop document"
                         }, 
-                        "order": 170
+                        "order": 190
                     }, 
                     "crawl": {
                         "argument": [
@@ -471,7 +503,7 @@
                         "instruction": {
                             "help": "collect information about resources"
                         }, 
-                        "order": 180
+                        "order": 200
                     }, 
                     "rebuild": {
                         "argument": [
@@ -482,7 +514,7 @@
                         "instruction": {
                             "help": "rebuild database"
                         }, 
-                        "order": 190
+                        "order": 210
                     }
                 }, 
                 "instruction": {

@@ -69,7 +69,7 @@ Later files merge over earlier ones:
 
 This is how modules plug into core without core knowing them. Core declares an empty rule such as `rule/genealogy/home/uri` (`module/core/configuration/rule.json:24`). Multimedia adds branches for movies, episodes and music. Bio adds flowcells, lanes and libraries to the same rule.
 
-When a node says `extend` it is different: a list it declares **replaces** the one it would inherit, as section 4 explains. So anything that should add up in both cases is a dictionary, with names. The actions of an interface are kept that way. Names have no order of their own, so each action declares an `order`, as the sections in `boot.json` do. Core uses the 100s, multimedia the 300s and `development` the 900s.
+When a node says `extend` it is different: a list it declares **replaces** the one it would inherit, as section 4 explains. So anything that should add up in both cases is a dictionary, with names. The actions of an interface are kept that way. Names have no order of their own, so each action declares an `order`, as the sections in `boot.json` do. Core uses the 100s and 200s, multimedia the 300s and `development` the 900s.
 
 ### Interfaces
 
@@ -448,7 +448,15 @@ Every task crawls whatever it produced (`jobqueue.py:1032`), so the database fol
 
 The queue runs in one of two ways. The command line runs its own list and exits. With `--submit`, the job is saved in MongoDB, and the daemon on the chosen host picks it up. That is how one database drives several machines. Tasks share a pool of slots: cores times a ratio, 1.5 by default.
 
-Core has info, crawl, copy, symlink, move, delete, get, set, drop, backup, restore, export, import and rebuild, and clear for development. A move is an rsync followed by a delete. Bio, on `original`, adds its own.
+Core has info, crawl, copy, symlink, move, delete, implode, explode, get, set, drop, backup, restore, export, import and rebuild, and clear for development. A move is an rsync followed by a delete. Bio, on `original`, adds its own.
+
+### Implode and explode
+
+**You said:** these are fundamental concepts, and always defined. The whole thing is a giant multiplexer and demultiplexer: in any domain there are containers, and you can break one into its streams, adjust them, and pack it back up. A generic pipeline can assume both exist, even when what they do isn't known yet.
+
+So core declares `implode` and `explode`, with the options every domain shares, in the `default` interface that others extend. A module says what they do, with a rule for `rule/job/implementation`, and declares only the options it adds. Repeating core's would list them twice, because merging adds to a list. An action no module implements is reported, and nothing runs.
+
+Bio implodes a run folder into a tar archive. In multimedia, `explode` takes a video apart, and `pack` puts one together. It is an implode under another name (section 14).
 
 ### Bio as the worked example
 
@@ -622,6 +630,7 @@ Changes so far:
 5. Should a correction by hand be able to belong to one language? Today it applies to all of them.
 6. Where should the slides of a subtitle live, so that they outlive the file?
 7. `tag` still removes the iTunes content id and the xid, because they name the work in the store and not the purchase. Should they stay as well?
+8. Should multimedia's `pack` be called `implode`? Until then `implode` has no implementation there.
 
 ## 15. What is left
 

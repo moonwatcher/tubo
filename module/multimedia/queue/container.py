@@ -53,6 +53,7 @@ class ContainerTask(ResourceTask):
         # a piece of this file, in the temporary workspace
         override = {
             'routing type': 'fragment',
+            'host': self.env.host,
             'resource path digest': self.resource.location['path digest'],
             'stream order': stream['stream order'] or 0,
             'kind': stream['kind'],
