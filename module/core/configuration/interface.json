@@ -366,7 +366,8 @@
                         ], 
                         "instruction": {
                             "help": "display resource information"
-                        }
+                        }, 
+                        "order": 100
                     }, 
                     "copy": {
                         "argument": [
@@ -381,7 +382,8 @@
                         ], 
                         "instruction": {
                             "help": "copy resource"
-                        }
+                        }, 
+                        "order": 110
                     }, 
                     "symlink": {
                         "argument": [
@@ -395,7 +397,8 @@
                         ], 
                         "instruction": {
                             "help": "symlink resource"
-                        }
+                        }, 
+                        "order": 120
                     }, 
                     "move": {
                         "argument": [
@@ -410,7 +413,8 @@
                         ], 
                         "instruction": {
                             "help": "move resource"
-                        }
+                        }, 
+                        "order": 130
                     }, 
                     "delete": {
                         "argument": [
@@ -420,7 +424,8 @@
                         ], 
                         "instruction": {
                             "help": "delete resource"
-                        }
+                        }, 
+                        "order": 140
                     }, 
                     "get": {
                         "argument": [
@@ -431,7 +436,8 @@
                         ], 
                         "instruction": {
                             "help": "get a document"
-                        }
+                        }, 
+                        "order": 150
                     }, 
                     "set": {
                         "argument": [
@@ -441,7 +447,8 @@
                         ], 
                         "instruction": {
                             "help": "correct a document, or give it another id"
-                        }
+                        }, 
+                        "order": 160
                     }, 
                     "drop": {
                         "argument": [
@@ -449,7 +456,8 @@
                         ], 
                         "instruction": {
                             "help": "drop document"
-                        }
+                        }, 
+                        "order": 170
                     }, 
                     "crawl": {
                         "argument": [
@@ -462,7 +470,8 @@
                         ], 
                         "instruction": {
                             "help": "collect information about resources"
-                        }
+                        }, 
+                        "order": 180
                     }, 
                     "rebuild": {
                         "argument": [
@@ -472,7 +481,8 @@
                         ], 
                         "instruction": {
                             "help": "rebuild database"
-                        }
+                        }, 
+                        "order": 190
                     }
                 }, 
                 "instruction": {
@@ -531,7 +541,8 @@
                         ], 
                         "instruction": {
                             "help": "create a BSON database snapshot"
-                        }
+                        }, 
+                        "order": 900
                     }, 
                     "restore": {
                         "argument": [
@@ -541,7 +552,8 @@
                         ], 
                         "instruction": {
                             "help": "restore database from BSON snapshot"
-                        }
+                        }, 
+                        "order": 910
                     }, 
                     "export": {
                         "argument": [
@@ -551,7 +563,8 @@
                         ], 
                         "instruction": {
                             "help": "create a JSON database snapshot"
-                        }
+                        }, 
+                        "order": 920
                     }, 
                     "import": {
                         "argument": [
@@ -561,7 +574,8 @@
                         ], 
                         "instruction": {
                             "help": "import records from JSON snapshot"
-                        }
+                        }, 
+                        "order": 930
                     }, 
                     "clear": {
                         "argument": [
@@ -571,7 +585,8 @@
                         ], 
                         "instruction": {
                             "help": "delete every document tubo can make again"
-                        }
+                        }, 
+                        "order": 940
                     }
                 }
             }

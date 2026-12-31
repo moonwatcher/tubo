@@ -69,7 +69,7 @@ Later files merge over earlier ones:
 
 This is how modules plug into core without core knowing them. Core declares an empty rule such as `rule/genealogy/home/uri` (`module/core/configuration/rule.json:24`). Multimedia adds branches for movies, episodes and music. Bio adds flowcells, lanes and libraries to the same rule.
 
-When a node says `extend` it is different: a list it declares **replaces** the one it would inherit, as section 4 explains. So anything that should add up in both cases is a dictionary, with names. The actions of an interface are kept that way.
+When a node says `extend` it is different: a list it declares **replaces** the one it would inherit, as section 4 explains. So anything that should add up in both cases is a dictionary, with names. The actions of an interface are kept that way. Names have no order of their own, so each action declares an `order`, as the sections in `boot.json` do. Core uses the 100s, multimedia the 300s and `development` the 900s.
 
 ### Interfaces
 

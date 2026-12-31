@@ -105,7 +105,8 @@
                         ], 
                         "instruction": {
                             "help": "explode streams and repack"
-                        }
+                        }, 
+                        "order": 300
                     }, 
                     "transcode": {
                         "argument": [
@@ -144,7 +145,8 @@
                         ], 
                         "instruction": {
                             "help": "transcode files to preset"
-                        }
+                        }, 
+                        "order": 310
                     }, 
                     "update": {
                         "argument": [
@@ -161,7 +163,8 @@
                         ], 
                         "instruction": {
                             "help": "update container streams"
-                        }
+                        }, 
+                        "order": 320
                     }, 
                     "tag": {
                         "argument": [
@@ -174,7 +177,8 @@
                         ], 
                         "instruction": {
                             "help": "update container metadata"
-                        }
+                        }, 
+                        "order": 330
                     }, 
                     "explode": {
                         "argument": [
@@ -187,7 +191,8 @@
                         ], 
                         "instruction": {
                             "help": "explode streams from container"
-                        }
+                        }, 
+                        "order": 340
                     }, 
                     "pack": {
                         "argument": [
@@ -204,7 +209,8 @@
                         ], 
                         "instruction": {
                             "help": "pack streams into a container"
-                        }
+                        }, 
+                        "order": 350
                     }, 
                     "optimize": {
                         "argument": [
@@ -215,7 +221,8 @@
                         ], 
                         "instruction": {
                             "help": "optimize file structure"
-                        }
+                        }, 
+                        "order": 360
                     }
                 }, 
                 "instruction": {

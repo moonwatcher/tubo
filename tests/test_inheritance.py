@@ -63,5 +63,13 @@ class Inheritance(unittest.TestCase):
     def test_a_loop_is_an_error(self):
         with self.assertRaises(ConfigurationError): extend(a={'extend': 'b'}, b={'extend': 'a'})
 
+class Menu(unittest.TestCase):
+    def test_commands_are_listed_by_their_order(self):
+        from interface import CommandLineParser
+        command = lambda **node: dict(node, instruction={ 'help': 'x' })
+        parser = CommandLineParser({ 'instruction': {}, 'prototype': {}, 'global': { 'argument': [] }, 'section': {
+            'instruction': { 'dest': 'action' }, 'action': { 'clear': command(order=900), 'tag': command(order=300), 'get': command(order=100), 'new': command() } } })
+        self.assertEqual(list(parser.parser._subparsers._group_actions[0].choices), ['new', 'get', 'tag', 'clear'])
+
 if __name__ == '__main__':
     unittest.main()
