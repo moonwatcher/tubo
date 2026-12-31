@@ -582,7 +582,8 @@ Changes so far:
 6. **A file with only a title stays unidentified.** You added an IMDb id or similar to the name by hand. Reliable ways to identify messy names are worth exploring.
 7. **The folder layout** in section 9 is mostly still the one you want.
 8. **Purchase details stay** when a file bought from iTunes is tagged. Done, see section 12.
-9. **Extracted pieces are temporary.** Their scope can be tied to the job, so the job can delete them when it ends. Not yet: you want things to be stable first. Subtitles are the exception, because they become metadata.
+9. **An iTunes id is used, never looked for.** When a home has one, iTunes is asked about it. When it doesn't, tubo does without. The search addresses exist, but only answer when asked by hand. **Tested:** resolving a movie, a show and an episode without an id made no request to Apple, and the movie with an id made one.
+10. **Extracted pieces are temporary.** Their scope can be tied to the job, so the job can delete them when it ends. Not yet: you want things to be stable first. Subtitles are the exception, because they become metadata.
 
    You remembered storing subtitles in the database for this. They are there, but in the record of the file. **Tested:** `delete` on an srt drops its record, and the slides with it. So before a job cleans up, the slides need a place that outlives the file.
 
@@ -591,7 +592,7 @@ Changes so far:
 1. What would you change in the folder layout?
 2. How a file says which profile it is once its record is gone (section 9). **You said:** leave it for now. The options are: not at all, in the file name, or in the umid.
 3. After `prepare`, in what order did you run the rest by hand? I assume transcode, update, tag, optimize.
-4. One movie can have several iTunes ids. Unforgiven has seven on Wikidata. Which should a home keep?
+4. Ratings only come from iTunes, so a work without an iTunes id has none. TMDb has them, by country. Should they come from there?
 5. Does the nibble number mean anything in multimedia?
 6. Should a correction by hand be able to belong to one language? Today it applies to all of them.
 7. Where should the slides of a subtitle live, so that they outlive the file?
