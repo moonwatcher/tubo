@@ -542,7 +542,7 @@ The cleaning filters are now in `subtitle.json`. They drop credits and advertisi
 
 Changed in the presets: `atv2` and `atv3` are gone, English is preferred before Hebrew, and the "Smart" subtitle track is gone. **You said:** players had no way to say "I prefer Hebrew subtitles, but if there are none, show me English", and Smart was that choice, computed in advance.
 
-The presets `iphone` and `jennifer` ask HandBrake for `ca_aac`, an encoder that only exists on a Mac, so they fail on Linux. New presets for Apple devices and H.265 are a separate piece of work.
+The presets `iphone` and `jennifer` make no file with HandBrake 1.11: they pass `--large-file`, which it no longer knows. It stops but returns 0, so tubo reports the task as completed. Without that option they work, also on Linux, where HandBrake uses its own AAC encoder in place of `ca_aac`. `jennifer` then has another problem: its AC3 made from 5.1 DTS or TrueHD comes out stereo, because the only `--mixdown` it gives, meant for the AAC track, is applied to the first track. New presets for Apple devices and H.265 are a separate piece of work.
 
 ### Tested
 

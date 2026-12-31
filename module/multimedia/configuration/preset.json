@@ -239,7 +239,15 @@
                                             "stream kind": "audio"
                                         }, 
                                         {
+                                            "kind": "eac3", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
                                             "kind": "aac", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "truehd", 
                                             "stream kind": "audio"
                                         }, 
                                         {
@@ -584,11 +592,19 @@
                                             "stream kind": "audio"
                                         }, 
                                         {
+                                            "kind": "eac3", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
                                             "kind": "aac", 
                                             "stream kind": "audio"
                                         }, 
                                         {
                                             "kind": "dts", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "truehd", 
                                             "stream kind": "audio"
                                         }, 
                                         {
@@ -1030,11 +1046,19 @@
                                             "stream kind": "audio"
                                         }, 
                                         {
+                                            "kind": "eac3", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
                                             "kind": "aac", 
                                             "stream kind": "audio"
                                         }, 
                                         {
                                             "kind": "dts", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "truehd", 
                                             "stream kind": "audio"
                                         }, 
                                         {
@@ -1136,9 +1160,13 @@
                                         {
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode flac or dts to 256kbps Dolby Pro Logic II aac", 
+                                    "description": "Transcode flac, dts or truehd to 256kbps Dolby Pro Logic II aac", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
@@ -1153,9 +1181,13 @@
                                         {
                                             "kind": "ac3", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "eac3", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode ac3 to 160kbps Dolby Pro Logic II aac", 
+                                    "description": "Transcode ac3 or eac3 to 160kbps Dolby Pro Logic II aac", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
@@ -1280,11 +1312,15 @@
                                             "stream kind": "audio"
                                         }, 
                                         {
+                                            "kind": "eac3", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
                                             "kind": "aac", 
                                             "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Copy aac and ac3 audio tracks", 
+                                    "description": "Copy aac, ac3 and eac3 audio tracks", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
@@ -1325,9 +1361,34 @@
                                             "channels": 4, 
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 8, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 7, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 6, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 5, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 4, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode 6,5 and 4 channels flac or dts to 448kbps ac3", 
+                                    "description": "Transcode 4 or more channels flac, dts or truehd to 448kbps ac3", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
@@ -1357,9 +1418,19 @@
                                             "channels": 2, 
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 3, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 2, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode 3 and 2 channels flac or dts to 256kbps ac3", 
+                                    "description": "Transcode 3 and 2 channels flac, dts or truehd to 256kbps ac3", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
@@ -1379,9 +1450,14 @@
                                             "channels": 1, 
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 1, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode 1 channel flac or dts to 192kbps ac3", 
+                                    "description": "Transcode 1 channel flac, dts or truehd to 192kbps ac3", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
@@ -1399,9 +1475,13 @@
                                         {
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode flac or dts to 256kbps Dolby Pro Logic II aac", 
+                                    "description": "Transcode flac, dts or truehd to 256kbps Dolby Pro Logic II aac", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
@@ -1416,9 +1496,13 @@
                                         {
                                             "kind": "ac3", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "eac3", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode ac3 to 160kbps Dolby Pro Logic II aac", 
+                                    "description": "Transcode ac3 or eac3 to 160kbps Dolby Pro Logic II aac", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
