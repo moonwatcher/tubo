@@ -3,3 +3,6 @@
 *.pyo
 __pycache__/
 **/.DS_Store
+
+# what cmake makes
+/build/
