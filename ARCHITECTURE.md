@@ -83,7 +83,7 @@ The setting `interface` in `system` picks the one the command line uses. `TUBO_H
 
 ### Volumes
 
-A volume is a named place on a named host, for example `titan` on `multivac`. `apply_volume_routing` (`environment.py:406`) turns the list of volumes into ordinary rules, so "which host" and "which path" are deduced from the volume name like everything else. Moving a volume to another disk is one line of configuration.
+A volume is a named place on a named host, for example `titan` on `multivac`. `apply_volume_routing` (`environment.py:406`) turns the list of volumes into ordinary rules, so "which host" and "which path" are deduced from the volume name like everything else. Moving a volume to another disk is one line of configuration. The current drives are in `setting/home/repository.json`, which goes in the folder `TUBO_SYSTEM_HOME` names. `pooh.json` and `alice.json` say which host this is, and are the `setting.json` of each machine. `setting/mpk` is the old set.
 
 ### Cache
 
@@ -431,7 +431,7 @@ The file name doesn't carry the profile, and by the rule above the folder doesn'
 - Audio: `lossless`, `surround` or `lossy`, by codec.
 - Subtitles, chapters and pictures: nothing. `original` and `clean` can't be seen in the content.
 
-Copy, move and implode used that value. Transcode used the profile its preset declares, so `High@L4.0` in a preset is the name of the variation it makes, and a crawl of the result was meant to find the same value. A profile given by hand won over both. This step wasn't ported, because it depends on the open question above.
+Copy, move and implode used that value. Transcode used the profile its preset declares, so `High@L4.0` in a preset is the name of the variation it makes, and a crawl of the result was meant to find the same value. A profile given by hand won over both. The preset's name works that way again: `iphone` makes `Main10@L4.1`. Reading it from the content wasn't ported, because it depends on the open question above.
 
 It tells apart files with a different H.264 level, but not two encodings at the same level.
 
@@ -542,7 +542,9 @@ The cleaning filters are now in `subtitle.json`. They drop credits and advertisi
 
 Changed in the presets: `atv2` and `atv3` are gone, English is preferred before Hebrew, and the "Smart" subtitle track is gone. **You said:** players had no way to say "I prefer Hebrew subtitles, but if there are none, show me English", and Smart was that choice, computed in advance.
 
-HandBrake returns 0 even when it gives up, for example on an option it no longer knows, so tubo checks that the file was really written and otherwise aborts the task with HandBrake's reason. HandBrake takes audio settings as one list for all tracks. A rule that leaves a setting out gets `auto` in its place, so the setting of one track never lands on another. `ca_aac` only exists on a Mac, elsewhere HandBrake uses its own AAC encoder. New presets for Apple devices and H.265 are a separate piece of work.
+HandBrake returns 0 even when it gives up, for example on an option it no longer knows, so tubo checks that the file was really written and otherwise aborts the task with HandBrake's reason. HandBrake takes audio settings as one list for all tracks. A rule that leaves a setting out gets `auto` in its place, so the setting of one track never lands on another. 
+
+**iphone** makes H.265 10-bit up to 1080p, with a stereo AAC track for every source track and a surround track next to it when there is one. AC3 and E-AC-3 are copied, other surround sound becomes 5.1 E-AC-3 at 640 kbps. Atmos inside E-AC-3 survives, in HandBrake and in `mp4kit`. **Tested** on clips of two real movies: the sound is the same byte for byte, and the `dec3` atom has the Atmos marker. Atmos in TrueHD is lost, because no iPhone plays TrueHD. New presets for Apple devices and H.265 are a separate piece of work.
 
 ### Tested
 

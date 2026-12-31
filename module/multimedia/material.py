@@ -132,6 +132,9 @@ class AudioVideo(Container):
                     audio.append(dict({ '--audio': stream['stream kind position'] }, **(stream['handbrake audio encoder settings'] or {})))
         if not video: raise InvalidResourceError('the preset selects no video in {}'.format(self.path))
 
+        # the tracks keep the order of the source, with everything made from one together
+        audio.sort(key=lambda track: track['--audio'])
+
         # One track can be encoded more than once, so every setting is a list as long as the list of tracks.
         # A track that does not mention a setting still has a place in it, or the next one's would be taken for it.
         for k in dict.fromkeys([ k for track in audio for k in track ]):

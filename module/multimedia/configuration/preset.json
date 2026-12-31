@@ -1236,7 +1236,7 @@
                             "description": "Audio and video streams from a matroska or m4v file", 
                             "mode": "choose", 
                             "override": {
-                                "profile": "High@L3.1"
+                                "profile": "Main10@L4.1"
                             }, 
                             "track": [
                                 {
@@ -1245,27 +1245,21 @@
                                             "stream kind": "video"
                                         }
                                     ], 
-                                    "description": "Transcode the main video track to H.264", 
+                                    "description": "Transcode the main video track to H.265, up to 1080p", 
                                     "mode": "choose", 
                                     "override": {
                                         "handbrake parameters": {
-                                            "--encoder": "x264", 
-                                            "--h264-level": "3.1", 
+                                            "--encoder": "x265_10bit", 
+                                            "--encoder-level": "4.1", 
+                                            "--encoder-preset": "slow", 
+                                            "--encoder-profile": "main10", 
                                             "--loose-anamorphic": null, 
-                                            "--maxHeight": 640, 
-                                            "--maxWidth": 960, 
+                                            "--maxHeight": 1080, 
+                                            "--maxWidth": 1920, 
                                             "--modulus": 2, 
                                             "--pfr": null, 
-                                            "--quality": 20, 
-                                            "--rate": 30, 
-                                            "--x264-preset": "slow", 
-                                            "--x264-profile": "high"
-                                        }, 
-                                        "handbrake x264 settings": {
-                                            "subme": 9, 
-                                            "trellis": 2, 
-                                            "vbv-bufsize": 17500, 
-                                            "vbv-maxrate": 17500
+                                            "--quality": 22, 
+                                            "--rate": 60
                                         }
                                     }
                                 }, 
@@ -1289,24 +1283,58 @@
                                 {
                                     "branch": [
                                         {
-                                            "kind": "flac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
                                             "kind": "dts", 
                                             "stream kind": "audio"
                                         }, 
                                         {
                                             "kind": "truehd", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "pcm", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 8, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 7, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 6, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 5, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 4, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 3, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode flac, dts or truehd to 256kbps Dolby Pro Logic II aac", 
+                                    "description": "Transcode dts, truehd, flac, pcm or surround ogg to 256kbps Dolby Pro Logic II aac", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
                                             "--ab": 256, 
-                                            "--aencoder": "ca_aac", 
+                                            "--aencoder": "av_aac", 
                                             "--mixdown": "dpl2"
                                         }
                                     }
@@ -1327,7 +1355,7 @@
                                     "override": {
                                         "handbrake audio encoder settings": {
                                             "--ab": 160, 
-                                            "--aencoder": "ca_aac", 
+                                            "--aencoder": "av_aac", 
                                             "--mixdown": "dpl2"
                                         }
                                     }
@@ -1345,12 +1373,12 @@
                                             "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode mp3 or vorbis stereo tracks to 128kbps stereo aac", 
+                                    "description": "Transcode mp3 or ogg stereo tracks to 128kbps stereo aac", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
                                             "--ab": 128, 
-                                            "--aencoder": "ca_aac", 
+                                            "--aencoder": "av_aac", 
                                             "--mixdown": "stereo"
                                         }
                                     }
@@ -1368,13 +1396,171 @@
                                             "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode mono mp3 or vorbis tracks to 64kbps mono aac", 
+                                    "description": "Transcode mono mp3 or ogg tracks to 64kbps mono aac", 
                                     "mode": "select", 
                                     "override": {
                                         "handbrake audio encoder settings": {
                                             "--ab": 64, 
-                                            "--aencoder": "ca_aac", 
+                                            "--aencoder": "av_aac", 
                                             "--mixdown": "mono"
+                                        }
+                                    }
+                                }, 
+                                {
+                                    "branch": [
+                                        {
+                                            "kind": "ac3", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "kind": "eac3", 
+                                            "stream kind": "audio"
+                                        }
+                                    ], 
+                                    "description": "Copy ac3 and eac3 audio tracks", 
+                                    "mode": "select", 
+                                    "override": {
+                                        "handbrake audio encoder settings": {
+                                            "--ab": "auto", 
+                                            "--aencoder": "copy", 
+                                            "--mixdown": "auto"
+                                        }
+                                    }
+                                }, 
+                                {
+                                    "branch": [
+                                        {
+                                            "channels": 8, 
+                                            "kind": "dts", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 7, 
+                                            "kind": "dts", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 6, 
+                                            "kind": "dts", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 5, 
+                                            "kind": "dts", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 4, 
+                                            "kind": "dts", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 8, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 7, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 6, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 5, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 4, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 8, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 7, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 6, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 5, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 4, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 8, 
+                                            "kind": "pcm", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 7, 
+                                            "kind": "pcm", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 6, 
+                                            "kind": "pcm", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 5, 
+                                            "kind": "pcm", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 4, 
+                                            "kind": "pcm", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 8, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 7, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 6, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 5, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 4, 
+                                            "kind": "ogg", 
+                                            "stream kind": "audio"
+                                        }
+                                    ], 
+                                    "description": "Transcode 4 or more channels dts, truehd, flac, pcm or ogg to 640kbps eac3, up to 5.1", 
+                                    "mode": "select", 
+                                    "override": {
+                                        "handbrake audio encoder settings": {
+                                            "--ab": 640, 
+                                            "--aencoder": "eac3"
                                         }
                                     }
                                 }
@@ -1383,7 +1569,7 @@
                     ]
                 }
             }, 
-            "description": "iPhone transcoding presets"
+            "description": "H.265 up to 1080p, with a stereo track and a surround track"
         }
     }
 }

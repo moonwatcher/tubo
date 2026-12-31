@@ -26,6 +26,8 @@ class ContainerJob(ResourceJob):
 
 class ContainerTask(ResourceTask):
     def __init__(self, job, ontology, location):
+        # asked before anything else, because looking a profile up deduces 'default' when none was given
+        self.named = dict.__contains__(ontology, 'profile')
         ResourceTask.__init__(self, job, ontology, location)
         self.transform = None
 
@@ -64,7 +66,7 @@ class ContainerTask(ResourceTask):
 
     def produce_once(self, **override):
         override.setdefault('routing type', self.ontology['routing type'] or 'repository')
-        if self.ontology['profile'] is None and self.transform is not None:
+        if not self.named and self.transform is not None:
             # a preset names the variation it makes
             for pivot in self.transform.pivot:
                 if pivot.profile is not None: override['profile'] = pivot.profile
