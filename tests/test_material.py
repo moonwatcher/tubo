@@ -18,7 +18,7 @@ sys.path.append(os.environ.get('TUBO_SOURCE') or os.path.dirname(os.path.dirname
 try:
     from environment import Environment
     from ontology import Ontology
-    from module.multimedia.queue.container import Pivot, Transform
+    from module.multimedia.queue.container import ContainerTask, Pivot, Transform
 except ImportError as e:
     raise unittest.SkipTest('environment can not be loaded here: {}'.format(e))
 
@@ -98,6 +98,30 @@ class Tags(unittest.TestCase):
         tag = self.tag(media_kind=10, tv_show_name='Fawlty Towers', tv_episode_name='A Touch of Class', disc_number=1, track_number=1)
         for k, v in { 'track name': 'A Touch of Class', 'album name': 'Fawlty Towers, Season 1', 'artist name': 'Fawlty Towers', 'tv season number': 1 }.items():
             self.assertEqual(tag[k], v)
+
+class Knowledge(object):
+    def __init__(self, media_kind, body):
+        self.genealogy = Ontology(env, 'ns/service/genealogy', { 'media kind': media_kind })
+        self.body = body
+
+class Change(unittest.TestCase):
+    # what tagging changes in a file that has these tags
+    def change(self, meta):
+        task = ContainerTask.__new__(ContainerTask)
+        task.job = type('Job', (), { 'env': env })()
+        task.resource = type('Resource', (), { 'knowledge': Knowledge(9, { 'movie title': 'Unforgiven' }), 'path': '/x.m4v' })()
+        return task.tags(Ontology(env, 'ns/medium/resource/meta', meta))
+
+    def test_what_knowledge_does_not_have_is_removed(self):
+        change = self.change({ 'track name': 'Unforgiven', 'comment': 'ripped by me', 'grouping': 'x' })
+        self.assertNotIn('track name', change)
+        self.assertEqual({ k: change[k] for k in ('comment', 'grouping') }, { 'comment': None, 'grouping': None })
+
+    def test_purchase_details_stay(self):
+        purchase = { 'itunes account': 'someone@example.com', 'itunes account type': 0, 'itunes country id': 143441, 'purchase date': '2010-05-01 10:00:00' }
+        change = self.change(dict(purchase, comment='x'))
+        self.assertIn('comment', change)
+        for k in purchase: self.assertNotIn(k, change)
 
 if __name__ == '__main__':
     unittest.main()

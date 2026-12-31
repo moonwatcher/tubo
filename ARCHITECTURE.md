@@ -472,7 +472,7 @@ The task (`module/multimedia/queue/container.py`) applies the preset and decides
 - **pack** builds one mkv with `mkvmerge`, or an m4v with `mp4kit` when asked with `-k m4v`.
 - **transcode** depends on the file: HandBrake for video, ffmpeg for audio and pictures, and the cleaning filters for subtitles, along with `--shift`, `--from` and `--to`.
 - **update** puts subtitles, artwork and chapters into an m4v. A subtitle replaces the one in its own language, and other languages stay. The older code dropped them all first.
-- **tag** writes the tags that follow from knowledge, and removes the ones knowledge doesn't have. **You said:** retagging is to derive the tags from the knowledge base, drop the existing ones and apply. The older code only printed the result. If nothing differs, the file isn't touched.
+- **tag** writes the tags that follow from knowledge, and removes the ones knowledge doesn't have. **You said:** retagging is to derive the tags from the knowledge base, drop the existing ones and apply. The details of a purchase stay: the account and its type, the store's country and the date. Only the file knows those. The older code only printed the result. If nothing differs, the file isn't touched.
 - **optimize** rewrites the m4v so it can start playing early.
 
 `prepare` is the only action that chains others.
@@ -581,17 +581,21 @@ Changes so far:
    A first patch is ready for review, outside this repository, in `tubo-itunes-match/patch.json`. It has 72 of your movies, each with the id already in its file, confirmed by Wikidata and by title. Eleven more were left out, with the reason in `patch-refused.json`. Nothing has been applied.
 6. **A file with only a title stays unidentified.** You added an IMDb id or similar to the name by hand. Reliable ways to identify messy names are worth exploring.
 7. **The folder layout** in section 9 is mostly still the one you want.
+8. **Purchase details stay** when a file bought from iTunes is tagged. Done, see section 12.
+9. **Extracted pieces are temporary.** Their scope can be tied to the job, so the job can delete them when it ends. Not yet: you want things to be stable first. Subtitles are the exception, because they become metadata.
+
+   You remembered storing subtitles in the database for this. They are there, but in the record of the file. **Tested:** `delete` on an srt drops its record, and the slides with it. So before a job cleans up, the slides need a place that outlives the file.
 
 **Still open:**
 
 1. What would you change in the folder layout?
-2. How a file says which profile it is once its record is gone (section 9). Should the step that reads it from the content be ported?
+2. How a file says which profile it is once its record is gone (section 9). **You said:** leave it for now. The options are: not at all, in the file name, or in the umid.
 3. After `prepare`, in what order did you run the rest by hand? I assume transcode, update, tag, optimize.
 4. One movie can have several iTunes ids. Unforgiven has seven on Wikidata. Which should a home keep?
 5. Does the nibble number mean anything in multimedia?
 6. Should a correction by hand be able to belong to one language? Today it applies to all of them.
-7. Who deletes the extracted pieces once they are packed, and when?
-8. `tag` removes everything knowledge doesn't have. For a file bought from iTunes that includes the account and the purchase date. Is that what you want?
+7. Where should the slides of a subtitle live, so that they outlive the file?
+8. `tag` still removes the iTunes content id and the xid, because they name the work in the store and not the purchase. Should they stay as well?
 
 ## 15. What is left
 

@@ -158,7 +158,8 @@ class ContainerTask(ResourceTask):
     # tags
 
     def tags(self, meta, hd=None):
-        # The tags of a file follow from knowledge. What knowledge doesn't have is removed from the file.
+        # The tags of a file follow from knowledge. What knowledge doesn't have is removed from the file,
+        # except for the details of a purchase, which only the file knows.
         # Returns only what has to change, with None for a tag to remove
         knowledge = self.resource.knowledge
         if knowledge is None:
@@ -173,7 +174,7 @@ class ContainerTask(ResourceTask):
 
         change = {}
         for k in wanted.namespace.element:
-            if k not in MEASURED and wanted[k] != meta.get(k): change[k] = wanted[k]
+            if k not in MEASURED and k not in PURCHASE and wanted[k] != meta.get(k): change[k] = wanted[k]
         return change
 
     def sources(self, knowledge):
@@ -217,6 +218,9 @@ MEASURED = set((
     'bit rate', 'encoded by', 'encoding tool', 'height', 'imdb movie id', 'itunextc', 'itunmovi', 'kind', 'language', 'modified date',
     'profile', 'simple name', 'disc position', 'tag date', 'tmdb movie id', 'track position', 'volume', 'width'
 ))
+
+# who bought the file, when, and in which store
+PURCHASE = set(( 'itunes account', 'itunes account type', 'itunes country id', 'purchase date' ))
 
 class Transform(object):
     # Selects the files and the streams that take part in an action, by the pivot and the transform of a preset
