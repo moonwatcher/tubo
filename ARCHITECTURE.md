@@ -45,7 +45,7 @@ From the bottom up:
 5. **Resource** (`material.py:9`) ties one file to its crawled record and to its knowledge.
 6. **Queue, Job, Task** (`jobqueue.py:301`, `jobqueue.py:545`, `jobqueue.py:827`) do the work on files.
 7. **Command** (`command.py:14`) runs outside programs.
-8. The front ends are `tubo.py` (command line), `tubod.py` (daemon) and `rest.py` (web API).
+8. The front ends are `tubo.py` (command line), `tubodev.py` (the same with the actions for development), `tubod.py` (daemon) and `rest.py` (web API).
 
 ## 3. Configuration
 
@@ -279,6 +279,19 @@ Deleting a record doesn't delete what it was made from. To pick up new data from
 
 Local is the other one to keep: it comes back empty, because nothing else holds its content.
 
+### Clearing
+
+`python3 tubodev.py clear` deletes everything tubo can make again: the answers of the sources, knowledge and assets. It is for development, when a change in the configuration makes what is stored out of date.
+
+- **Homes and corrections stay.** `--local` and `--home` delete them, and have to be asked for.
+- **The records of crawled files stay** too, because finding the files again takes a crawl. `--resource` deletes them. So does `--home`, since those records name their home by number.
+- **The jobs and their history,** and the numbers already given to homes, are never cleared.
+- With `-d`, before the action, it only says what it would delete.
+
+A table that holds something that can't be made again says so in `table.json`, with `keep` naming the option that clears it. A table without it is cleared, so a new table filled in by hand has to have one.
+
+`tubodev.py` is the command line with the `development` interface, as `tubod.py` is with `daemon`. The normal `tubo.py` has no `clear`. **Tested** (`tests/test_documents.py`), and with the real program: 153 homes before and after, and the page of a movie was made again.
+
 ### Two leaves: knowledge and asset
 
 **You said:** knowledge is the leaf for metadata. Asset is the listing of all the physical instantiations you have. Knowledge is metadata, asset is resources: physical objects. They are separate because you don't want to regenerate knowledge every time there is a new render of a movie.
@@ -423,7 +436,7 @@ Every task crawls whatever it produced (`jobqueue.py:1032`), so the database fol
 
 The queue runs in one of two ways. The command line runs its own list and exits. With `--submit`, the job is saved in MongoDB, and the daemon on the chosen host picks it up. That is how one database drives several machines. Tasks share a pool of slots: cores times a ratio, 1.5 by default.
 
-Core has info, crawl, copy, symlink, move, delete, get, set, drop, backup, restore, export, import and rebuild. A move is an rsync followed by a delete. Bio, on `original`, adds its own.
+Core has info, crawl, copy, symlink, move, delete, get, set, drop, backup, restore, export, import and rebuild, and clear for development. A move is an rsync followed by a delete. Bio, on `original`, adds its own.
 
 ### Bio as the worked example
 

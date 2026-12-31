@@ -208,6 +208,59 @@ class Documents(unittest.TestCase):
         self.assertEqual(self.resolver.locate('/h/movie/itunes/5').canonical, self.movie.canonical)
         self.assertFalse(self.exists(self.english))
 
+    def clear(self, simulated=False, **option):
+        from module.core.queue.table import TableTask
+        class Clear(TableTask):
+            simulated = False
+            ontology = { 'clear {}'.format(k): option.get(k, False) for k in ('resource', 'local', 'home') }
+            repository = self.env.repository
+            def __init__(self): pass
+        Clear.simulated = simulated
+        task = Clear()
+        task.tables = list(self.env.table.values())
+        task.clear()
+
+    def count(self, name):
+        return self.env.repository.database[name].count_documents({})
+
+    def fill(self):
+        # a movie with everything there is about it, a correction and a crawled file
+        self.correct(movie_title='Mine')
+        self.resolver.resolve(self.english)
+        self.env.repository.database.medium_resource.insert_one({ 'head': { 'canonical': '/m/resource/x', 'alternate': ['/m/resource/x'] } })
+        self.env.repository.database.system_job_history.insert_one({ 'head': { 'canonical': '/q/x', 'alternate': ['/q/x'] } })
+
+    def test_clearing_keeps_what_can_not_be_made_again(self):
+        self.fill()
+        before = dict(self.resolver.locate('/h/movie/tmdb/33').genealogy)
+        self.clear()
+        for name in ('tmdb_movie', 'tmdb_movie_rating', 'wikidata_movie', 'knowledge_movie', 'knowledge_movie_image'): self.assertEqual(self.count(name), 0, name)
+        for name in ('local_movie', 'medium_resource', 'system_job_history'): self.assertEqual(self.count(name), 1, name)
+        self.assertEqual(dict(self.resolver.locate('/h/movie/tmdb/33').genealogy), before)
+        document = self.resolver.resolve(self.english)
+        self.assertEqual((document.body['movie title'], document.body['tagline']), ('Mine', 'tag in en'))
+
+    def test_clearing_more_has_to_be_asked_for(self):
+        self.fill()
+        self.clear(resource=True)
+        self.assertEqual([ self.count(n) for n in ('medium_resource', 'local_movie', 'home') ], [0, 1, 1])
+        self.fill()
+        self.clear(local=True)
+        self.assertEqual([ self.count(n) for n in ('medium_resource', 'local_movie', 'home') ], [1, 0, 1])
+
+    def test_clearing_homes_takes_the_files_and_never_gives_a_number_twice(self):
+        self.fill()
+        self.clear(home=True)
+        self.assertEqual([ self.count(n) for n in ('medium_resource', 'local_movie', 'home') ], [0, 1, 0])
+        self.assertGreater(self.resolver.resolve('/h/movie/tmdb/33').genealogy['home id'], self.movie.genealogy['home id'])
+
+    def test_clearing_can_be_simulated(self):
+        self.fill()
+        known = self.count('tmdb_movie')
+        self.clear(simulated=True, resource=True, local=True, home=True)
+        self.assertGreater(known, 0)
+        self.assertEqual([ self.count(n) for n in ('tmdb_movie', 'medium_resource', 'local_movie', 'home') ], [known, 1, 1, 1])
+
     def test_a_refresh_keeps_a_correction(self):
         from datetime import datetime, timedelta
         self.correct(movie_title='Mine')

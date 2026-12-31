@@ -42,6 +42,18 @@ class TableTask(Task):
         for table in self.tables:
             self.repository.rebuild_indexes(table['key'], self.ontology['drop on restore'])
 
+    def clear(self):
+        # Almost every document is made from others, and is made again when it is next needed.
+        # A table that holds something that can not be made again names in 'keep' the option that clears it.
+        clear = set([ k for k in ('resource', 'local', 'home') if self.ontology['clear {}'.format(k)] ])
+
+        # the record of a file names its home by number, and would point to nothing
+        if 'home' in clear: clear.add('resource')
+
+        for table in self.tables:
+            if 'keep' not in table or table['keep'] in clear:
+                self.repository.clear(table['key'], self.simulated)
+
     def backup(self):
         dump = Command('mongodump', self.context, self.ontology)
         dump.ontology.overlay(self.repository.mongodb)

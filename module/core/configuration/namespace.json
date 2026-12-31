@@ -595,6 +595,9 @@
                 "debug": null, 
                 "demonized": null, 
                 "download": null, 
+                "clear home": null, 
+                "clear local": null, 
+                "clear resource": null, 
                 "drop on restore": null, 
                 "filter": null, 
                 "genealogy": null, 
@@ -697,6 +700,9 @@
                 "download": {
                     "decode": false
                 }, 
+                "clear home": null, 
+                "clear local": null, 
+                "clear resource": null, 
                 "drop on restore": null, 
                 "filter": null, 
                 "genealogy": null, 
@@ -849,6 +855,9 @@
                 "download": {
                     "decode": false
                 }, 
+                "clear home": null, 
+                "clear local": null, 
+                "clear resource": null, 
                 "drop on restore": null, 
                 "genealogy": null, 
                 "horizon": null, 

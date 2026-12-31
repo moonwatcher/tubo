@@ -1405,6 +1405,15 @@ class Repository(object):
 
         return location
 
+    def clear(self, key, simulated=False):
+        # the numbers already given to homes are not in a table and stay, so none is ever given twice
+        table = self.env.table[key]
+        collection = self.database[table['collection']]
+        count = collection.count_documents({})
+        if count:
+            if not simulated: collection.delete_many({})
+            self.log.info('%s %d documents from %s', 'would delete' if simulated else 'deleted', count, table['key'])
+
     def rebuild_indexes(self, key, drop_on_restore=False):
         if key in self.env.table:
             table = self.env.table[key]

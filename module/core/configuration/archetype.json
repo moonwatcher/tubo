@@ -99,6 +99,15 @@
         "download": {
             "type": "boolean"
         }, 
+        "clear home": {
+            "type": "boolean"
+        }, 
+        "clear local": {
+            "type": "boolean"
+        }, 
+        "clear resource": {
+            "type": "boolean"
+        }, 
         "drop on restore": {
             "type": "boolean"
         }, 

@@ -50,6 +50,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "home", 
             "namespace": "ns/home"
         }, 
         "itunes/genre": {
@@ -1223,6 +1224,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/collection"
         }, 
         "local/company": {
@@ -1249,6 +1251,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/company"
         }, 
         "local/department": {
@@ -1275,6 +1278,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/department"
         }, 
         "local/genre": {
@@ -1301,6 +1305,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/genre"
         }, 
         "local/keyword": {
@@ -1327,6 +1332,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/keyword"
         }, 
         "local/movie": {
@@ -1353,6 +1359,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/movie"
         }, 
         "local/music/album": {
@@ -1379,6 +1386,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/music/album"
         }, 
         "local/music/track": {
@@ -1405,6 +1413,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/music/track"
         }, 
         "local/network": {
@@ -1431,6 +1440,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/network"
         }, 
         "local/occupation": {
@@ -1457,6 +1467,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/occupation"
         }, 
         "local/tv/episode": {
@@ -1483,6 +1494,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/tv/episode"
         }, 
         "local/tv/season": {
@@ -1509,6 +1521,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/tv/season"
         }, 
         "local/tv/show": {
@@ -1535,6 +1548,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/tv/show"
         }, 
         "medium/asset": {
@@ -1603,7 +1617,8 @@
                     ], 
                     "name": "genealogy resource path digest"
                 }
-            ]
+            ], 
+            "keep": "resource"
         }, 
         "medium/resource/fragment": {
             "collection": "medium_resource_fragment", 
@@ -1628,7 +1643,8 @@
                     "name": "alternate", 
                     "unique": true
                 }
-            ]
+            ], 
+            "keep": "resource"
         }, 
         "rottentomatoes/movie": {
             "collection": "rottentomatoes_movie", 

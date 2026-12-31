@@ -400,6 +400,20 @@
                         }
                     ], 
                     "equal": {
+                        "action": "clear"
+                    }, 
+                    "requires": [
+                        "action"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.core.queue.table.TableJob"
+                        }
+                    ], 
+                    "equal": {
                         "action": "rebuild"
                     }, 
                     "requires": [

@@ -3,6 +3,7 @@
         "default": {
             "action": {
                 "backup": null, 
+                "clear": null, 
                 "copy": null, 
                 "crawl": null, 
                 "delete": null, 

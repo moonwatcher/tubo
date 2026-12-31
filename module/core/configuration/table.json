@@ -24,6 +24,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "home", 
             "namespace": "ns/home"
         }, 
         "knowledge/group": {
@@ -102,6 +103,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/group"
         }, 
         "local/group/people": {
@@ -128,6 +130,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/group"
         }, 
         "local/person": {
@@ -154,6 +157,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/person"
         }, 
         "local/person/groups": {
@@ -180,6 +184,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "local", 
             "namespace": "ns/knowledge/person"
         }, 
         "medium/asset": {
@@ -250,6 +255,7 @@
                     "name": "genealogy resource path digest"
                 }
             ], 
+            "keep": "resource", 
             "namespace": "ns/medium/resource"
         }, 
         "system/job/history": {
@@ -276,6 +282,7 @@
                     "unique": true
                 }
             ], 
+            "keep": "job", 
             "namespace": "ns/system/job/execution"
         }, 
         "system/job/queue": {
@@ -311,6 +318,7 @@
                     "name": "job status"
                 }
             ], 
+            "keep": "job", 
             "namespace": "ns/system/job"
         }
     }

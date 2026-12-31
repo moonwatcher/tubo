@@ -568,6 +568,39 @@
                         "help": "only print commands without executing"
                     }
                 }, 
+                "clear home": {
+                    "flag": [
+                        "--home"
+                    ], 
+                    "parameter": {
+                        "action": "store_true", 
+                        "default": false, 
+                        "dest": "clear home", 
+                        "help": "also delete the homes, and the records of files that name them"
+                    }
+                }, 
+                "clear local": {
+                    "flag": [
+                        "--local"
+                    ], 
+                    "parameter": {
+                        "action": "store_true", 
+                        "default": false, 
+                        "dest": "clear local", 
+                        "help": "also delete the corrections made by hand"
+                    }
+                }, 
+                "clear resource": {
+                    "flag": [
+                        "--resource"
+                    ], 
+                    "parameter": {
+                        "action": "store_true", 
+                        "default": false, 
+                        "dest": "clear resource", 
+                        "help": "also delete the records of crawled files"
+                    }
+                }, 
                 "drop on restore": {
                     "flag": [
                         "-D", 
@@ -984,6 +1017,17 @@
                         "instruction": {
                             "help": "import records from JSON snapshot", 
                             "name": "import"
+                        }
+                    }, 
+                    {
+                        "argument": [
+                            "clear resource", 
+                            "clear local", 
+                            "clear home"
+                        ], 
+                        "instruction": {
+                            "help": "delete every document tubo can make again", 
+                            "name": "clear"
                         }
                     }, 
                     {
