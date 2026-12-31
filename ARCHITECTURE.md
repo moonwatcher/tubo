@@ -531,12 +531,12 @@ The namespace `ns/medium/resource/meta/tag` deduces what it can: the artist from
 A preset describes a selection. `pivot` says which files take part: this file, its fragments, or other files of the same work. `transform` then either *chooses* the first track that fits or *selects* all that fit, and overrides settings on them. The default preset has these actions:
 
 - **explode:** take English and Hebrew subtitles and the chapters out of the mkv. Keep each subtitle in two profiles, `original` and `clean`.
-- **transcode:** H.264 in an m4v, pictures to at most 1024 pixels, and extracted DTS to AC3 at a bitrate that depends on the number of channels.
+- **transcode:** H.264 in an m4v, pictures to at most 1024 pixels, and extracted DTS, TrueHD or FLAC to AC3 at a bitrate that depends on the number of channels.
 - **implode:** put video, audio, clean subtitles and chapters back into one file.
 - **update:** English and Hebrew subtitles, artwork and chapters.
 - **prepare**, **tag** and **optimize:** supported, with no settings.
 
-A separate preset, `ac3audio`, also takes out DTS and FLAC tracks and implodes them as AC3, into an mkv or an m4v. In an m4v the converted track takes the place of the original, in the same position and in sync. **Tested** with a beep: 0.3 ms apart.
+A separate preset, `ac3audio`, also takes out DTS, TrueHD and FLAC tracks and implodes them as AC3, into an mkv or an m4v. More than 6 channels become 5.1. An mkv keeps the original FLAC next to the AC3, but not the DTS or TrueHD. In an m4v the converted track takes the place of the original, in the same position and in sync. **Tested** with a beep: 0.3 ms apart.
 
 The cleaning filters are now in `subtitle.json`. They drop credits and advertising in both languages, strip formatting, and repair typical OCR mistakes such as `Iook` for `look`.
 

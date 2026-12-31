@@ -272,6 +272,20 @@
                         }
                     ], 
                     "equal": {
+                        "kind": "truehd"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.multimedia.material.RawAudio"
+                        }
+                    ], 
+                    "equal": {
                         "kind": "flac"
                     }, 
                     "requires": [
@@ -4561,6 +4575,22 @@
                     "apply": [
                         {
                             "property": "kind", 
+                            "value": "truehd"
+                        }
+                    ], 
+                    "equal": {
+                        "extension": "truehd", 
+                        "inode type": "file"
+                    }, 
+                    "requires": [
+                        "extension", 
+                        "inode type"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "kind", 
                             "value": "flac"
                         }
                     ], 
@@ -5641,6 +5671,20 @@
                         }
                     ], 
                     "equal": {
+                        "kind": "truehd"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "localized", 
+                            "value": true
+                        }
+                    ], 
+                    "equal": {
                         "kind": "flac"
                     }, 
                     "requires": [
@@ -6344,6 +6388,20 @@
                     ], 
                     "equal": {
                         "kind": "dts"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "essence", 
+                            "value": "audio"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "truehd"
                     }, 
                     "requires": [
                         "kind"

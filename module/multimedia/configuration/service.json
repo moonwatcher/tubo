@@ -12,7 +12,7 @@
                     ], 
                     "match": [
                         {
-                            "filter": "^/m/resource/(?P<kind>[a-z0-9]{3})/sha1/(?P<path_digest>[0-9a-f]{40})$"
+                            "filter": "^/m/resource/(?P<kind>[a-z0-9]+)/sha1/(?P<path_digest>[0-9a-f]{40})$"
                         }
                     ], 
                     "resolvable": [
@@ -27,7 +27,7 @@
             "implementation": {
                 "class": "module.multimedia.service.fragment.FragmentHandler"
             }, 
-            "match": "^/m/resource/(srt|ass|chp|ac3|dts|flac|aac|mp3|png|jpg)/.*$"
+            "match": "^/m/resource/(srt|ass|chp|ac3|dts|truehd|flac|aac|mp3|png|jpg)/.*$"
         }, 
         "home": {
             "branch": {

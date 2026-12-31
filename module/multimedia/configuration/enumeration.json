@@ -1082,6 +1082,11 @@
                     "container": "Subtitles", 
                     "localized": true, 
                     "name": "SRT subtitles file"
+                }, 
+                "truehd": {
+                    "container": "RawAudio", 
+                    "localized": true, 
+                    "name": "TrueHD raw audio"
                 }
             }
         }, 

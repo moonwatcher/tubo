@@ -92,6 +92,26 @@
                                 {
                                     "branch": [
                                         {
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }
+                                    ], 
+                                    "mode": "select", 
+                                    "override": {
+                                        "routing type": "fragment", 
+                                        "tasks": [
+                                            {
+                                                "action": "transcode", 
+                                                "kind": "ac3", 
+                                                "preset": "default", 
+                                                "routing type": "fragment"
+                                            }
+                                        ]
+                                    }
+                                }, 
+                                {
+                                    "branch": [
+                                        {
                                             "kind": "flac", 
                                             "stream kind": "audio"
                                         }
@@ -244,10 +264,6 @@
                                         }, 
                                         {
                                             "kind": "aac", 
-                                            "stream kind": "audio"
-                                        }, 
-                                        {
-                                            "kind": "truehd", 
                                             "stream kind": "audio"
                                         }, 
                                         {
@@ -661,20 +677,66 @@
                             "branch": [
                                 {
                                     "kind": "dts"
+                                }, 
+                                {
+                                    "kind": "truehd"
+                                }, 
+                                {
+                                    "kind": "flac"
                                 }
                             ], 
-                            "description": "raw dts audio stream to ac3", 
+                            "description": "raw dts, truehd or flac audio stream to ac3", 
                             "mode": "choose", 
                             "track": [
                                 {
                                     "branch": [
                                         {
+                                            "channels": 8, 
+                                            "kind": "dts", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 7, 
+                                            "kind": "dts", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
                                             "channels": 6, 
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 8, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 7, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 6, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 8, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 7, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 6, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode 6 channels dts to ac3", 
+                                    "description": "Transcode 6 or more channels dts, truehd or flac to ac3", 
                                     "mode": "choose", 
                                     "override": {
                                         "ffmpeg parameters": {
@@ -690,9 +752,19 @@
                                             "channels": 5, 
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 5, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 5, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode 5 channels dts to ac3", 
+                                    "description": "Transcode 5 channels dts, truehd or flac to ac3", 
                                     "mode": "choose", 
                                     "override": {
                                         "ffmpeg parameters": {
@@ -708,9 +780,19 @@
                                             "channels": 4, 
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 4, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 4, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode 4 channels dts to ac3", 
+                                    "description": "Transcode 4 channels dts, truehd or flac to ac3", 
                                     "mode": "choose", 
                                     "override": {
                                         "ffmpeg parameters": {
@@ -726,9 +808,19 @@
                                             "channels": 3, 
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 3, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 3, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode 3 channels dts to ac3", 
+                                    "description": "Transcode 3 channels dts, truehd or flac to ac3", 
                                     "mode": "choose", 
                                     "override": {
                                         "ffmpeg parameters": {
@@ -744,9 +836,19 @@
                                             "channels": 2, 
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 2, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 2, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode stereo dts to ac3", 
+                                    "description": "Transcode stereo dts, truehd or flac to ac3", 
                                     "mode": "choose", 
                                     "override": {
                                         "ffmpeg parameters": {
@@ -762,9 +864,19 @@
                                             "channels": 1, 
                                             "kind": "dts", 
                                             "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 1, 
+                                            "kind": "truehd", 
+                                            "stream kind": "audio"
+                                        }, 
+                                        {
+                                            "channels": 1, 
+                                            "kind": "flac", 
+                                            "stream kind": "audio"
                                         }
                                     ], 
-                                    "description": "Transcode mono dts to ac3", 
+                                    "description": "Transcode mono dts, truehd or flac to ac3", 
                                     "mode": "choose", 
                                     "override": {
                                         "ffmpeg parameters": {
