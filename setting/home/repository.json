@@ -1,0 +1,59 @@
+{
+    "enumeration": {
+        "temporary workspace": {
+            "element": {
+                "alice": {
+                    "host": "alice", 
+                    "path": "/home/lg/.tubo/temp"
+                }, 
+                "pooh": {
+                    "host": "pooh", 
+                    "path": "/home/lg/.tubo/temp"
+                }
+            }
+        }, 
+        "volume": {
+            "element": {
+                "croton": {
+                    "host": "alice", 
+                    "path": "/media/croton"
+                }, 
+                "denver": {
+                    "host": "alice", 
+                    "path": "/media/denver"
+                }, 
+                "haifa": {
+                    "host": "alice", 
+                    "path": "/media/haifa"
+                }, 
+                "oakland": {
+                    "host": "alice", 
+                    "path": "/media/oakland"
+                }, 
+                "portland": {
+                    "host": "pooh", 
+                    "path": "/media/portland"
+                }, 
+                "seattle": {
+                    "host": "pooh", 
+                    "path": "/media/seattle"
+                }, 
+                "vancouver": {
+                    "host": "alice", 
+                    "path": "/media/vancouver"
+                }
+            }
+        }
+    }, 
+    "repository": {
+        "home": {
+            "mongodb": {
+                "database": "tubo", 
+                "host": "pooh"
+            }
+        }
+    }, 
+    "system": {
+        "repository": "home"
+    }
+}
