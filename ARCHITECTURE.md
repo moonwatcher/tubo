@@ -45,7 +45,7 @@ From the bottom up:
 5. **Resource** (`material.py:9`) ties one file to its crawled record and to its knowledge.
 6. **Queue, Job, Task** (`jobqueue.py:301`, `jobqueue.py:545`, `jobqueue.py:827`) do the work on files.
 7. **Command** (`command.py:14`) runs outside programs.
-8. The front ends are `tubo.py` (command line), `tubodev.py` (the same with the actions for development), `tubod.py` (daemon) and `rest.py` (web API).
+8. The front ends are `tubo.py` (command line), `tubod.py` (daemon) and `rest.py` (web API).
 
 ## 3. Configuration
 
@@ -68,6 +68,18 @@ Later files merge over earlier ones:
 `merge_element` (`environment.py:859`) merges dictionaries key by key, **extends** lists, and replaces plain values. Anything with `enabled: false` is dropped, and lists whose members have an `order` are sorted by it. Where only some have one, those without come first, in the order they were written, so a high order marks a fallback. Core uses 1000 for that.
 
 This is how modules plug into core without core knowing them. Core declares an empty rule such as `rule/genealogy/home/uri` (`module/core/configuration/rule.json:24`). Multimedia adds branches for movies, episodes and music. Bio adds flowcells, lanes and libraries to the same rule.
+
+When a node says `extend` it is different: a list it declares **replaces** the one it would inherit, as section 4 explains. So anything that should add up in both cases is a dictionary, with names. The actions of an interface are kept that way.
+
+### Interfaces
+
+An interface is a menu: the commands that are available and their options. There are four, `default`, `development`, `daemon` and `rest`. `development` extends `default`, so it has every command the modules add there, and its own: clear, backup, restore, export and import.
+
+The setting `interface` in `system` picks the one the command line uses. `TUBO_HOME` picks the folder the settings come from, so a folder for development can have its own menu, and its own database too:
+
+```
+{ "system": { "interface": "development" } }
+```
 
 ### Volumes
 
@@ -281,7 +293,7 @@ Local is the other one to keep: it comes back empty, because nothing else holds 
 
 ### Clearing
 
-`python3 tubodev.py clear` deletes everything tubo can make again: the answers of the sources, knowledge and assets. It is for development, when a change in the configuration makes what is stored out of date.
+`tubo clear` deletes everything tubo can make again: the answers of the sources, knowledge and assets. It is in the `development` interface (section 3), for when a change in the configuration makes what is stored out of date.
 
 - **Homes and corrections stay.** `--local` and `--home` delete them, and have to be asked for.
 - **The records of crawled files stay** too, because finding the files again takes a crawl. `--resource` deletes them. So does `--home`, since those records name their home by number.
@@ -290,7 +302,7 @@ Local is the other one to keep: it comes back empty, because nothing else holds 
 
 A table that holds something that can't be made again says so in `table.json`, with `keep` naming the option that clears it. A table without it is cleared, so a new table filled in by hand has to have one.
 
-`tubodev.py` is the command line with the `development` interface, as `tubod.py` is with `daemon`. The normal `tubo.py` has no `clear`. **Tested** (`tests/test_documents.py`), and with the real program: 153 homes before and after, and the page of a movie was made again.
+**Tested** (`tests/test_documents.py`), and with the real program: 153 homes before and after, and the page of a movie was made again.
 
 ### Two leaves: knowledge and asset
 

@@ -89,8 +89,8 @@
                 }
             }, 
             "section": {
-                "action": [
-                    {
+                "action": {
+                    "prepare": {
                         "argument": [
                             "scan path", 
                             "kind", 
@@ -104,11 +104,10 @@
                             "language"
                         ], 
                         "instruction": {
-                            "help": "explode streams and repack", 
-                            "name": "prepare"
+                            "help": "explode streams and repack"
                         }
                     }, 
-                    {
+                    "transcode": {
                         "argument": [
                             "scan path", 
                             "kind", 
@@ -144,11 +143,10 @@
                             }
                         ], 
                         "instruction": {
-                            "help": "transcode files to preset", 
-                            "name": "transcode"
+                            "help": "transcode files to preset"
                         }
                     }, 
-                    {
+                    "update": {
                         "argument": [
                             "scan path", 
                             "kind", 
@@ -162,12 +160,10 @@
                             "language"
                         ], 
                         "instruction": {
-                            "help": "update container streams", 
-                            "name": "update"
-                        }, 
-                        "name": "update"
+                            "help": "update container streams"
+                        }
                     }, 
-                    {
+                    "tag": {
                         "argument": [
                             "scan path", 
                             "preset", 
@@ -177,11 +173,10 @@
                             "language"
                         ], 
                         "instruction": {
-                            "help": "update container metadata", 
-                            "name": "tag"
+                            "help": "update container metadata"
                         }
                     }, 
-                    {
+                    "explode": {
                         "argument": [
                             "scan path", 
                             "preset", 
@@ -191,11 +186,10 @@
                             "crawl"
                         ], 
                         "instruction": {
-                            "help": "explode streams from container", 
-                            "name": "explode"
+                            "help": "explode streams from container"
                         }
                     }, 
-                    {
+                    "pack": {
                         "argument": [
                             "scan path", 
                             "kind", 
@@ -209,11 +203,10 @@
                             "language"
                         ], 
                         "instruction": {
-                            "help": "pack streams into a container", 
-                            "name": "pack"
+                            "help": "pack streams into a container"
                         }
                     }, 
-                    {
+                    "optimize": {
                         "argument": [
                             "scan path", 
                             "sync", 
@@ -221,11 +214,10 @@
                             "recursive"
                         ], 
                         "instruction": {
-                            "help": "optimize file structure", 
-                            "name": "optimize"
+                            "help": "optimize file structure"
                         }
                     }
-                ], 
+                }, 
                 "instruction": {
                     "description": "", 
                     "dest": "action", 

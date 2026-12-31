@@ -379,13 +379,13 @@ class Configuration(object):
                 version = ' '.join([version, self.state['system']['tubo version comment']])
 
         for key, interface in self.state['interface'].items():
-            if 'version' in interface['prototype'] and 'parameter' in interface['prototype']['version']:
+            if 'version' in interface.get('prototype', {}) and 'parameter' in interface['prototype']['version']:
                 interface['prototype']['version']['parameter']['version'] = '%(prog)s {}'.format(version)
         node['system']['tubo version'] = version 
 
         # update interfaces with the version string
         for key, interface in self.state['interface'].items():
-            if 'version' in interface['prototype'] and 'parameter' in interface['prototype']['version']:
+            if 'version' in interface.get('prototype', {}) and 'parameter' in interface['prototype']['version']:
                 node['interface'][key] = {
                    'prototype': {
                         'version': {

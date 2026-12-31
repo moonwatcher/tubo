@@ -46,6 +46,17 @@ class Inheritance(unittest.TestCase):
         s = extend(c={'extend': 'b', 'z': 3}, b={'extend': 'a', 'y': 2}, a={'x': 1})
         self.assertEqual(s['c'], {'x': 1, 'y': 2, 'z': 3})
 
+    def test_a_child_adds_to_the_actions_every_module_gave_the_parent(self):
+        # a list would be replaced, so what adds up is named and kept in a dictionary
+        configuration = Configuration.__new__(Configuration)
+        section = {}
+        for module in (
+            { 'default': { 'action': { 'get': {}, 'drop': {} } }, 'development': { 'extend': 'default', 'action': { 'clear': {} } } },
+            { 'default': { 'action': { 'tag': {} } } }): section = configuration.merge_element(section, module)
+        configuration.apply_inheritance('interface', section)
+        self.assertEqual(list(section['default']['action']), ['get', 'drop', 'tag'])
+        self.assertEqual(list(section['development']['action']), ['get', 'drop', 'tag', 'clear'])
+
     def test_an_undefined_parent_is_an_error(self):
         with self.assertRaises(ConfigurationError): extend(credit={'extend': 'person'})
 

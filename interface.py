@@ -32,8 +32,8 @@ class CommandLineParser(object):
         if self.sectioned:
             # Add individual command sections
             sub = self.parser.add_subparsers(**self.node['section']['instruction'])
-            for action in self.node['section']['action']:
-                action_parser = sub.add_parser(**action['instruction'])
+            for name, action in self.node['section']['action'].items():
+                action_parser = sub.add_parser(name, **action['instruction'])
                 if 'argument' in action:
                     for argument in action['argument']:
                         add_argument(action_parser, argument)
