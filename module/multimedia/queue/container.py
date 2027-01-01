@@ -85,12 +85,13 @@ class ContainerTask(ResourceTask):
         return self.claim(self.produce(origin, override), self.ontology['overwrite'] or override['routing type'] == 'fragment')
 
     def volume(self, resource):
-        # a piece is in the temporary workspace, but belongs with the file it came from
-        volume = resource.origin['volume']
-        if volume is None:
+        # A piece is in the temporary workspace, but belongs with the file it came from. That file is asked first,
+        # because a piece is not on any volume and would only get the default one
+        if resource.origin['resource path digest'] is not None:
             for sibling in Transform(resource, self.context).space():
-                if sibling.location['path digest'] == resource.origin['resource path digest']: volume = sibling.location['volume']
-        return volume
+                if sibling.location['path digest'] == resource.origin['resource path digest'] and sibling.location['volume'] is not None:
+                    return sibling.location['volume']
+        return resource.origin['volume']
 
     def claim(self, product, overwrite):
         if not product.path:

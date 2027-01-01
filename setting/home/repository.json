@@ -53,6 +53,20 @@
             }
         }
     }, 
+    "rule": {
+        "rule/genealogy/volume": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "volume", 
+                            "value": "portland"
+                        }
+                    ]
+                }
+            ]
+        }
+    }, 
     "system": {
         "repository": "home"
     }

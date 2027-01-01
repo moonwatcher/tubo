@@ -99,6 +99,20 @@ What all the machines share: the volumes, a temporary workspace on each machine,
             }
         }
     }, 
+    "rule": {
+        "rule/genealogy/volume": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "volume", 
+                            "value": "portland"
+                        }
+                    ]
+                }
+            ]
+        }
+    }, 
     "system": {
         "repository": "home"
     }

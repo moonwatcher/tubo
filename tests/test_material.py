@@ -5,12 +5,15 @@ Which files take part in an action, and in what order they are preferred.
 Run with: python3 tests/test_material.py
 """
 
+import collections
 import json
 import logging
 import os
 import sys
 import tempfile
+import types
 import unittest
+import unittest.mock
 
 # appended, not inserted: the project must not hide modules python itself needs
 sys.path.append(os.environ.get('TUBO_SOURCE') or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -90,6 +93,16 @@ class Material(unittest.TestCase):
         for branch in named:
             for expression in [ branch['match']['expression'] ] + [ d['expression'] for d in branch['decode'] ]:
                 self.assertIn('(?-i:{})'.format(known), expression)
+
+    def test_a_piece_goes_to_the_volume_of_its_file(self):
+        def resource(**node): return types.SimpleNamespace(origin=collections.defaultdict(lambda: None, node), location=collections.defaultdict(lambda: None, node))
+        film = resource(**{ 'path digest': 'f' * 40, 'volume': 'seattle' })
+        task = types.SimpleNamespace(context=None)
+        with unittest.mock.patch.object(Transform, 'space', lambda self: [ film ]), unittest.mock.patch.object(Transform, '__init__', lambda self, *o: None):
+            # the default volume must not hide where the file is
+            self.assertEqual(ContainerTask.volume(task, resource(**{ 'resource path digest': 'f' * 40, 'volume': 'portland' })), 'seattle')
+            self.assertEqual(ContainerTask.volume(task, resource(**{ 'resource path digest': 'e' * 40, 'volume': 'portland' })), 'portland')
+            self.assertEqual(ContainerTask.volume(task, film), 'seattle')
 
     def test_every_kind_has_a_class(self):
         for kind, name in (('mkv', 'Matroska'), ('m4v', 'MP4'), ('srt', 'Subtitles'), ('chp', 'TableOfContent'), ('png', 'Image'), ('ac3', 'RawAudio')):
