@@ -183,6 +183,25 @@ class Documents(unittest.TestCase):
         try: self.assertEqual(self.resolver.resolve(article).body['article title'], 'Unforgiven')
         finally: ANSWER.update(saved)
 
+    def test_a_newer_article_replaces_the_one_that_was_kept(self):
+        from datetime import datetime, timedelta
+        article = '/c/en/wikipedia/movie/Q104123'
+        context = { 'task execution': { 'started': datetime.utcnow() + timedelta(days=1), 'task': { 'sync': True } } }
+        before = self.resolver.resolve(article).body['article introduction']
+        address = [ k for k in ANSWER if 'explaintext' in k ][0]
+        saved = ANSWER.pop(address)
+        try:
+            # without an answer the old one stays
+            self.assertEqual(self.resolver.resolve(article, None, context).body['article introduction'], before)
+            self.assertEqual(self.resolver.resolve(article).body['article introduction'], before)
+            ANSWER[address] = { 'query': { 'pages': [ { 'title': 'Unforgiven', 'fullurl': 'https://en.wikipedia.org/wiki/Unforgiven', 'extract': 'Newer.' } ] } }
+            self.assertEqual(self.resolver.resolve(article).body['article introduction'], before)
+            self.assertEqual(self.resolver.resolve(article, None, context).body['article introduction'], 'Newer.')
+        finally: ANSWER[address] = saved
+        body = self.resolver.resolve(article).body
+        self.assertEqual((body['article introduction'], body['article plot']), ('Newer.', None))
+        self.assertEqual(self.count('wikipedia_movie'), 1)
+
     def test_a_work_without_an_article_has_none(self):
         self.assertIsNone(self.resolver.resolve('/c/he/wikipedia/movie/Q104123'))
         self.assertEqual(self.count('wikipedia_movie'), 0)
