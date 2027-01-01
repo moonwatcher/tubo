@@ -2685,6 +2685,58 @@
                 }
             ], 
             "namespace": "ns/knowledge/tv/show"
+        }, 
+        "wikipedia/movie": {
+            "collection": "wikipedia_movie", 
+            "index": [
+                {
+                    "key": [
+                        [
+                            "head.canonical", 
+                            1
+                        ]
+                    ], 
+                    "name": "canonical", 
+                    "unique": true
+                }, 
+                {
+                    "key": [
+                        [
+                            "head.alternate", 
+                            1
+                        ]
+                    ], 
+                    "name": "alternate", 
+                    "unique": true
+                }
+            ], 
+            "namespace": "ns/knowledge/article"
+        }, 
+        "wikipedia/tv/show": {
+            "collection": "wikipedia_tv_show", 
+            "index": [
+                {
+                    "key": [
+                        [
+                            "head.canonical", 
+                            1
+                        ]
+                    ], 
+                    "name": "canonical", 
+                    "unique": true
+                }, 
+                {
+                    "key": [
+                        [
+                            "head.alternate", 
+                            1
+                        ]
+                    ], 
+                    "name": "alternate", 
+                    "unique": true
+                }
+            ], 
+            "namespace": "ns/knowledge/article"
         }
     }
 }

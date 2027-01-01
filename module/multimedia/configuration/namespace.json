@@ -1,5 +1,32 @@
 {
     "namespace": {
+        "ns/knowledge/article": {
+            "default": {
+                "wikipedia": null
+            }, 
+            "element": {
+                "article introduction": {
+                    "wikipedia": "introduction"
+                }, 
+                "article plot": {
+                    "wikipedia": "plot"
+                }, 
+                "article text": {
+                    "wikipedia": "text"
+                }, 
+                "article title": {
+                    "wikipedia": "title"
+                }, 
+                "language": null, 
+                "wikipedia url": {
+                    "wikipedia": "url"
+                }
+            }, 
+            "synonym": [
+                "keyword", 
+                "wikipedia"
+            ]
+        }, 
         "ns/knowledge/certification": {
             "default": {
                 "tmdb": null
@@ -448,6 +475,9 @@
                 "narrative locations": {
                     "wikidata": "narrative_location"
                 }, 
+                "nominations": {
+                    "wikidata": "nominated_for"
+                }, 
                 "original movie title": {
                     "tmdb": "original_title"
                 }, 
@@ -487,7 +517,8 @@
                     "rottentomatoes": "critics_rating"
                 }, 
                 "rotten tomatoes critics score": {
-                    "rottentomatoes": "critics_score"
+                    "rottentomatoes": "critics_score", 
+                    "wikidata": "critics_score"
                 }, 
                 "rotten tomatoes reviews": {
                     "rottentomatoes": "reviews"
@@ -1446,6 +1477,9 @@
                 "networks": {
                     "tmdb": "networks"
                 }, 
+                "nominations": {
+                    "wikidata": "nominated_for"
+                }, 
                 "people": {
                     "namespace": "ns/knowledge/credit/person"
                 }, 
@@ -1458,6 +1492,9 @@
                     "tmdb": "first_air_date"
                 }, 
                 "release year": null, 
+                "rotten tomatoes critics score": {
+                    "wikidata": "critics_score"
+                }, 
                 "runtime": null, 
                 "simple tv show name": null, 
                 "time periods": {

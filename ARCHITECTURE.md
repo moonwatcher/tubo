@@ -255,7 +255,7 @@ Asking is therefore enough. Nothing is imported in advance, and each answer is k
 - **Fragment** reads files that hold a single stream: subtitles, chapters, audio and pictures.
 - **Medium** lists the files of a home.
 - **Crawlers** open a file. For a symlink they use the record of its target.
-- **TMDb, iTunes, Rotten Tomatoes and Wikidata** fetch from outside. Rotten Tomatoes has closed the service this uses, so it never answers.
+- **TMDb, iTunes, Rotten Tomatoes, Wikidata and Wikipedia** fetch from outside. Rotten Tomatoes has closed the service this uses, so it never answers.
 
 ### Preparing the answer of a source
 
@@ -600,12 +600,13 @@ Changes so far:
 21. **Crawlers and actions** work (section 12).
 22. **Wikidata is a source,** `/c/{language}/wikidata/movie/{wikidata id}`, and the same for shows. It gives the Wikipedia article, where a work was filmed and is set, its period, awards, subjects and what it is based on. It has no iTunes ids, on purpose. Records of TMDb's outside ids that were stored before this change have to be dropped once, or the Wikidata id in them isn't seen.
 23. **A movie in a collection** has a page again. The movie expanded its collection and the collection its movies, until Python gave up. The collection inside a movie now has a namespace of its own, `ns/knowledge/movie/collection`, the way a credit inside a person does.
+24. **Wikipedia is a source that is only used on request,** `/c/{language}/wikipedia/movie/{wikidata id}`, and the same for shows. The record has the title, the address, the introduction, the plot and the whole article as text. No document names it as a source, so nothing fetches it until somebody asks for its address, and then it is kept. This is what a button on the website should do. `resolver.locate` says whether a record is already there, without fetching it. An article in which no heading is in the list `plot heading` of the service has no plot; the list is in English. A page that shows the text has to credit Wikipedia and link to the article. Wikidata also gives `nominations` and `rotten tomatoes critics score` now, the newest one it has.
 
 `ns/tmdb/movie/people` is not an extension. It has only what TMDb's credits answer contains.
 
 ### Running the tests
 
-`python3 tests/test_deduction.py` and the others run by themselves. `tests/test_documents.py` needs a MongoDB and is skipped without one. Set `TUBO_TEST_MONGODB` to its host. It uses a database named `tubo_automatic_test` and deletes it. None of the tests needs the internet. There are 59.
+`python3 tests/test_deduction.py` and the others run by themselves. `tests/test_documents.py` needs a MongoDB and is skipped without one. Set `TUBO_TEST_MONGODB` to its host. It uses a database named `tubo_automatic_test` and deletes it. None of the tests needs the internet. There are 82.
 
 ## 14. Answers and open questions
 

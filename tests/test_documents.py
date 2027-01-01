@@ -54,9 +54,15 @@ ANSWER = {
         'claims': {
             'P345': [ { 'rank': 'normal', 'mainsnak': { 'datavalue': { 'value': 'tt0105695' } } } ],
             'P915': [ { 'rank': 'normal', 'mainsnak': { 'datavalue': { 'value': { 'id': i } } } } for i in ('Q1951', 'Q2') ]
-                  + [ { 'rank': 'deprecated', 'mainsnak': { 'datavalue': { 'value': { 'id': 'Q3' } } } }, { 'rank': 'normal', 'mainsnak': {} } ]
+                  + [ { 'rank': 'deprecated', 'mainsnak': { 'datavalue': { 'value': { 'id': 'Q3' } } } }, { 'rank': 'normal', 'mainsnak': {} } ],
+            'P444': [ { 'rank': 'normal', 'mainsnak': { 'datavalue': { 'value': value } }, 'qualifiers': {
+                'P447': [ { 'datavalue': { 'value': { 'id': reviewer } } } ], 'P585': [ { 'datavalue': { 'value': { 'time': date } } } ] } }
+                for value, reviewer, date in (('8.8/10', 'Q105584', '+2026-02-01'), ('96%', 'Q105584', '+2026-01-11'), ('95%', 'Q105584', '+2020-01-11'), ('50%', 'Q1', '+2026-03-01')) ]
         }
     } } },
+    'w/api.php?action=query&explaintext=1&exsectionformat=wiki&format=json&formatversion=2&inprop=url&prop=extracts%7Cinfo&redirects=1&titles=Unforgiven': {
+        'query': { 'pages': [ { 'title': 'Unforgiven', 'fullurl': 'https://en.wikipedia.org/wiki/Unforgiven',
+            'extract': 'A film.\nA western.\n\n\n== Plot ==\nIn Big Whiskey.\n\n\n== Production ==\n\n\n=== Filming ===\nIn Alberta.' } ] } },
     'w/api.php?action=wbgetentities&format=json&ids=Q1951%7CQ2&languages=en%7Cmul&props=labels': { 'entities': {
         'Q1951': { 'labels': { 'en': { 'value': 'Alberta' } } }, 'Q2': { 'labels': {} } } },
     'w/api.php?action=wbgetentities&format=json&ids=Q1951%7CQ2&languages=he%7Cen%7Cmul&props=labels': { 'entities': {
@@ -156,6 +162,30 @@ class Documents(unittest.TestCase):
         self.assertEqual((english['filming locations'], hebrew['filming locations']), (['Alberta'], ['אלברטה']))
         self.assertEqual(english['wikipedia url'], 'https://en.wikipedia.org/wiki/Unforgiven')
         self.assertEqual(english['tagline'], 'tag in en')
+
+    def test_wikidata_has_the_newest_score_of_the_critics(self):
+        self.assertEqual(self.resolver.resolve(self.english).body['rotten tomatoes critics score'], 96)
+
+    def test_an_article_is_fetched_only_when_asked_for_and_then_kept(self):
+        article = '/c/en/wikipedia/movie/Q104123'
+        self.resolver.resolve(self.english)
+        self.assertFalse(self.exists(article))
+        body = self.resolver.resolve(article).body
+        self.assertEqual((body['article title'], body['article introduction'], body['article plot']), ('Unforgiven', 'A film.\nA western.', 'In Big Whiskey.'))
+        self.assertIn('In Alberta.', body['article text'])
+        self.assertEqual(body['wikipedia url'], 'https://en.wikipedia.org/wiki/Unforgiven')
+        self.assertTrue(self.exists(article))
+        # it doesn't disturb what is already known
+        self.assertTrue(self.exists(self.english))
+        # and it is not asked for again
+        saved = ANSWER.copy()
+        ANSWER.clear()
+        try: self.assertEqual(self.resolver.resolve(article).body['article title'], 'Unforgiven')
+        finally: ANSWER.update(saved)
+
+    def test_a_work_without_an_article_has_none(self):
+        self.assertIsNone(self.resolver.resolve('/c/he/wikipedia/movie/Q104123'))
+        self.assertEqual(self.count('wikipedia_movie'), 0)
 
     def test_a_correction_is_the_last_word_and_the_rest_stays(self):
         self.correct(movie_title='Mine')

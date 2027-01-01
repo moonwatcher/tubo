@@ -5112,6 +5112,64 @@
             }, 
             "match": "^/c/[a-z]{2}/wikidata/.*$", 
             "remote base": "https://www.wikidata.org"
+        }, 
+        "wikipedia": {
+            "branch": {
+                "service/document/wikipedia/movie": {
+                    "index": [
+                        "wikidata movie id", 
+                        "language", 
+                        "imdb movie id", 
+                        "tmdb movie id"
+                    ], 
+                    "match": [
+                        {
+                            "depend": "/c/{language}/wikidata/movie/{wikidata movie id}", 
+                            "filter": "^/c/(?P<language>[a-z]{2})/wikipedia/movie/(?P<wikidata_movie_id>Q[0-9]+)$"
+                        }
+                    ], 
+                    "resolvable": [
+                        {
+                            "canonical": true, 
+                            "format": "/c/{language}/wikipedia/movie/{wikidata movie id}"
+                        }
+                    ], 
+                    "table": "wikipedia/movie"
+                }, 
+                "service/document/wikipedia/tv/show": {
+                    "index": [
+                        "wikidata tv show id", 
+                        "language", 
+                        "imdb tv show id", 
+                        "tmdb tv show id"
+                    ], 
+                    "match": [
+                        {
+                            "depend": "/c/{language}/wikidata/tv/show/{wikidata tv show id}", 
+                            "filter": "^/c/(?P<language>[a-z]{2})/wikipedia/tv/show/(?P<wikidata_tv_show_id>Q[0-9]+)$"
+                        }
+                    ], 
+                    "resolvable": [
+                        {
+                            "canonical": true, 
+                            "format": "/c/{language}/wikipedia/tv/show/{wikidata tv show id}"
+                        }
+                    ], 
+                    "table": "wikipedia/tv/show"
+                }
+            }, 
+            "implementation": {
+                "class": "module.multimedia.service.wikipedia.WikipediaHandler"
+            }, 
+            "match": "^/c/[a-z]{2}/wikipedia/.*$", 
+            "plot heading": [
+                "plot", 
+                "premise", 
+                "synopsis", 
+                "plot summary", 
+                "plot synopsis"
+            ], 
+            "remote base": "https://{language}.wikipedia.org"
         }
     }
 }

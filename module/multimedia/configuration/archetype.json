@@ -39,6 +39,18 @@
             "description": "Person responsible for non-photographic artwork used with content", 
             "type": "string"
         }, 
+        "article introduction": {
+            "type": "string"
+        }, 
+        "article plot": {
+            "type": "string"
+        }, 
+        "article text": {
+            "type": "string"
+        }, 
+        "article title": {
+            "type": "string"
+        }, 
         "artist name": {
             "atom": "@ART", 
             "type": "string"
@@ -816,6 +828,10 @@
         }, 
         "noise reduction": {
             "type": "integer"
+        }, 
+        "nominations": {
+            "plural": true, 
+            "type": "string"
         }, 
         "occupation": {
             "namespace": "ns/knowledge/occupation", 
