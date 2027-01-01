@@ -68,6 +68,29 @@ class Material(unittest.TestCase):
         for name, kind in (('unforgiven 1992.09000000000014.mkv', 'mkv'), ('unforgiven 1992.he.09000000000014.srt', 'srt'), ('tmdb33 whatever.mkv', 'mkv')):
             self.assertEqual(self.location(basename=name, dirname='/x')['kind'], kind)
 
+    def test_kind_of_a_loose_file_is_a_closed_list(self):
+        piece = 'a' * 40
+        for name, kind in (
+            ('tmdb33 x.flac', 'flac'), ('tmdb33 x.en.truehd', 'truehd'), ('tmdb33 x.jpeg', 'jpg'), ('tmdb33 x.ssa', 'ass'),
+            ('tmdb1 s01e02 x.mkv', 'mkv'), ('tvdb1 s01e02 x.mkv', 'mkv'), ('itmf1 s1e2.m4v', 'm4v'), ('itmf1 d1t2 x.flac', 'flac'),
+            ('imdbtt001 x.mkv', 'mkv'), ('itmf5 x.m4v', 'm4v'), (piece + '.en.03.09000000000014.truehd', 'truehd'), (piece + '.03.09000000000014.ac3', 'ac3')):
+            self.assertEqual(self.location(basename=name, dirname='/x')['kind'], kind, name)
+
+        for extension in ('nfo', 'torrent', 'resume', 'part', 'mkv.part', 'm4v.new', 'json', 'x264', '1080p', 'MKV', 'mk', 'mkvx'):
+            for name in ('tmdb33 x.', 'tvdb1 s01e02 x.', 'itmf1 d1t2 x.', 'imdbtt001 x.', piece + '.03.09000000000014.'):
+                location = self.location(basename=name + extension, dirname='/x')
+                for concept in ('kind', 'tmdb movie id', 'tvdb tv show id', 'itunes music album id', 'imdb movie id', 'resource path digest'):
+                    self.assertIsNone(location[concept], name + extension)
+
+    def test_file_name_rules_list_the_known_extensions(self):
+        known = '|'.join(sorted(b['equal']['extension'] for b in env.rule['rule/medium/kind'].branch))
+        named = [ b for b in env.rule['rule/medium/resource/basename/parse'].branch if 'tmdb' in b['match']['expression'] or 'imdb' in b['match']['expression']
+            or 'tvdb' in b['match']['expression'] or 'itmf' in b['match']['expression'] or '{40}' in b['match']['expression'] ]
+        self.assertEqual(len(named), 8)
+        for branch in named:
+            for expression in [ branch['match']['expression'] ] + [ d['expression'] for d in branch['decode'] ]:
+                self.assertIn('(?-i:{})'.format(known), expression)
+
     def test_every_kind_has_a_class(self):
         for kind, name in (('mkv', 'Matroska'), ('m4v', 'MP4'), ('srt', 'Subtitles'), ('chp', 'TableOfContent'), ('png', 'Image'), ('ac3', 'RawAudio')):
             location = Ontology(env, 'ns/service/genealogy', { 'kind': kind })

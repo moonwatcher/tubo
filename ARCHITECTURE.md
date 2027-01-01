@@ -413,6 +413,8 @@ The canonical forms for media are:
 - `{volume}/music/{kind}/{profile}/{album id}/{disc}/...`
 - `{volume}/tv show/{kind}/{profile}/{show}.{show umid}/{disc}.{season umid}/{show} s01e02 {title}.{umid}.{kind}`
 
+The kind of a file is a closed list, the extensions in `rule/medium/kind`, which also says that `jpeg` is `jpg` and `ssa` is `ass`. A loose file named by an id, such as `tmdb33 whatever.mkv`, and an extracted piece are recognized only with one of those extensions, in lower case. Anything else, such as `.nfo`, `.torrent` or a folder with a dot in its name, isn't a file tubo knows. The list is repeated in the expressions of `rule/medium/resource/basename/parse`, and a test checks that they agree.
+
 The path is made of a folder and a name, each deduced by a rule for the kind of place it is in: `canonic` for the library, `fragment` for the temporary workspace. This is the way core does it. The multimedia rules still used an older vocabulary, so no path could be deduced for a movie.
 
 A piece extracted from a file has the digest of the path it came from in its name, plus its language and track number, for example `a23c...bb26.he.04.09000000000014.srt`.
