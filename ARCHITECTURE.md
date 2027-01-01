@@ -274,6 +274,8 @@ The TMDb, iTunes and Wikidata handlers support it. A new source calls it in its 
 
 **You said:** this is fundamental. Almost every record has a rule that generates it, probably recursively from other records. So an update is simply deleting the record you want refreshed. The next request regenerates it.
 
+**A refresh is weaker than deleting.** `get --refresh` asks for a new answer first, and replaces the stored source only when a whole one arrived. Without one, the old source stays, and a page made from it can always be made again. `drop` deletes first, and is for getting rid of something. **Tested** (`tests/test_documents.py`): each outside address is silenced in turn, and then all of them, and no source is lost.
+
 **You also said** deleting should cascade, to keep things sane. Every source now names what is built from it in `dependency`, so deleting a source drops the knowledge made from it, and what was made from that.
 
 - A source with no language in its address, such as the images, drops the page in every language. One with a language drops only its own.
@@ -606,7 +608,7 @@ Changes so far:
 
 ### Running the tests
 
-`python3 tests/test_deduction.py` and the others run by themselves. `tests/test_documents.py` needs a MongoDB and is skipped without one. Set `TUBO_TEST_MONGODB` to its host. It uses a database named `tubo_automatic_test` and deletes it. None of the tests needs the internet. There are 83.
+`python3 tests/test_deduction.py` and the others run by themselves. `tests/test_documents.py` needs a MongoDB and is skipped without one. Set `TUBO_TEST_MONGODB` to its host. It uses a database named `tubo_automatic_test` and deletes it. None of the tests needs the internet. There are 84.
 
 ## 14. Answers and open questions
 

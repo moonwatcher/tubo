@@ -92,6 +92,9 @@ class WikidataHandler(ResourceHandler):
         if score is not None: result['critics_score'] = score
 
         label = self.label(sorted(set([ i for value in item.values() for i in value ])), language)
+        # half an answer is not better than the whole one that may already be stored
+        if label is None: return None
+
         for key, value in item.items():
             name = [ label[i] for i in value if i in label ]
             if name: result[key] = name
@@ -114,7 +117,8 @@ class WikidataHandler(ResourceHandler):
             answer = self.ask('{}/w/api.php?{}'.format(self.node['remote base'], urlencode({
                 'action': 'wbgetentities', 'format': 'json', 'props': 'labels', 'languages': '|'.join(dict.fromkeys([ language, 'en', 'mul' ])), 'ids': '|'.join(item[start:start + 50])
             })))
-            for key, entity in ((answer or {}).get('entities') or {}).items():
+            if answer is None or 'entities' not in answer: return None
+            for key, entity in answer['entities'].items():
                 for l in (language, 'en', 'mul'):
                     if l in entity.get('labels', {}):
                         result[key] = entity['labels'][l]['value']

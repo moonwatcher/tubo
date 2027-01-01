@@ -202,6 +202,40 @@ class Documents(unittest.TestCase):
         self.assertEqual((body['article introduction'], body['article plot']), ('Newer.', None))
         self.assertEqual(self.count('wikipedia_movie'), 1)
 
+    def refresh(self, uri):
+        from datetime import datetime, timedelta
+        return self.resolver.resolve(uri, None, { 'task execution': { 'started': datetime.utcnow() + timedelta(days=1), 'task': { 'sync': True } } })
+
+    def sources(self):
+        # what came from outside or by hand. Everything else is made from it
+        database = self.env.repository.database
+        return { d['head']['canonical']: json.dumps(d['body'], sort_keys=True, default=str)
+            for n in database.list_collection_names() for d in database[n].find({}) if 'head' in d and d['head']['canonical'].startswith('/c/') }
+
+    def test_a_refresh_without_an_answer_loses_nothing(self):
+        self.correct(movie_title='Mine')
+        article = '/c/en/wikipedia/movie/Q104123'
+        def page():
+            # made again from what is stored
+            self.resolver.remove(self.english)
+            return json.dumps(self.resolver.resolve(self.english).body, sort_keys=True, default=str)
+        self.resolver.resolve(article)
+        known, before = page(), self.sources()
+        saved = ANSWER.copy()
+        lost = {}
+        for silent in [ [ k ] for k in saved ] + [ list(saved) ]:
+            for k in silent: del ANSWER[k]
+            try:
+                for uri in (self.english, article): self.refresh(uri)
+                after = self.sources()
+                name = silent[0] if len(silent) == 1 else 'all of them'
+                for k in before:
+                    if before[k] != after.get(k): lost[name, k] = (before[k], after.get(k))
+                if page() != known: lost[name, 'page'] = True
+            finally: ANSWER.update(saved)
+            for uri in (self.english, article): self.refresh(uri)
+        self.assertEqual(lost, {})
+
     def test_a_work_without_an_article_has_none(self):
         self.assertIsNone(self.resolver.resolve('/c/he/wikipedia/movie/Q104123'))
         self.assertEqual(self.count('wikipedia_movie'), 0)
