@@ -6622,7 +6622,7 @@
                     ], 
                     "equal": {
                         "action": "copy", 
-                        "host": "vito"
+                        "host": "alice"
                     }, 
                     "requires": [
                         "action", 
@@ -6638,7 +6638,7 @@
                     ], 
                     "equal": {
                         "action": "move", 
-                        "host": "vito"
+                        "host": "alice"
                     }, 
                     "requires": [
                         "action", 
@@ -6654,7 +6654,7 @@
                     ], 
                     "equal": {
                         "action": "delete", 
-                        "host": "vito"
+                        "host": "alice"
                     }, 
                     "requires": [
                         "action", 
@@ -6670,7 +6670,7 @@
                     ], 
                     "equal": {
                         "action": "prepare", 
-                        "host": "vito"
+                        "host": "alice"
                     }, 
                     "requires": [
                         "action", 
@@ -6686,7 +6686,7 @@
                     ], 
                     "equal": {
                         "action": "optimize", 
-                        "host": "vito"
+                        "host": "alice"
                     }, 
                     "requires": [
                         "action", 

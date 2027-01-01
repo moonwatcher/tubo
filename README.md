@@ -41,113 +41,66 @@ in those it will look for the `repository.json`, `host.json` and `setting.json` 
 
 repository.json
 ===============
+What all the machines share: the volumes, a temporary workspace on each machine, and the database. This is `setting/home/repository.json`:
+
 ```json
 {
-    "system": {
-        "repository": "nyu"
-    },
-    "rule": {
-        "rule/genealogy/profile": {
-            "branch": [
-                {
-                    "apply": [
-                        {
-                            "property": "profile", 
-                            "value": "unfiltered"
-                        }
-                    ],
-                    "equal": {
-                        "preset": "unfiltered"
-                    }, 
-                    "requires": [
-                        "preset"
-                    ]
-                },
-                {
-                    "apply": [
-                        {
-                            "property": "profile", 
-                            "value": "filtered"
-                        }
-                    ],
-                    "equal": {
-                        "preset": "filtered"
-                    }, 
-                    "requires": [
-                        "preset"
-                    ]
-                }
-            ]
-        }, 
-        "rule/genealogy/volume": null, 
-        "rule/task/preset": null
-    },
     "enumeration": {
         "temporary workspace": {
             "element": {
-                "babylon": {
-                    "host": "babylon.bio.nyu.edu", 
-                    "path": "/volume/babylon/brooklyn/temp"
+                "alice": {
+                    "host": "alice", 
+                    "path": "/home/lg/.tubo/temp"
                 }, 
-                "aduae190": {
-                    "host": "aduae190-lap.abudhabi.nyu.edu", 
-                    "path": "/home/tubo/temp"
-                },
-                "albireo": {
-                    "host": "albireo.bio.nyu.edu", 
-                    "path": "/volume/albireo/waverly/temp"
+                "pooh": {
+                    "host": "pooh", 
+                    "path": "/home/lg/.tubo/temp"
                 }
             }
-        },
+        }, 
         "volume": {
             "element": {
-                "alpha": {
-                    "host": "babylon.bio.nyu.edu", 
-                    "path": "/volume/babylon/brooklyn/alpha"
+                "croton": {
+                    "host": "alice", 
+                    "path": "/media/croton"
                 }, 
-                "beta": {
-                    "host": "babylon.bio.nyu.edu", 
-                    "path": "/volume/euphrates/toronto/beta"
+                "denver": {
+                    "host": "alice", 
+                    "path": "/media/denver"
                 }, 
-                "gamma": {
-                    "host": "albireo.bio.nyu.edu", 
-                    "path": "/volume/albireo/waverly/gamma"
-                },
-                "lambda": {
-                    "host": "aduae190-lap.abudhabi.nyu.edu", 
-                    "path": "/home/tubo/lambda"
-                }
-            }
-        },
-        "path homology": {
-            "element": {
-                "brooklyn on babylon": {
-                    "alternate": "/export/data1", 
-                    "host": "babylon.bio.nyu.edu", 
-                    "path": "/volume/babylon/brooklyn"
+                "haifa": {
+                    "host": "alice", 
+                    "path": "/media/haifa"
                 }, 
-                "toronto on babylon": {
-                    "alternate": "/mnt/gencore", 
-                    "host": "babylon.bio.nyu.edu", 
-                    "path": "/volume/euphrates/toronto"
+                "oakland": {
+                    "host": "alice", 
+                    "path": "/media/oakland"
                 }, 
-                "volume on albireo": {
-                    "alternate": "/Volumes", 
-                    "host": "albireo.bio.nyu.edu", 
-                    "path": "/volume/albireo"
+                "portland": {
+                    "host": "pooh", 
+                    "path": "/media/portland"
+                }, 
+                "seattle": {
+                    "host": "pooh", 
+                    "path": "/media/seattle"
+                }, 
+                "vancouver": {
+                    "host": "alice", 
+                    "path": "/media/vancouver"
                 }
             }
         }
-    },
+    }, 
     "repository": {
-        "nyu": {
+        "home": {
             "mongodb": {
                 "database": "tubo", 
-                "host": "babylon.bio.nyu.edu", 
-                "password": "hidden", 
-                "username": "tubo"
+                "host": "pooh"
             }
         }
+    }, 
+    "system": {
+        "repository": "home"
     }
 }
 ```
@@ -157,8 +110,7 @@ host.json
 ```json
 {
     "system": {
-        "cores": 32, 
-        "host": "babylon.bio.nyu.edu"
+        "host": "pooh"
     },
     "rule": {
         "rule/genealogy/profile": null, 
@@ -168,7 +120,7 @@ host.json
                     "apply": [
                         {
                             "property": "volume", 
-                            "value": "alpha"
+                            "value": "portland"
                         }
                     ]
                 }

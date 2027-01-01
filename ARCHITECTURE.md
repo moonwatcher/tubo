@@ -83,7 +83,7 @@ The setting `interface` in `system` picks the one the command line uses. `TUBO_H
 
 ### Volumes
 
-A volume is a named place on a named host, for example `titan` on `multivac`. `apply_volume_routing` (`environment.py:406`) turns the list of volumes into ordinary rules, so "which host" and "which path" are deduced from the volume name like everything else. Moving a volume to another disk is one line of configuration. The current drives are in `setting/home/repository.json`, which goes in the folder `TUBO_SYSTEM_HOME` names. `pooh.json` and `alice.json` say which host this is, and are the `setting.json` of each machine. `setting/mpk` is the old set.
+A volume is a named place on a named host, for example `portland` on `pooh`. `apply_volume_routing` (`environment.py:406`) turns the list of volumes into ordinary rules, so "which host" and "which path" are deduced from the volume name like everything else. Moving a volume to another disk is one line of configuration. The current drives are in `setting/home/repository.json`, which goes in the folder `TUBO_SYSTEM_HOME` names. `pooh.json` and `alice.json` say which host this is, and are the `setting.json` of each machine. `setting/mpk` keeps what is left of the old set: the daemon's service files, the shell profile and the development settings.
 
 ### Cache
 
