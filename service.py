@@ -203,6 +203,9 @@ class Query(object):
             'persistent': None,
         }
 
+        # set when no source knows what was asked for
+        self.unknown = False
+
         if 'api key' in self.handler.node:
             self.genealogy['api key'] = random.choice(self.handler.node['api key'])
             # self.log.debug('api key for {} picked for service {}.'.format(self.genealogy['api key'], self.handler.name))

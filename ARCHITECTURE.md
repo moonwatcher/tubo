@@ -520,16 +520,23 @@ The task (`module/multimedia/queue/container.py`) applies the preset and decides
 
 `prepare` is the only action that chains others.
 
-**You said:** you can run recursively on entire volumes, and nothing that doesn't have to happen, happens. `update`, `tag` and `optimize` leave a file alone when it is already right, and say so in the log. **Tested:** each of them twice on a 5.7 GB film. The second time the file was the same one, with the same date. After one word of a subtitle changed, there was one more `update` and one more `optimize`, and then nothing again. `transcode`, `explode` and `implode` refuse to replace a file without `--overwrite`.
+**You said:** if you run `update` on an entire volume twice in a row, without touching it between the runs, the second should do nothing. The same holds for `tag` and `optimize`:
+
+- The record of a file keeps the date and the size it had when it was read (`modified date`, which the older code took from mediainfo). As long as both are the same the file is not read, and when one differs it is. A subtitle edited by hand is noticed this way.
+- The list of files of a work (`/m/asset`) is only made again when one of its files has a newer record.
+- A work that no source knows gets no home, and leaves no record of corrections behind.
+- What a file should hold is compared with what it holds, and it is only written when they differ.
+- A file the action is not about, like a picture in the same volume, is passed over.
+
+**Tested** on a volume with movies, episodes, subtitles, pictures, music and names that mean nothing. The first `update --download` made 1,194 requests, two for each person in the credits. The second read no file, wrote none, and only put together the lists the last change had dropped. It did make one request, see section 14. On a real film of 5.7 GB, one changed word in a subtitle gave one more `update` and one more `optimize`, and then nothing again. `transcode`, `explode` and `implode` refuse to replace a file without `--overwrite`.
 
 Outside services are asked only for what is missing. **You said:** avoid hammering APIs.
 
-Four rules hold for all of them:
+Three rules hold for all of them:
 
 - A file is never replaced by something made from it, and any other existing file only with `--overwrite`.
 - If two tracks lead to the same file name, the first one makes it and the log says so.
 - What is known about a file is dropped before it is replaced, and read again after it was changed in place.
-- What is known about any other file is used as it is. If you edit a subtitle by hand, `--refresh` (`-R`) reads it again.
 
 `--debug` shows every command and document without changing anything.
 
@@ -661,6 +668,7 @@ Changes so far:
 4. Should a correction by hand be able to belong to one language? Today it applies to all of them.
 5. Where should the slides of a subtitle live, so that they outlive the file?
 6. `tag` still removes the iTunes content id and the xid, because they name the work in the store and not the purchase. Should they stay as well?
+7. When a source says it doesn't know a work, that isn't remembered, so every run asks once more. How long should tubo believe a "no"?
 
 ## 15. What is left
 

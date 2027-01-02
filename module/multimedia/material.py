@@ -11,6 +11,7 @@ from contextlib import contextmanager
 from ontology import Ontology
 from material import Resource
 from command import Command
+from module.multimedia.service.container import modified_date
 from module.multimedia.text import Caption, Menu, CaptionFilter
 from error import *
 
@@ -24,6 +25,22 @@ def fit(picture, limit):
     return argument + [ '-frames:v', '1', '-update', '1' ]
 
 class Container(Resource):
+    @property
+    def node(self):
+        # What is known about a file is used as long as the file is the same, and read again when it is not
+        if self._node is None:
+            node = Resource.node.fget(self)
+            if node is not None and self.context is not None and self.local and self.exists and self.changed(node):
+                self.log.debug('%s has changed', self.path)
+                self.env.resolver.remove(self.uri)
+                self._node = None
+                Resource.node.fget(self)
+        return self._node
+
+    def changed(self, node):
+        meta = (node['body'] or {}).get('meta') or {}
+        return meta.get('modified date') != modified_date(self.path) or meta.get('file size') != os.path.getsize(self.path)
+
     @property
     def body(self):
         if self.node is None:
@@ -55,7 +72,7 @@ class Container(Resource):
             self.env.resolver.save(self.node)
 
     def refresh(self, task):
-        # read the file again, because it was changed in place or is about to be
+        # read the file again, because it was changed in place
         if not task.simulated:
             self.env.resolver.remove(self.uri)
             self._node = None
@@ -64,7 +81,13 @@ class Container(Resource):
     def refuse(self, task):
         raise InvalidResourceError('{} is not possible for {}'.format(task.ontology['action'], self.path))
 
-    explode = implode = transcode = update = tag = optimize = prepare = refuse
+    explode = implode = transcode = prepare = refuse
+
+    def leave(self, task):
+        # a volume holds many kinds of files, and these are only about the mp4 files among them
+        self.log.debug('there is nothing to %s in %s', task.ontology['action'], self.path)
+
+    update = tag = optimize = leave
 
     def run(self, task, name, argument):
         command = Command(name, task.context)
@@ -262,7 +285,6 @@ class MP4(AudioVideo):
         with self.changing(task): self.run(task, 'mp4kit', [ 'optimize', self.path ])
 
     def tag(self, task):
-        self.refresh(task)
         video = [ s for s in self.stream if s['stream kind'] == 'video' ]
         hd = None
         if video:
@@ -276,7 +298,6 @@ class MP4(AudioVideo):
 
     def update(self, task):
         # A new subtitle takes the place of the ones in its language, the other languages stay
-        self.refresh(task)
         stream, language = [], set()
         for pivot in task.transform.pivot:
             for s in pivot.stream:

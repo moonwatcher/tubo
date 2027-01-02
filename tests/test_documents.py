@@ -14,6 +14,7 @@ import logging
 import tempfile
 import time
 import unittest
+import unittest.mock
 
 from types import SimpleNamespace
 
@@ -279,6 +280,50 @@ class Documents(unittest.TestCase):
         self.assertEqual(self.title(self.english), 'Unforgiven')
         self.assertEqual(self.title(self.hebrew), 'בלתי נסלח')
         self.assertEqual(self.resolver.locate('/c/en/tmdb/movie/33').body['movie title'], 'Unforgiven')
+
+    def test_a_work_nobody_knows_leaves_nothing_behind(self):
+        count = lambda: { name: self.env.repository.database[name].count_documents({}) for name in self.env.repository.database.list_collection_names() }
+        before = count()
+        for i in range(2): self.assertIsNone(self.resolver.resolve('/h/movie/tmdb/404'))
+        self.assertEqual(count(), before)
+
+    def test_a_file_is_read_again_only_after_it_changed(self):
+        from datetime import datetime
+        from jobqueue import Scanner
+        from material import Resource
+        from ontology import Ontology
+        from module.multimedia.service.fragment import FragmentHandler
+        path = os.path.join(self.home, 'tmdb33 x.en.srt')
+        slide = '1\n00:00:01,000 --> 00:00:02,000\n{}\n'
+        read, reading = [], FragmentHandler.read
+        def count(handler, query):
+            read.append(query.location['path'])
+            return reading(handler, query)
+
+        def look():
+            # what every run does first
+            location = Scanner(self.env, Ontology(self.env, 'ns/system/scanner', { 'scan path': [ path ] })).results[0]
+            resource = Resource.create(self.env, location, { 'task execution': { 'task': { 'sync': False }, 'started': datetime.utcnow() } })
+            words = str(resource.stream[0]['content'])
+            return words, self.resolver.resolve(location['asset uri'])
+
+        with unittest.mock.patch.object(FragmentHandler, 'read', count):
+            with open(path, 'w') as f: f.write(slide.format('hello'))
+            words, files = look()
+            self.assertIn('hello', words)
+            self.assertEqual(len(files.body['references']), 1)
+            # nothing happened in between, so there is nothing to do
+            self.assertEqual(look(), (words, files))
+            self.assertEqual(len(read), 1)
+
+            # the same size, at another time
+            with open(path, 'w') as f: f.write(slide.format('there'))
+            os.utime(path, (1, 1))
+            words, again = look()
+            self.assertIn('there', words)
+            self.assertNotEqual(again, files)
+            self.assertEqual(look(), (words, again))
+            self.assertEqual(len(read), 2)
 
     def test_a_home_has_no_language(self):
         self.assertNotIn('language', dict(self.movie.genealogy))

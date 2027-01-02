@@ -1,12 +1,19 @@
 # -*- coding: utf-8 -*-
 
 import json
+import os
+
+from datetime import datetime, timedelta
 
 from module.core.service.crawler import CrawlHandler
 from module.multimedia.text import Menu
 from ontology import Ontology
 from command import Command
 from error import *
+
+def modified_date(path):
+    # when a file was last written, as exactly as the database keeps a date
+    return datetime(1970, 1, 1) + timedelta(milliseconds=os.stat(path).st_mtime_ns // 1000000)
 
 class ContainerHandler(CrawlHandler):
     # Describes a file with mp4kit, that already speaks the vocabulary of ns/medium/resource
@@ -15,9 +22,12 @@ class ContainerHandler(CrawlHandler):
 
     def crawl(self, query):
         self.log.debug('crawling %s', query.location['path'])
+        # asked first, so that a file that is written while it is read looks changed the next time
+        modified = modified_date(query.location['path'])
         content = self.read(query)
         body = Ontology(self.env, 'ns/medium/resource')
         body['meta'] = self.adopt('ns/medium/resource/meta', content['meta'])
+        body['meta']['modified date'] = modified
         body['stream'] = []
         for node in content['stream']:
             stream = self.make_stream(query, node)

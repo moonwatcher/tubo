@@ -51,11 +51,16 @@ class ContainerTask(ResourceTask):
                 if self.ontology['action'] == 'update' and self.ontology['download']: self.download(setting)
                 self.transform = Transform(self.resource, self.context)
                 self.transform.apply(setting)
-                if not any([ pivot.stream for pivot in self.transform.pivot ]):
+                if self.ontology['action'] == 'update' and not any([ pivot.stream for pivot in self.transform.pivot ]):
+                    self.log.info('the library has nothing to put in %s', self.resource.path)
+                    self.action = self.rest
+                elif not any([ pivot.stream for pivot in self.transform.pivot ]):
                     raise InvalidResourceError('preset {} finds nothing to {} in {}'.format(self.ontology['preset'], self.ontology['action'], self.resource.path))
 
     def perform(self):
         getattr(self.resource, self.ontology['action'])(self)
+
+    def rest(self): pass
 
     prepare = explode = implode = transcode = update = tag = optimize = perform
 
@@ -324,9 +329,6 @@ MEASURED = set((
 # who bought the file, when, and in which store
 PURCHASE = set(( 'itunes account', 'itunes account type', 'itunes country id', 'purchase date' ))
 
-# two tasks that renew the same list would take it away from each other
-LOOKING = threading.Lock()
-
 class Transform(object):
     # Selects the files and the streams that take part in an action, by the pivot and the transform of a preset
     def __init__(self, resource, context):
@@ -341,13 +343,9 @@ class Transform(object):
     def space(self):
         # every known file of the same work, on this host
         result = []
-        # the list is only a view of what is known about each file, and several tasks may be adding files, so look again
-        uri = self.resource.location['asset uri']
         for attempt in range(10):
-            with LOOKING:
-                self.env.resolver.remove(uri)
-                asset = self.env.resolver.resolve(uri, None, self.context)
-            # a file that was added at this very moment took the list away again
+            asset = self.env.resolver.resolve(self.resource.location['asset uri'], None, self.context)
+            # a file that another task added at this very moment took the list away
             if asset is not None: break
         if asset is not None:
             for reference in asset.body['references'] or ():

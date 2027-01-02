@@ -21,8 +21,13 @@ class HomeHandler(ResourceHandler):
                     query.discover(dependee.genealogy)
                     resolved = True
 
-        if resolved or query.result is not None:
+        query.unknown = not resolved and query.result is None
+        if not query.unknown:
             query.sources.append(Ontology.clone(query.genealogy))
+
+    def collect(self, query):
+        # a work nobody knows gets no home, and then there is nothing to correct by hand either
+        if not query.unknown: ResourceHandler.collect(self, query)
 
     def parse(self, query):
         for source in query.sources:
