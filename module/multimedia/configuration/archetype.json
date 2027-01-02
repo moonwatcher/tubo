@@ -1032,27 +1032,7 @@
         "review url": {
             "type": "string"
         }, 
-        "rotten tomatoes audience rating": {
-            "type": "string"
-        }, 
-        "rotten tomatoes audience score": {
-            "type": "integer"
-        }, 
-        "rotten tomatoes critics consensus": {
-            "type": "string"
-        }, 
-        "rotten tomatoes critics rating": {
-            "type": "string"
-        }, 
         "rotten tomatoes critics score": {
-            "type": "integer"
-        }, 
-        "rotten tomatoes reviews": {
-            "namespace": "ns/knowledge/review", 
-            "plural": true, 
-            "type": "object"
-        }, 
-        "rottentomatoes movie id": {
             "type": "integer"
         }, 
         "routing type": {

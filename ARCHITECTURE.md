@@ -199,7 +199,7 @@ The genealogy is the set of identifiers that say *what this is*: the home id, uu
 Everything has a URI, and the first letter says what kind of thing it is.
 
 - **`/h/` home.** Identity. One per work, person, genre, company, season and so on. It holds the home id, the uuid and the ids used by every outside source, and no content.
-- **`/c/` source.** What one source said, translated into tubo's vocabulary: `/c/en/tmdb/movie/238`, `/c/itunes/...`, `/c/rottentomatoes/...`.
+- **`/c/` source.** What one source said, translated into tubo's vocabulary: `/c/en/tmdb/movie/238`, `/c/itunes/...`.
 - **`/c/local/`** is also a source, for things entered by hand. It is described in section 8, and is keyed by the uuid of the home.
 - **`/k/` knowledge.** The answer composed from all sources. `/k/en/movie/1` depends on language. `/k/movie/1/people` does not.
 - **`/m/resource/`** is one crawled file, keyed by the sha1 of its path.
@@ -213,7 +213,7 @@ One document answers to many addresses. **Tested:** the home of The Godfather an
 
 **You said:** the IMDb id is what ties the sources together. Everyone carries it as a secondary key.
 
-The code uses it that way. Homes of movies, people, shows, seasons and episodes can all be reached by IMDb id. TMDb is searched by it through its `find` service, and Rotten Tomatoes through `movie_alias`. A season uses the id of its show plus the season number.
+The code uses it that way. Homes of movies, people, shows, seasons and episodes can all be reached by IMDb id. TMDb is searched by it through its `find` service. A season uses the id of its show plus the season number.
 
 iTunes has no IMDb id to offer, so it is resolved in other ways:
 
@@ -255,7 +255,7 @@ Asking is therefore enough. Nothing is imported in advance, and each answer is k
 - **Fragment** reads files that hold a single stream: subtitles, chapters, audio and pictures.
 - **Medium** lists the files of a home.
 - **Crawlers** open a file. For a symlink they use the record of its target.
-- **TMDb, iTunes, Rotten Tomatoes, Wikidata and Wikipedia** fetch from outside. Rotten Tomatoes has closed the service this uses, so it never answers.
+- **TMDb, iTunes, Wikidata and Wikipedia** fetch from outside. Rotten Tomatoes closed its service, so it was removed. The score of its critics comes from Wikidata.
 
 ### Preparing the answer of a source
 
@@ -339,7 +339,7 @@ So local overrides online. **Tested:** a library name entered in the local recor
 
 After merging, every embedded object is given its own home, and is then filled in from its own knowledge page (`module/core/service/knowledge.py:47` and `:75`). A genre inside a movie is therefore a real entity with its own identity, not a string.
 
-The sources of a movie are, in this order: Rotten Tomatoes, TMDb, TMDb's list of outside ids, Wikidata, iTunes, people, keywords, pictures, and local last. A namespace omits what a source shouldn't supply (section 14).
+The sources of a movie are, in this order: TMDb, TMDb's list of outside ids, Wikidata, iTunes, people, keywords, pictures, and local last. A namespace omits what a source shouldn't supply (section 14).
 
 A record is kept for each language. **Tested:** the Hebrew and English pages of one movie are both right, and what is embedded in them is in the language of the page. The original saved the Hebrew answer of TMDb over the English one, so a database where a Hebrew page was ever requested may hold such records. Dropping them is enough.
 

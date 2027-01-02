@@ -395,7 +395,6 @@
         "ns/knowledge/movie": {
             "default": {
                 "itunes": null, 
-                "rottentomatoes": null, 
                 "tmdb": null
             }, 
             "element": {
@@ -421,7 +420,6 @@
                 }, 
                 "content advisory rating": {
                     "itunes": "contentAdvisoryRating", 
-                    "rottentomatoes": "mpaa_rating", 
                     "tmdb": "certification"
                 }, 
                 "country code": {
@@ -432,7 +430,6 @@
                     "tmdb": "crew"
                 }, 
                 "description": {
-                    "rottentomatoes": "synopsis", 
                     "tmdb": "overview"
                 }, 
                 "filming locations": {
@@ -445,7 +442,6 @@
                     "tmdb": "homepage"
                 }, 
                 "imdb movie id": {
-                    "rottentomatoes": "imdb_id", 
                     "tmdb": "imdb_id", 
                     "wikidata": "imdb_id"
                 }, 
@@ -469,7 +465,6 @@
                 "movie id": null, 
                 "movie knowledge uri": null, 
                 "movie title": {
-                    "rottentomatoes": "title", 
                     "tmdb": "title"
                 }, 
                 "movie uuid": null, 
@@ -498,37 +493,16 @@
                     "tmdb": "production_companies"
                 }, 
                 "release date": {
-                    "rottentomatoes": "release_date", 
                     "tmdb": "release_date"
                 }, 
                 "release year": null, 
                 "revenue": {
                     "tmdb": "revenue"
                 }, 
-                "rotten tomatoes audience rating": {
-                    "rottentomatoes": "audience_rating"
-                }, 
-                "rotten tomatoes audience score": {
-                    "rottentomatoes": "audience_score"
-                }, 
-                "rotten tomatoes critics consensus": {
-                    "rottentomatoes": "critics_consensus"
-                }, 
-                "rotten tomatoes critics rating": {
-                    "rottentomatoes": "critics_rating"
-                }, 
                 "rotten tomatoes critics score": {
-                    "rottentomatoes": "critics_score", 
                     "wikidata": "critics_score"
                 }, 
-                "rotten tomatoes reviews": {
-                    "rottentomatoes": "reviews"
-                }, 
-                "rottentomatoes movie id": {
-                    "rottentomatoes": "id"
-                }, 
                 "runtime": {
-                    "rottentomatoes": "runtime", 
                     "tmdb": "runtime"
                 }, 
                 "simple movie title": null, 
@@ -644,7 +618,6 @@
             "synonym": [
                 "keyword", 
                 "tmdb", 
-                "rottentomatoes", 
                 "itunes", 
                 "wikidata"
             ]
@@ -1014,32 +987,17 @@
             ]
         }, 
         "ns/knowledge/review": {
-            "default": {
-                "rottentomatoes": null
-            }, 
+            "default": {}, 
             "element": {
-                "critic name": {
-                    "rottentomatoes": "critic"
-                }, 
-                "freshness": {
-                    "rottentomatoes": "freshness"
-                }, 
-                "original critic score": {
-                    "rottentomatoes": "original_score"
-                }, 
-                "review publication": {
-                    "rottentomatoes": "publication"
-                }, 
-                "review quote": {
-                    "rottentomatoes": "quote"
-                }, 
-                "review url": {
-                    "rottentomatoes": "review_link"
-                }
+                "critic name": null, 
+                "freshness": null, 
+                "original critic score": null, 
+                "review publication": null, 
+                "review quote": null, 
+                "review url": null
             }, 
             "synonym": [
-                "keyword", 
-                "rottentomatoes"
+                "keyword"
             ]
         }, 
         "ns/knowledge/tv/episode": {
@@ -2651,7 +2609,6 @@
                 "music track id": null, 
                 "music track name": null, 
                 "person name": null, 
-                "rottentomatoes movie id": null, 
                 "stream id": null, 
                 "stream order": null, 
                 "tmdb movie id": null, 
@@ -2927,14 +2884,12 @@
         "ns/service/genealogy": {
             "default": {
                 "itunes": null, 
-                "rottentomatoes": null, 
                 "tmdb": null
             }, 
             "element": {
                 "album handle": null, 
                 "album name": null, 
                 "api key": {
-                    "rottentomatoes": "apikey", 
                     "tmdb": "api_key"
                 }, 
                 "character name": null, 
@@ -3006,7 +2961,6 @@
                 "movie id": null, 
                 "movie title": {
                     "itunes": "trackName", 
-                    "rottentomatoes": "title", 
                     "tmdb": "query"
                 }, 
                 "movie uuid": null, 
@@ -3033,7 +2987,6 @@
                 "release year": {
                     "tmdb": "year"
                 }, 
-                "rottentomatoes movie id": null, 
                 "routing type": null, 
                 "simple character name": null, 
                 "simple collection name": {
@@ -3084,9 +3037,7 @@
                 "track genealogy": null, 
                 "track name": null, 
                 "track number": null, 
-                "trimmed imdb movie id": {
-                    "rottentomatoes": "id"
-                }, 
+                "trimmed imdb movie id": null, 
                 "tv episode asset uri": null, 
                 "tv episode id": null, 
                 "tv episode name": null, 

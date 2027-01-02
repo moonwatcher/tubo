@@ -892,17 +892,6 @@
                     "requires": [
                         "itunes movie id"
                     ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "/h/movie/rottentomatoes/{rottentomatoes movie id}", 
-                            "property": "movie home uri"
-                        }
-                    ], 
-                    "requires": [
-                        "rottentomatoes movie id"
-                    ]
                 }
             ], 
             "provide": [
@@ -3947,21 +3936,6 @@
                     "requires": [
                         "media kind", 
                         "imdb movie id"
-                    ]
-                }, 
-                {
-                    "apply": [
-                        {
-                            "format": "/h/movie/rottentomatoes/{rottentomatoes movie id}", 
-                            "property": "home uri"
-                        }
-                    ], 
-                    "equal": {
-                        "media kind": 9
-                    }, 
-                    "requires": [
-                        "media kind", 
-                        "rottentomatoes movie id"
                     ]
                 }, 
                 {

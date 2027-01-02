@@ -279,7 +279,6 @@
                 }, 
                 "service/home/movie": {
                     "collect": [
-                        "/c/rottentomatoes/movie/imdb/{imdb movie id}", 
                         "/c/local/movie/{movie uuid}"
                     ], 
                     "dependency": [
@@ -299,7 +298,6 @@
                         "tmdb movie id", 
                         "imdb movie id", 
                         "itunes movie id", 
-                        "rottentomatoes movie id", 
                         "movie handle", 
                         "movie title", 
                         "simple movie title", 
@@ -328,10 +326,6 @@
                         {
                             "depend": "/c/itunes/movie/{itunes movie id}", 
                             "filter": "^/h/movie/itunes/(?P<itunes_movie_id>[0-9]+)$"
-                        }, 
-                        {
-                            "depend": "/c/rottentomatoes/movie/{rottentomatoes movie id}", 
-                            "filter": "^/h/movie/rottentomatoes/(?P<rottentomatoes_movie_id>[0-9]+)$"
                         }, 
                         {
                             "filter": "^/h/movie/search$", 
@@ -372,9 +366,6 @@
                         }, 
                         {
                             "format": "/h/movie/itunes/{itunes movie id}"
-                        }, 
-                        {
-                            "format": "/h/movie/rottentomatoes/{rottentomatoes movie id}"
                         }
                     ], 
                     "table": "home"
@@ -2091,9 +2082,6 @@
                 "service/knowledge/movie": {
                     "aggregate": [
                         {
-                            "uri": "/c/rottentomatoes/movie/{rottentomatoes movie id}"
-                        }, 
-                        {
                             "uri": "/c/{language}/tmdb/movie/{tmdb movie id}"
                         }, 
                         {
@@ -2131,7 +2119,6 @@
                         "language", 
                         "tmdb movie id", 
                         "imdb movie id", 
-                        "rottentomatoes movie id", 
                         "itunes movie id", 
                         "movie uuid", 
                         "wikidata movie id"
@@ -2163,7 +2150,6 @@
                         "movie id", 
                         "media kind", 
                         "tmdb movie id", 
-                        "rottentomatoes movie id", 
                         "itunes movie id"
                     ], 
                     "match": [
@@ -2194,7 +2180,6 @@
                         "media kind", 
                         "language", 
                         "tmdb movie id", 
-                        "rottentomatoes movie id", 
                         "itunes movie id"
                     ], 
                     "match": [
@@ -2228,7 +2213,6 @@
                         "media kind", 
                         "language", 
                         "tmdb movie id", 
-                        "rottentomatoes movie id", 
                         "itunes movie id"
                     ], 
                     "match": [
@@ -2261,7 +2245,6 @@
                         "movie id", 
                         "media kind", 
                         "tmdb movie id", 
-                        "rottentomatoes movie id", 
                         "itunes movie id"
                     ], 
                     "match": [
@@ -2295,7 +2278,6 @@
                         "media kind", 
                         "language", 
                         "tmdb movie id", 
-                        "rottentomatoes movie id", 
                         "itunes movie id"
                     ], 
                     "match": [
@@ -2316,9 +2298,6 @@
                     "aggregate": [
                         {
                             "uri": "/c/tmdb/movie/{tmdb movie id}/rating"
-                        }, 
-                        {
-                            "uri": "/c/rottentomatoes/movie/{rottentomatoes movie id}/review"
                         }
                     ], 
                     "collect": [
@@ -2329,7 +2308,6 @@
                         "media kind", 
                         "language", 
                         "tmdb movie id", 
-                        "rottentomatoes movie id", 
                         "itunes movie id"
                     ], 
                     "match": [
@@ -2360,7 +2338,6 @@
                         "media kind", 
                         "language", 
                         "tmdb movie id", 
-                        "rottentomatoes movie id", 
                         "itunes movie id"
                     ], 
                     "match": [
@@ -3419,149 +3396,6 @@
                 "class": "module.multimedia.service.mp4.Mp4Handler"
             }, 
             "match": "^/m/resource/(m4v|m4a)/.*$"
-        }, 
-        "rottentomatoes": {
-            "api key": [
-                "2wtvefrvy8x8cpdm3533vaf9", 
-                "wyeeuz4yjjqvyjgtju68c6p3", 
-                "dcpvd97yj8uevayyreczu5uq"
-            ], 
-            "branch": {
-                "service/document/rottentomatoes/movie": {
-                    "dependency": [
-                        "/k/{language}/movie/{movie id}"
-                    ], 
-                    "home": "/h/movie/rottentomatoes/{rottentomatoes movie id}", 
-                    "index": [
-                        "rottentomatoes movie id", 
-                        "imdb movie id", 
-                        "movie title", 
-                        "simple movie title", 
-                        "release date", 
-                        "release year"
-                    ], 
-                    "match": [
-                        {
-                            "filter": "^/c/rottentomatoes/movie/(?P<rottentomatoes_movie_id>[0-9]+)$", 
-                            "query parameter": [
-                                "api key"
-                            ], 
-                            "remote": "movies/{rottentomatoes movie id}.json"
-                        }, 
-                        {
-                            "filter": "^/c/rottentomatoes/movie/imdb/(?P<imdb_movie_id>tt[0-9]+)$", 
-                            "query parameter": [
-                                "api key", 
-                                "trimmed imdb movie id"
-                            ], 
-                            "remote": "movie_alias.json?type=imdb"
-                        }
-                    ], 
-                    "resolvable": [
-                        {
-                            "canonical": true, 
-                            "format": "/c/rottentomatoes/movie/{rottentomatoes movie id}"
-                        }, 
-                        {
-                            "format": "/c/rottentomatoes/movie/imdb/{imdb movie id}"
-                        }
-                    ], 
-                    "table": "rottentomatoes/movie"
-                }, 
-                "service/document/rottentomatoes/movie/clip": {
-                    "index": [
-                        "rottentomatoes movie id"
-                    ], 
-                    "match": [
-                        {
-                            "filter": "^/c/rottentomatoes/movie/(?P<rottentomatoes_movie_id>[0-9]+)/clip$", 
-                            "query parameter": [
-                                "api key"
-                            ], 
-                            "remote": "movies/{rottentomatoes movie id}/clips.json"
-                        }
-                    ], 
-                    "resolvable": [
-                        {
-                            "canonical": true, 
-                            "format": "/c/rottentomatoes/movie/{rottentomatoes movie id}/clip"
-                        }
-                    ], 
-                    "table": "rottentomatoes/movie/clip"
-                }, 
-                "service/document/rottentomatoes/movie/people": {
-                    "index": [
-                        "rottentomatoes movie id"
-                    ], 
-                    "match": [
-                        {
-                            "filter": "^/c/rottentomatoes/movie/(?P<rottentomatoes_movie_id>[0-9]+)/people$", 
-                            "query parameter": [
-                                "api key"
-                            ], 
-                            "remote": "movies/{rottentomatoes movie id}/cast.json"
-                        }
-                    ], 
-                    "resolvable": [
-                        {
-                            "canonical": true, 
-                            "format": "/c/rottentomatoes/movie/{rottentomatoes movie id}/people"
-                        }
-                    ], 
-                    "table": "rottentomatoes/movie/people"
-                }, 
-                "service/document/rottentomatoes/movie/review": {
-                    "dependency": [
-                        "/k/movie/{movie id}/rating"
-                    ], 
-                    "home": "/h/movie/rottentomatoes/{rottentomatoes movie id}", 
-                    "index": [
-                        "rottentomatoes movie id"
-                    ], 
-                    "match": [
-                        {
-                            "filter": "^/c/rottentomatoes/movie/(?P<rottentomatoes_movie_id>[0-9]+)/review$", 
-                            "query parameter": [
-                                "api key"
-                            ], 
-                            "remote": "movies/{rottentomatoes movie id}/reviews.json?review_type=top_critic"
-                        }
-                    ], 
-                    "resolvable": [
-                        {
-                            "canonical": true, 
-                            "format": "/c/rottentomatoes/movie/{rottentomatoes movie id}/review"
-                        }
-                    ], 
-                    "table": "rottentomatoes/movie/review"
-                }, 
-                "service/document/rottentomatoes/movie/similar": {
-                    "index": [
-                        "rottentomatoes movie id"
-                    ], 
-                    "match": [
-                        {
-                            "filter": "^/c/rottentomatoes/movie/(?P<rottentomatoes_movie_id>[0-9]+)/similar$", 
-                            "query parameter": [
-                                "api key"
-                            ], 
-                            "remote": "movies/{rottentomatoes movie id}/similar.json"
-                        }
-                    ], 
-                    "resolvable": [
-                        {
-                            "canonical": true, 
-                            "format": "/c/rottentomatoes/movie/{rottentomatoes movie id}/similar"
-                        }
-                    ], 
-                    "table": "rottentomatoes/movie/similar"
-                }
-            }, 
-            "implementation": {
-                "class": "module.multimedia.service.rottentomatoes.RottenTomatoesHandler"
-            }, 
-            "match": "^/c(?:/[a-z]{2})?/rottentomatoes/.*$", 
-            "remote base": "http://api.rottentomatoes.com/api/public/v1.0"
         }, 
         "system": {
             "branch": {
