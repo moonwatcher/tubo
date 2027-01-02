@@ -22,7 +22,7 @@ sys.path.append(os.environ.get('TUBO_SOURCE') or os.path.dirname(os.path.dirname
 try:
     from environment import Environment
     from ontology import Ontology
-    from module.multimedia.material import AudioVideo, fit
+    from module.multimedia.material import AudioVideo, IncomingMP4, fit
     from module.multimedia.queue.container import ContainerTask, Pivot, Transform
 except ImportError as e:
     raise unittest.SkipTest('environment can not be loaded here: {}'.format(e))
@@ -106,7 +106,7 @@ class Material(unittest.TestCase):
             self.assertEqual(ContainerTask.volume(task, film), 'seattle')
 
     def test_every_kind_has_a_class(self):
-        for kind, name in (('mkv', 'Matroska'), ('m4v', 'MP4'), ('srt', 'Subtitles'), ('chp', 'TableOfContent'), ('png', 'Image'), ('ac3', 'RawAudio')):
+        for kind, name in (('mkv', 'Matroska'), ('m4v', 'MP4'), ('m4a', 'MP4'), ('mp4', 'IncomingMP4'), ('srt', 'Subtitles'), ('chp', 'TableOfContent'), ('png', 'Image'), ('ac3', 'RawAudio')):
             location = Ontology(env, 'ns/service/genealogy', { 'kind': kind })
             self.assertEqual(location['implementation'], 'module.multimedia.material.' + name)
 
@@ -121,6 +121,42 @@ class Material(unittest.TestCase):
                     for rule in template['track']:
                         for f in (rule.get('override') or {}).get('subtitle filters', ()):
                             self.assertIn(f, env.subtitle_filter, '{} {}'.format(name, action))
+
+class Incoming(unittest.TestCase):
+    # an mp4 is only a container, so the name of the file says what is in it
+    def file(self, name, *kind, label=None):
+        location = Ontology(env, 'ns/medium/resource/url/decode', { 'basename': name, 'dirname': '/x', 'inode type': 'file' })
+        location['kind']
+        result = IncomingMP4.__new__(IncomingMP4)
+        meta = {} if label is None else { 'media kind': label }
+        for k, v in { 'location': location, 'path': '/x/' + name, 'env': env, 'meta': meta, 'stream': [ { 'stream kind': k } for k in kind ] }.items():
+            patch = unittest.mock.patch.object(IncomingMP4, k, v, create=True)
+            patch.start()
+            self.addCleanup(patch.stop)
+        return result
+
+    def test_the_name_decides_where_it_goes(self):
+        for name, target, kind in (('tmdb603 x.mp4', 'm4v', ('video', 'audio')), ('tmdb1396 s01e01.mp4', 'm4v', ('video',)), ('itmf1 d1t2 x.mp4', 'm4a', ('audio', 'image'))):
+            file = self.file(name, *kind)
+            file.check()
+            self.assertEqual(file.target(), target, name)
+
+    def test_content_that_contradicts_the_name(self):
+        from error import InvalidResourceError
+        for name, kind, label in (('tmdb603 x.mp4', ('audio',), None), ('itmf1 d1t2 x.mp4', ('video', 'audio'), None), ('itmf1 d1t2 x.mp4', ('image',), None), ('tmdb603 x.mp4', ('video',), 10)):
+            with self.assertRaises(InvalidResourceError): self.file(name, *kind, label=label).check()
+        self.file('tmdb603 x.mp4', 'video', label=9).check()
+
+    def test_it_is_never_changed_in_place(self):
+        from module.multimedia.material import Container
+        for action in ('update', 'tag', 'optimize'): self.assertIs(getattr(IncomingMP4, action), Container.leave)
+
+    def test_every_preset_that_takes_an_mkv_takes_it(self):
+        for name, preset in env.preset.items():
+            for action, setting in (preset['action'] or {}).items():
+                for template in (setting or {}).get('transform', ()):
+                    kind = [ b.get('kind') for b in template['branch'] ]
+                    self.assertEqual('mkv' in kind, 'mp4' in kind, '{} {}'.format(name, action))
 
 class Tags(unittest.TestCase):
     def tag(self, **node):

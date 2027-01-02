@@ -156,7 +156,7 @@
                     "apply": [
                         {
                             "property": "implementation", 
-                            "value": "module.multimedia.material.MP4"
+                            "value": "module.multimedia.material.IncomingMP4"
                         }
                     ], 
                     "equal": {
@@ -5561,6 +5561,20 @@
                         }
                     ], 
                     "equal": {
+                        "kind": "mp4"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "localized", 
+                            "value": false
+                        }
+                    ], 
+                    "equal": {
                         "kind": "avi"
                     }, 
                     "requires": [
@@ -6278,6 +6292,36 @@
                     ], 
                     "equal": {
                         "kind": "m4v"
+                    }, 
+                    "requires": [
+                        "kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "essence", 
+                            "value": "audio"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "mp4", 
+                        "media kind": 1
+                    }, 
+                    "requires": [
+                        "kind", 
+                        "media kind"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "essence", 
+                            "value": "video"
+                        }
+                    ], 
+                    "equal": {
+                        "kind": "mp4"
                     }, 
                     "requires": [
                         "kind"

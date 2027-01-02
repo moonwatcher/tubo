@@ -13,6 +13,9 @@
                             "branch": [
                                 {
                                     "kind": "mkv"
+                                }, 
+                                {
+                                    "kind": "mp4"
                                 }
                             ], 
                             "mode": "select", 
@@ -231,6 +234,9 @@
                                     "kind": "mkv"
                                 }, 
                                 {
+                                    "kind": "mp4"
+                                }, 
+                                {
                                     "kind": "m4v"
                                 }, 
                                 {
@@ -373,6 +379,9 @@
                             "branch": [
                                 {
                                     "kind": "mkv"
+                                }, 
+                                {
+                                    "kind": "mp4"
                                 }
                             ], 
                             "mode": "select", 
@@ -386,6 +395,11 @@
                                         }, 
                                         {
                                             "kind": "ass", 
+                                            "language": "en", 
+                                            "stream kind": "caption"
+                                        }, 
+                                        {
+                                            "kind": "tx3g", 
                                             "language": "en", 
                                             "stream kind": "caption"
                                         }
@@ -418,6 +432,11 @@
                                         }, 
                                         {
                                             "kind": "ass", 
+                                            "language": "he", 
+                                            "stream kind": "caption"
+                                        }, 
+                                        {
+                                            "kind": "tx3g", 
                                             "language": "he", 
                                             "stream kind": "caption"
                                         }
@@ -586,6 +605,9 @@
                             "branch": [
                                 {
                                     "kind": "mkv"
+                                }, 
+                                {
+                                    "kind": "mp4"
                                 }, 
                                 {
                                     "kind": "m4v"
@@ -1146,6 +1168,9 @@
                                     "kind": "mkv"
                                 }, 
                                 {
+                                    "kind": "mp4"
+                                }, 
+                                {
                                     "kind": "m4v"
                                 }, 
                                 {
@@ -1228,6 +1253,9 @@
                             "branch": [
                                 {
                                     "kind": "mkv"
+                                }, 
+                                {
+                                    "kind": "mp4"
                                 }, 
                                 {
                                     "kind": "m4v"

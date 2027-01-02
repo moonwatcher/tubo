@@ -514,7 +514,7 @@ A crawled file is a record with three parts: `meta` for the file and its tags, `
 
 The task (`module/multimedia/queue/container.py`) applies the preset and decides where results go. What is done to each kind of file is in `module/multimedia/material.py`, in a class chosen by the rule `rule/container/implementation`. They are ported from the older code and run on Python 3.
 
-- **prepare** queues two tasks for an mkv: explode it, then implode the pieces with the `fragment` preset. The second waits until explode and everything it started are done. It is given up if any of them failed.
+- **prepare** queues two tasks for an mkv or an mp4: explode it, then implode the pieces with the `fragment` preset. The second waits until explode and everything it started are done. It is given up if any of them failed. A file without subtitles and chapters has nothing to take out, and is only packed.
 - **explode** takes out the chosen tracks and chapters, and queues what the preset lists for each piece, such as making the clean subtitles.
 - **implode** builds one mkv with `mkvmerge`, or an m4v with `mp4kit` when asked with `-k m4v`.
 - **transcode** depends on the file: HandBrake for video, ffmpeg for audio and pictures, and the cleaning filters for subtitles, along with `--shift`, `--from` and `--to`.
@@ -543,6 +543,19 @@ Three rules hold for all of them:
 - What is known about a file is dropped before it is replaced, and read again after it was changed in place.
 
 `--debug` shows every command and document without changing anything.
+
+### An mp4 is only an input
+
+**You said:** mp4 is a generic container. It can be a movie, music, an audiobook or anything else, so it is only ever an input, like mkv.
+
+- **The name decides.** `tmdb603 x.mp4` is a movie, `tmdb1396 s01e01.mp4` an episode, `itmf1 d1t2 x.mp4` a music track. Without an id in its name a file is ignored, like any other.
+- **The content is only a check.** When the name says movie and there is no moving picture, when a music track has one, or when the file's own label says something else, the task stops and says why.
+- **It is packed like an mkv.** `prepare` makes an m4v of a movie or an episode, and an m4a of a music track. `-k mkv` makes an mkv. English and Hebrew captions are taken out as srt, and a sound track that starts late stays in sync.
+- **The library never has one.** `update`, `tag` and `optimize` pass it over, and nothing is ever packed or transcoded into an mp4.
+
+An audiobook has no address and no source in tubo yet, and `.m4b` is not a known extension. Recognizing files without an id is work for a separate module with a command of its own, because tubo isn't supposed to deal with everything it sees.
+
+**Tested** with the program on short clips (`IncomingMP4` in `module/multimedia/material.py`, and `tests/test_material.py`).
 
 ### The cover
 

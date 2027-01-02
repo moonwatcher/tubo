@@ -3390,12 +3390,33 @@
                         }
                     ], 
                     "table": "medium/resource"
+                }, 
+                "service/medium/resource/mp4": {
+                    "dependency": [
+                        "/m/asset/{home id}"
+                    ], 
+                    "index": [
+                        "path digest"
+                    ], 
+                    "match": [
+                        {
+                            "filter": "^/m/resource/mp4/sha1/(?P<path_digest>[0-9a-f]{40})$"
+                        }
+                    ], 
+                    "namespace": "ns/medium/mp4/resource", 
+                    "resolvable": [
+                        {
+                            "canonical": true, 
+                            "format": "/m/resource/mp4/sha1/{path digest}"
+                        }
+                    ], 
+                    "table": "medium/resource"
                 }
             }, 
             "implementation": {
                 "class": "module.multimedia.service.mp4.Mp4Handler"
             }, 
-            "match": "^/m/resource/(m4v|m4a)/.*$"
+            "match": "^/m/resource/(m4v|m4a|mp4)/.*$"
         }, 
         "system": {
             "branch": {

@@ -123,6 +123,10 @@ class Container(Resource):
             self.env.clean_path(name)
 
 class AudioVideo(Container):
+    def target(self):
+        # what the pieces are packed into when nobody says
+        return 'mkv'
+
     def prepare(self, task):
         task.chain()
 
@@ -148,7 +152,9 @@ class AudioVideo(Container):
         self.refuse(task)
 
     def transcode(self, task):
-        product = task.produce_once(kind=task.ontology['kind'] or 'm4v')
+        kind = task.ontology['kind'] or 'm4v'
+        if kind not in ('m4v', 'mkv'): raise InvalidResourceError('transcoding into {} is not possible'.format(kind))
+        product = task.produce_once(kind=kind)
         if product is None: return
 
         argument, audio, video = [], [], False
@@ -187,7 +193,7 @@ class AudioVideo(Container):
             raise UnsuccessfulTerminationError('handbrake made no file{}'.format(' : {}'.format(said[-1]) if said else ''))
 
     def implode(self, task):
-        kind = task.ontology['kind'] or 'mkv'
+        kind = task.ontology['kind'] or self.target()
         action = getattr(self, 'implode_{}'.format(kind), None)
         if action is None: raise InvalidResourceError('imploding into {} is not possible'.format(kind))
         product = task.produce_once(kind=kind)
@@ -309,6 +315,57 @@ class MP4(AudioVideo):
             for s in self.stream if s['stream kind'] == 'caption' and s['language'] in language and s['track id'] is not None
         ]
         with self.changing(task): self.edit(task, { 'stream': drop + stream })
+
+class IncomingMP4(AudioVideo):
+    # An mp4 is only a container. What is in it follows from the name of the file, and the library never has one:
+    # it is taken apart and packed like an mkv, and changing it in place is for an m4v or an m4a.
+    @property
+    def music(self):
+        return self.location['media kind'] == 1
+
+    def target(self):
+        return 'm4a' if self.music else 'm4v'
+
+    def check(self):
+        # The name says what the work is. The content can't say that, but it can say that the name is wrong.
+        picture, sound = [ any([ s['stream kind'] == kind for s in self.stream ]) for kind in ('video', 'audio') ]
+        own, named = self.meta.get('media kind'), self.location['media kind']
+        name = lambda key: (lambda e: e.node['name'] if e else str(key))(self.env.enumeration['media kind'].find(key))
+        if self.music and picture: problem = 'there is a moving picture in it'
+        elif self.music and not sound: problem = 'there is no sound in it'
+        elif not self.music and not picture: problem = 'there is no moving picture in it'
+        elif own is not None and own != named: problem = 'it is labelled {}'.format(name(own))
+        else: return
+        raise InvalidResourceError('the name of {} says {}, but {}'.format(self.path, name(named), problem))
+
+    def prepare(self, task):
+        self.check()
+        AudioVideo.prepare(self, task)
+
+    def explode(self, task):
+        self.check()
+        for pivot in task.transform.pivot:
+            for stream in pivot.stream:
+                # the captions of Apple have no file of their own
+                if stream['kind'] == 'tx3g': stream['kind'] = 'srt'
+        AudioVideo.explode(self, task)
+
+    def extract(self, task, extract):
+        argument = [ '-y', '-v', 'error', '-i', self.path ]
+        for stream, product in extract:
+            codec = 'srt' if stream['kind'] == 'srt' else 'copy'
+            argument.extend([ '-map', '0:{}'.format(stream['stream order']), '-c', codec, '-f', stream['kind'], product.path ])
+        self.run(task, 'ffmpeg', argument)
+
+    def implode(self, task):
+        self.check()
+        kind = task.ontology['kind'] or self.target()
+        if self.music != (kind == 'm4a'): raise InvalidResourceError('{} does not belong in an {}'.format(self.path, kind))
+        AudioVideo.implode(self, task)
+
+    def transcode(self, task):
+        self.check()
+        AudioVideo.transcode(self, task)
 
 class RawAudio(Container):
     def transcode(self, task):

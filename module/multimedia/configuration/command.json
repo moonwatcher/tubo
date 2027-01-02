@@ -4,6 +4,11 @@
             "binary": "ffmpeg", 
             "namespace": "ns/program/ffmpeg"
         }, 
+        "ffprobe": {
+            "binary": "ffprobe", 
+            "namespace": "ns/program/ffprobe", 
+            "stdout": "pipe"
+        }, 
         "handbrake": {
             "binary": "HandBrakeCLI", 
             "namespace": "ns/program/handbrake"

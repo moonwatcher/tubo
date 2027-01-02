@@ -1624,6 +1624,9 @@
         "ns/medium/mkv/resource": {
             "extend": "ns/medium/resource"
         }, 
+        "ns/medium/mp4/resource": {
+            "extend": "ns/medium/resource"
+        }, 
         "ns/medium/resource": {
             "element": {
                 "hint": {
@@ -2802,6 +2805,22 @@
             ]
         }, 
         "ns/program/ffmpeg": {
+            "element": {
+                "positional": null, 
+                "stderr path": null, 
+                "stdout path": null, 
+                "work directory": null
+            }, 
+            "rule": [
+                "rule/system/default/stdout/path", 
+                "rule/system/default/stderr/path"
+            ], 
+            "synonym": [
+                "cli", 
+                "keyword"
+            ]
+        }, 
+        "ns/program/ffprobe": {
             "element": {
                 "positional": null, 
                 "stderr path": null, 

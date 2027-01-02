@@ -54,6 +54,10 @@ class ContainerTask(ResourceTask):
                 if self.ontology['action'] == 'update' and not any([ pivot.stream for pivot in self.transform.pivot ]):
                     self.log.info('the library has nothing to put in %s', self.resource.path)
                     self.action = self.rest
+                elif self.ontology['action'] == 'explode' and not any([ pivot.stream for pivot in self.transform.pivot ]):
+                    # a file without subtitles and chapters can still be packed
+                    self.log.info('there is nothing to take out of %s', self.resource.path)
+                    self.action = self.rest
                 elif not any([ pivot.stream for pivot in self.transform.pivot ]):
                     raise InvalidResourceError('preset {} finds nothing to {} in {}'.format(self.ontology['preset'], self.ontology['action'], self.resource.path))
 
