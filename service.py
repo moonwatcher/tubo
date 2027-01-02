@@ -381,7 +381,7 @@ class Query(object):
             # what was written by hand can't be fetched again
             not self.branch['protected']):
 
-            offset = self.context['task execution']['started'] - self.result.modified
+            offset = self.context['job execution']['started'] - self.result.modified
             horizon = offset.total_seconds()
             if 'horizon' in self.context['task execution']['task']:
                 horizon -= self.context['task execution']['task']['horizon']

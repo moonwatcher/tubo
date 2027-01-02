@@ -274,6 +274,10 @@ The TMDb, iTunes and Wikidata handlers support it. A new source calls it in its 
 
 **You said:** this is fundamental. Almost every record has a rule that generates it, probably recursively from other records. So an update is simply deleting the record you want refreshed. The next request regenerates it.
 
+**You said:** note the exact time a job started, and even with `--refresh` don't update a record whose last update is later than that, like the "visited" flag in Dijkstra's algorithm. The time is that of the **job**, not of each task, so a refresh of a whole folder fetches what its files share once. The cost is that a task can't refresh what an earlier task of the same job fetched. Nothing needs to: the one thing tasks hand to each other is files, and a file that was rewritten is noticed by its date and size. **Tested** (`tests/test_documents.py`).
+
+A request that failed saves nothing, so it has no time to compare, and the next task asks again. That is on purpose not remembered in the database: a service that was down for a moment would leave a work broken for good.
+
 **A refresh is weaker than deleting.** `get --refresh` asks for a new answer first, and replaces the stored source only when a whole one arrived. Without one, the old source stays, and a page made from it can always be made again. `drop` deletes first, and is for getting rid of something. **Tested** (`tests/test_documents.py`): each outside address is silenced in turn, and then all of them, and no source is lost.
 
 **You also said** deleting should cascade, to keep things sane. Every source now names what is built from it in `dependency`, so deleting a source drops the knowledge made from it, and what was made from that.

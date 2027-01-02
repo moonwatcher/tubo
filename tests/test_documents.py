@@ -187,7 +187,7 @@ class Documents(unittest.TestCase):
     def test_a_newer_article_replaces_the_one_that_was_kept(self):
         from datetime import datetime, timedelta
         article = '/c/en/wikipedia/movie/Q104123'
-        context = { 'task execution': { 'started': datetime.utcnow() + timedelta(days=1), 'task': { 'sync': True } } }
+        context = { 'job execution': { 'started': datetime.utcnow() + timedelta(days=1) }, 'task execution': { 'task': { 'sync': True } } }
         before = self.resolver.resolve(article).body['article introduction']
         address = [ k for k in ANSWER if 'explaintext' in k ][0]
         saved = ANSWER.pop(address)
@@ -205,7 +205,7 @@ class Documents(unittest.TestCase):
 
     def refresh(self, uri):
         from datetime import datetime, timedelta
-        return self.resolver.resolve(uri, None, { 'task execution': { 'started': datetime.utcnow() + timedelta(days=1), 'task': { 'sync': True } } })
+        return self.resolver.resolve(uri, None, { 'job execution': { 'started': datetime.utcnow() + timedelta(days=1) }, 'task execution': { 'task': { 'sync': True } } })
 
     def sources(self):
         # what came from outside or by hand. Everything else is made from it
@@ -236,6 +236,29 @@ class Documents(unittest.TestCase):
             finally: ANSWER.update(saved)
             for uri in (self.english, article): self.refresh(uri)
         self.assertEqual(lost, {})
+
+    def test_a_refresh_asks_once_in_a_job_and_again_in_the_next(self):
+        import service
+        from datetime import datetime
+        uri, asked, answer = '/c/en/tmdb/movie/33', [], service.urlopen
+        def count(request, timeout=None):
+            asked.append(request.full_url)
+            return answer(request, timeout)
+
+        def job(tasks):
+            time.sleep(0.01)
+            started = datetime.utcnow()
+            for i in range(tasks):
+                time.sleep(0.01)
+                # a task starts later than what the one before it fetched
+                self.resolver.resolve(uri, None, { 'job execution': { 'started': started }, 'task execution': { 'started': datetime.utcnow(), 'task': { 'sync': True } } })
+
+        self.resolver.resolve(uri)
+        with unittest.mock.patch.object(service, 'urlopen', count):
+            job(3)
+            self.assertEqual(len(asked), 1)
+            job(3)
+            self.assertEqual(len(asked), 2)
 
     def test_a_work_without_an_article_has_none(self):
         self.assertIsNone(self.resolver.resolve('/c/he/wikipedia/movie/Q104123'))
@@ -300,10 +323,10 @@ class Documents(unittest.TestCase):
             read.append(query.location['path'])
             return reading(handler, query)
 
-        def look():
+        def look(sync=False, job=None):
             # what every run does first
             location = Scanner(self.env, Ontology(self.env, 'ns/system/scanner', { 'scan path': [ path ] })).results[0]
-            resource = Resource.create(self.env, location, { 'task execution': { 'task': { 'sync': False }, 'started': datetime.utcnow() } })
+            resource = Resource.create(self.env, location, { 'job execution': { 'started': job or datetime.utcnow() }, 'task execution': { 'task': { 'sync': sync } } })
             words = str(resource.stream[0]['content'])
             return words, self.resolver.resolve(location['asset uri'])
 
@@ -324,6 +347,18 @@ class Documents(unittest.TestCase):
             self.assertNotEqual(again, files)
             self.assertEqual(look(), (words, again))
             self.assertEqual(len(read), 2)
+
+            # one task reads what an earlier task of the same job wrote, although the record is newer than the job
+            job = datetime.utcnow()
+            time.sleep(0.01)
+            look(True, job)
+            self.assertEqual(len(read), 3)
+            look(True, job)
+            self.assertEqual(len(read), 3)
+            with open(path, 'w') as f: f.write(slide.format('again'))
+            os.utime(path, (2, 2))
+            self.assertIn('again', look(True, job)[0])
+            self.assertEqual(len(read), 4)
 
     def test_a_home_has_no_language(self):
         self.assertNotIn('language', dict(self.movie.genealogy))
@@ -392,7 +427,7 @@ class Documents(unittest.TestCase):
     def test_a_refresh_keeps_a_correction(self):
         from datetime import datetime, timedelta
         self.correct(movie_title='Mine')
-        context = { 'task execution': { 'started': datetime.utcnow() + timedelta(days=1), 'task': { 'sync': True } } }
+        context = { 'job execution': { 'started': datetime.utcnow() + timedelta(days=1) }, 'task execution': { 'task': { 'sync': True } } }
         self.resolver.resolve(self.local, None, context)
         self.assertEqual(self.resolver.locate(self.local).body['movie title'], 'Mine')
 
