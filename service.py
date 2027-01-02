@@ -192,7 +192,7 @@ class Query(object):
             'context': context,
             'branch': branch,
             'match': match,
-            'sync': context is not None and context['task execution']['task']['sync'],
+            'sync': context is not None and 'task execution' in context and context['task execution']['task']['sync'],
             'genealogy': Ontology(self.env, 'ns/service/genealogy'),
             'immutable': [],
             'query parameter': None,
@@ -324,6 +324,20 @@ class Query(object):
     @remote.setter
     def remote(self, value):
         self.node['remote url'] = value
+
+    @property
+    def address(self):
+        # The remote address without the key, because a service can have several keys and any of them is picked
+        if self.remote and self.genealogy['api key']:
+            return self.remote.replace(self.genealogy['api key'], '')
+        return self.remote
+
+    @property
+    def unanswered(self):
+        # The addresses that gave nothing in this job. Kept in memory and never saved, so the next job asks again.
+        if self.context is not None and 'unanswered' in self.context:
+            return self.context['unanswered']
+        return set()
 
     @property
     def genealogy(self):
@@ -525,6 +539,7 @@ class ResourceHandler(object):
                         self.fetch(query)
                         self.collect(query)
                         self.parse(query)
+                        if query.remote and not query.entries: query.unanswered.add(query.address)
                         self.search(query)
                         self.store(query)
                         self.locate(query)
@@ -631,7 +646,7 @@ class ResourceHandler(object):
 
     def fetch(self, query):
         query.prepare()
-        if query.remote:
+        if query.remote and query.address not in query.unanswered:
             content = self.ask(query.remote)
             if content is not None and len(content) > 0:
                 query.sources.append(content)

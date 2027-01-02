@@ -16,7 +16,7 @@ class CrawlHandler(ResourceHandler):
         if query.location is None and query.result is not None:
             query.location = query.result.genealogy.project('ns/service/genealogy')
 
-        if query.location and self.env.expand_home_id(query.location):
+        if query.location and self.env.expand_home_id(query.location, query.context):
             if not os.path.islink(query.location['path']):
                 try:
                     self.crawl(query)
@@ -27,7 +27,7 @@ class CrawlHandler(ResourceHandler):
                 # when crawling a symlink instead crawl the target of the symlink and copy the result
                 # this can potentially recurse if the symlink target is a symlink itself
                 target = os.path.abspath(os.readlink(query.location['path']))
-                scanner = Scanner(self.env, Ontology(self.env, 'ns/system/scanner', { 'scan path': [ target ] }))
+                scanner = Scanner(self.env, Ontology(self.env, 'ns/system/scanner', { 'scan path': [ target ] }), query.context)
                 for location in scanner.results:
                     reference = self.env.resolver.resolve(location['resource uri'], location, query.context)
                     query.sources.append(reference.body)

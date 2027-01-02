@@ -140,7 +140,7 @@ class ContainerTask(ResourceTask):
         elif self.simulated:
             self.log.info('would fetch %s to %s', url, product.path)
             self.forget(product)
-        elif self.job.reachable and self.save(url, poster, product):
+        elif self.job.reachable and url not in self.job.unanswered and self.save(url, poster, product):
             product.node
         else: self.forget(product)
 
@@ -160,6 +160,7 @@ class ContainerTask(ResourceTask):
         except (OSError, HTTPException, TuboError) as e:
             # one picture that is gone says nothing about the others
             if not isinstance(e, TuboError) and not (isinstance(e, HTTPError) and e.code == 404): self.job.reachable = False
+            self.job.unanswered.add(url)
             self.log.warning('no poster for %s, %s: %s', self.resource.path, url, e)
             return False
         finally:

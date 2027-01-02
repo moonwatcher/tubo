@@ -174,9 +174,10 @@ class Condition(object):
         return result
 
 class Scanner(object):
-    def __init__(self, env, ontology):
+    def __init__(self, env, ontology, context=None):
         self.log = logging.getLogger('Queue')
         self.env = env
+        self.context = context
         self.ontology = ontology.project('ns/system/scanner')
         self._filter = None
         self._results = None
@@ -282,7 +283,7 @@ class Scanner(object):
             for inode in inodes:
                 location = None
                 try:
-                    location = self.env.repository.resolve_inode(inode)
+                    location = self.env.repository.resolve_inode(inode, self.context)
                 except (UmidValidationError, UnresolvableResourceError) as error:
                     self._ignored.append({
                         'inode': inode,
@@ -570,6 +571,9 @@ class Job(object):
         self.node['number of aborted tasks'] = 0
         self.ontology['threads'] = 0
 
+        # the outside addresses that gave nothing, which are not asked again until the next job
+        self.unanswered = set()
+
         self.thread = None
         self.token = threading.Condition()
         self.stopped = threading.Event()
@@ -854,6 +858,7 @@ class Task(object):
         # Create a context ontology
         self.context = Ontology(self.env, 'ns/system/context')
         self.context['queue'] = self.queue
+        self.context['unanswered'] = self.job.unanswered
         self.context['job execution'] = self.job.node
         self.context['task execution'] = self.node
 
@@ -966,7 +971,7 @@ class Task(object):
             for e in override: location[e] = override[e]
 
         # after all modifications expand the home
-        self.env.expand_home(location)
+        self.env.expand_home(location, self.context)
 
         product = Resource.create(self.env, location, self.context)
         self.add_product(product)
@@ -1101,7 +1106,7 @@ class ResourceJob(Job):
 
     def load(self):
         Job.load(self)
-        scanner = Scanner(self.env, self.ontology)
+        scanner = Scanner(self.env, self.ontology, { 'unanswered': self.unanswered })
         if scanner.ignored:
             self.node['ignored'].extend(scanner.ignored)
         if scanner.results:

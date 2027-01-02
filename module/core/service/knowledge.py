@@ -51,7 +51,7 @@ class KnowledgeBaseHandler(ResourceHandler):
                 'rule/system/default/language' in o.namespace.node['rule'] and
                 not dict.__contains__(o, 'language')):
                 o['language'] = language
-            self.env.expand_home(o)
+            self.env.expand_home(o, context)
 
         def discover(discovered, o):
             for k,v in o.items():

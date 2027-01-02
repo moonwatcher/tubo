@@ -260,6 +260,62 @@ class Documents(unittest.TestCase):
             job(3)
             self.assertEqual(len(asked), 2)
 
+    def test_an_address_without_an_answer_is_asked_once_in_a_job(self):
+        import service
+        from datetime import datetime
+        from ontology import Ontology
+        from jobqueue import Job, Task
+        asked, answer, down = [], service.urlopen, [ True ]
+        def count(request, timeout=None):
+            asked.append(request.full_url)
+            if down: raise service.URLError('down')
+            return answer(request, timeout)
+
+        def job(uri, sync):
+            # a real job and real tasks, that are never run
+            j = Job(SimpleNamespace(env=self.env, ontology={ 'cores': 1 }), Ontology(self.env, 'ns/system/job/execution', { 'job': { 'action': 'get' } }))
+            time.sleep(0.01)
+            j.node['started'] = datetime.utcnow()
+            found = []
+            for i in range(3):
+                task = Task(j, Ontology(self.env, 'ns/system/task', { 'action': 'get', 'sync': sync }))
+                self.assertIs(task.context['unanswered'], j.unanswered)
+                found.append(self.resolver.resolve(uri, None, task.context))
+            self.assertNotIn('unanswered', j.document.node['body'])
+            return found
+
+        with unittest.mock.patch.object(service, 'urlopen', count):
+            # something new, and something stored that a refresh asks for again
+            self.assertEqual(job('/c/en/tmdb/movie/1', False), [ None ] * 3)
+            self.assertEqual(len(asked), 1)
+            self.assertNotIn(None, job('/c/en/tmdb/movie/33', True))
+            self.assertEqual(len(asked), 2)
+
+            # it was only down for a moment
+            down.clear()
+            self.assertNotIn(None, job('/c/en/tmdb/movie/1', False))
+            self.assertEqual(len(asked), 3)
+
+    def test_files_of_an_unknown_work_ask_for_it_once(self):
+        import service
+        from jobqueue import ResourceJob
+        from ontology import Ontology
+        asked, answer = [], service.urlopen
+        def count(request, timeout=None):
+            asked.append(request.full_url)
+            return answer(request, timeout)
+        folder = os.path.join(self.home, 'unknown')
+        os.mkdir(folder)
+        for name in ('tmdb404 a.en.srt', 'tmdb404 b.en.srt', 'tmdb404 c.srt'): open(os.path.join(folder, name), 'w').close()
+        with unittest.mock.patch.object(service, 'urlopen', count):
+            for i in range(2):
+                # the files are found before there is any task
+                queue = SimpleNamespace(env=self.env, ontology={ 'cores': 1 })
+                job = ResourceJob(queue, Ontology(self.env, 'ns/system/job/execution', { 'job': { 'action': 'update', 'scan path': [ folder ], 'recursive': True } }))
+                job.load()
+                self.assertEqual(len(job.node['ignored']), 3)
+                self.assertEqual(len(asked), i + 1)
+
     def test_a_work_without_an_article_has_none(self):
         self.assertIsNone(self.resolver.resolve('/c/he/wikipedia/movie/Q104123'))
         self.assertEqual(self.count('wikipedia_movie'), 0)

@@ -1240,14 +1240,18 @@ class Environment(object):
                     os.removedirs(os.path.dirname(path))
                 except OSError: pass
 
-    def expand_home_id(self, ontology):
+    def finding(self, context):
+        # Finding out what a name belongs to never refreshes, and only has to know what gave no answer in this job
+        return { 'unanswered': context['unanswered'] } if context is not None and 'unanswered' in context else None
+
+    def expand_home_id(self, ontology, context=None):
         result = False
         if ontology:
             if 'home id' in ontology:
                 result = True
 
             elif 'home uri' in ontology:
-                home = self.resolver.resolve(ontology['home uri'])
+                home = self.resolver.resolve(ontology['home uri'], None, self.finding(context))
                 if home is not None:
                     ontology['home id'] = home['head']['genealogy']['home id']
                     result = True
@@ -1256,7 +1260,7 @@ class Environment(object):
     def expand_home(self, ontology, context=None):
         result = False
         if ontology and 'home uri' in ontology:
-            home = self.resolver.resolve(ontology['home uri'], None, context)
+            home = self.resolver.resolve(ontology['home uri'], None, self.finding(context))
             if home is not None:
                 ontology.overlay(home.genealogy)
                 result = True
@@ -1349,7 +1353,7 @@ class Repository(object):
             self.log.debug('closing mongodb connection to %s', self.mongodb['mongodb safe url'])
             self._connection.close()
 
-    def resolve_inode(self, decoded):
+    def resolve_inode(self, decoded, context=None):
         def resolve_homology(path):
             result = path
             if self.homology and 'alternate' in self.homology.synonym:
@@ -1400,7 +1404,7 @@ class Repository(object):
                 location = None
                 # raise UnresolvableResourceError('no decodable home uri')
 
-            elif not self.env.expand_home(location):
+            elif not self.env.expand_home(location, context):
                 raise UnresolvableResourceError('unresolvable home uri {}'.format(location['home uri']))
 
         return location
