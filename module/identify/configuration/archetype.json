@@ -1,0 +1,12 @@
+{
+    "archetype": {
+        "answer": {
+            "plural": true, 
+            "type": "string"
+        }, 
+        "questions": {
+            "plural": true, 
+            "type": "string"
+        }
+    }
+}

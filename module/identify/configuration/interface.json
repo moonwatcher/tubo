@@ -1,0 +1,62 @@
+{
+    "interface": {
+        "default": {
+            "prototype": {
+                "answer": {
+                    "flag": [
+                        "answer"
+                    ], 
+                    "parameter": {
+                        "help": "number of the question, and then what it is: a candidate by its number, an id like tmdb603 or tmdb31623 s03, the word number or title for the order of the episodes, pairs like 6=7 or 20=ignore for single episodes, ignore for all of it, or upgrade for a file the library has already", 
+                        "metavar": "WORD", 
+                        "nargs": "+"
+                    }
+                }, 
+                "questions": {
+                    "flag": [
+                        "questions"
+                    ], 
+                    "parameter": {
+                        "help": "numbers of the questions to show in full", 
+                        "metavar": "NUMBER", 
+                        "nargs": "*"
+                    }
+                }
+            }, 
+            "section": {
+                "action": {
+                    "identify": {
+                        "argument": [
+                            "scan path", 
+                            "recursive", 
+                            "all", 
+                            "sync"
+                        ], 
+                        "instruction": {
+                            "help": "find out what new files with messy names are"
+                        }, 
+                        "order": 400
+                    }, 
+                    "question": {
+                        "argument": [
+                            "questions"
+                        ], 
+                        "instruction": {
+                            "help": "show what identify could not decide"
+                        }, 
+                        "order": 410
+                    }, 
+                    "answer": {
+                        "argument": [
+                            "answer"
+                        ], 
+                        "instruction": {
+                            "help": "answer a question of identify"
+                        }, 
+                        "order": 420
+                    }
+                }
+            }
+        }
+    }
+}

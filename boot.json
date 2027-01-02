@@ -102,6 +102,11 @@
             "enabled": true, 
             "name": "multimedia", 
             "path": "module/multimedia/configuration"
+        }, 
+        {
+            "enabled": true, 
+            "name": "identify", 
+            "path": "module/identify/configuration"
         }
     ], 
     "repository setting path": "repository.json", 

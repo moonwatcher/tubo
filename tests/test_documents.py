@@ -265,7 +265,7 @@ class Documents(unittest.TestCase):
         from datetime import datetime
         from ontology import Ontology
         from jobqueue import Job, Task
-        asked, answer, down = [], service.urlopen, [ True ]
+        asked, answer, down, silent = [], service.urlopen, [ True ], []
         def count(request, timeout=None):
             asked.append(request.full_url)
             if down: raise service.URLError('down')
@@ -282,6 +282,7 @@ class Documents(unittest.TestCase):
                 self.assertIs(task.context['unanswered'], j.unanswered)
                 found.append(self.resolver.resolve(uri, None, task.context))
             self.assertNotIn('unanswered', j.document.node['body'])
+            silent.append([ answered for answered in j.unanswered.values() ])
             return found
 
         with unittest.mock.patch.object(service, 'urlopen', count):
@@ -295,6 +296,8 @@ class Documents(unittest.TestCase):
             down.clear()
             self.assertNotIn(None, job('/c/en/tmdb/movie/1', False))
             self.assertEqual(len(asked), 3)
+            # a server that is down has not answered, which is not the same as an answer with nothing in it
+            self.assertEqual(silent, [ [ False ], [ False ], [] ])
 
     def test_files_of_an_unknown_work_ask_for_it_once(self):
         import service

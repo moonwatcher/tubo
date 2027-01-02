@@ -1,0 +1,34 @@
+{
+    "namespace": {
+        "ns/system/command/default": {
+            "element": {
+                "answer": {
+                    "decode": false
+                }, 
+                "questions": {
+                    "decode": false
+                }
+            }
+        }, 
+        "ns/system/job": {
+            "element": {
+                "answer": {
+                    "decode": false
+                }, 
+                "questions": {
+                    "decode": false
+                }
+            }
+        }, 
+        "ns/system/task": {
+            "element": {
+                "answer": {
+                    "decode": false
+                }, 
+                "questions": {
+                    "decode": false
+                }
+            }
+        }
+    }
+}

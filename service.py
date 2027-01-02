@@ -183,6 +183,9 @@ class Resolver(object):
         return buffer
 
 class Query(object):
+    # whether the server said anything at all
+    answered = False
+
     def __init__(self, handler, uri, location, context, branch, match, base):
         self.log = logging.getLogger('Resolver')
         self.handler = handler
@@ -334,10 +337,11 @@ class Query(object):
 
     @property
     def unanswered(self):
-        # The addresses that gave nothing in this job. Kept in memory and never saved, so the next job asks again.
+        # The addresses that gave nothing in this job, and whether that is what the server said or it never answered.
+        # Kept in memory and never saved, so the next job asks again.
         if self.context is not None and 'unanswered' in self.context:
             return self.context['unanswered']
-        return set()
+        return {}
 
     @property
     def genealogy(self):
@@ -539,7 +543,7 @@ class ResourceHandler(object):
                         self.fetch(query)
                         self.collect(query)
                         self.parse(query)
-                        if query.remote and not query.entries: query.unanswered.add(query.address)
+                        if query.remote and not query.entries: query.unanswered.setdefault(query.address, query.answered)
                         self.search(query)
                         self.store(query)
                         self.locate(query)
@@ -648,11 +652,12 @@ class ResourceHandler(object):
         query.prepare()
         if query.remote and query.address not in query.unanswered:
             content = self.ask(query.remote)
+            query.answered = content is not None
             if content is not None and len(content) > 0:
                 query.sources.append(content)
 
     def ask(self, url):
-        # returns the decoded answer, or None if there wasn't any
+        # returns the decoded answer, empty if the server has no such thing, or None if it did not answer
         self.log.debug('fetching %s', url)
         content = None
         try:
@@ -661,6 +666,8 @@ class ResourceHandler(object):
             self.log.warning('Bad http status error when requesting %s', url)
         except HTTPError as e:
             self.log.warning('Server returned an error when requesting %s: %s', url, e.code)
+            # that there is no such thing is an answer too
+            if e.code == 404: content = {}
         except URLError as e:
             self.log.warning('Could not reach server when requesting %s: %s', url, e.reason)
         else:

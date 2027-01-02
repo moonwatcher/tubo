@@ -1,0 +1,26 @@
+{
+    "module": {
+        "identify": {
+            "include": [
+                {
+                    "path": "archetype.json"
+                }, 
+                {
+                    "path": "namespace.json"
+                }, 
+                {
+                    "path": "rule.json"
+                }, 
+                {
+                    "path": "table.json"
+                }, 
+                {
+                    "path": "interface.json"
+                }, 
+                {
+                    "path": "preset.json"
+                }
+            ]
+        }
+    }
+}

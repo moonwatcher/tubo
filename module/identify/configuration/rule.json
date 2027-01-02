@@ -1,0 +1,68 @@
+{
+    "rule": {
+        "rule/job/implementation": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.identify.queue.identify.IdentifyJob"
+                        }
+                    ], 
+                    "equal": {
+                        "action": "identify"
+                    }, 
+                    "requires": [
+                        "action"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.identify.queue.identify.IdentifyJob"
+                        }
+                    ], 
+                    "equal": {
+                        "action": "question"
+                    }, 
+                    "requires": [
+                        "action"
+                    ]
+                }, 
+                {
+                    "apply": [
+                        {
+                            "property": "implementation", 
+                            "value": "module.identify.queue.identify.IdentifyJob"
+                        }
+                    ], 
+                    "equal": {
+                        "action": "answer"
+                    }, 
+                    "requires": [
+                        "action"
+                    ]
+                }
+            ]
+        }, 
+        "rule/job/log/default": {
+            "branch": [
+                {
+                    "apply": [
+                        {
+                            "property": "save job execution", 
+                            "value": false
+                        }
+                    ], 
+                    "equal": {
+                        "action": "question"
+                    }, 
+                    "requires": [
+                        "action"
+                    ]
+                }
+            ]
+        }
+    }
+}

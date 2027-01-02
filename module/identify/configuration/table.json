@@ -1,0 +1,62 @@
+{
+    "table": {
+        "identify/file": {
+            "collection": "identify_file", 
+            "index": [
+                {
+                    "key": [
+                        [
+                            "path", 
+                            1
+                        ]
+                    ], 
+                    "name": "path", 
+                    "unique": true
+                }
+            ], 
+            "keep": "local"
+        }, 
+        "identify/folder": {
+            "collection": "identify_folder", 
+            "index": [
+                {
+                    "key": [
+                        [
+                            "path", 
+                            1
+                        ]
+                    ], 
+                    "name": "path", 
+                    "unique": true
+                }
+            ], 
+            "keep": "local"
+        }, 
+        "identify/question": {
+            "collection": "identify_question", 
+            "index": [
+                {
+                    "key": [
+                        [
+                            "number", 
+                            1
+                        ]
+                    ], 
+                    "name": "number", 
+                    "unique": true
+                }, 
+                {
+                    "key": [
+                        [
+                            "key", 
+                            1
+                        ]
+                    ], 
+                    "name": "key", 
+                    "unique": true
+                }
+            ], 
+            "keep": "local"
+        }
+    }
+}

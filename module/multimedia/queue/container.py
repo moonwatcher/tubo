@@ -164,7 +164,7 @@ class ContainerTask(ResourceTask):
         except (OSError, HTTPException, TuboError) as e:
             # one picture that is gone says nothing about the others
             if not isinstance(e, TuboError) and not (isinstance(e, HTTPError) and e.code == 404): self.job.reachable = False
-            self.job.unanswered.add(url)
+            self.job.unanswered.setdefault(url, False)
             self.log.warning('no poster for %s, %s: %s', self.resource.path, url, e)
             return False
         finally:

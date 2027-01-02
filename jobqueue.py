@@ -572,7 +572,7 @@ class Job(object):
         self.ontology['threads'] = 0
 
         # the outside addresses that gave nothing, which are not asked again until the next job
-        self.unanswered = set()
+        self.unanswered = {}
 
         self.thread = None
         self.token = threading.Condition()
