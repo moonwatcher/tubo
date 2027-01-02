@@ -40,7 +40,7 @@ static const char* USAGE = R"(usage:
   mp4kit write FILE [DOCUMENT]  create or change an mp4 file, to match a JSON document
                                 that comes from a file or from standard input
   mp4kit optimize FILE          put the index first and the media in playing order,
-                                and drop what old edits left behind
+                                and drop what old edits left behind, unless it is in order
 
 A document has the names of tubo's ns/medium/resource namespaces, like what "read" prints:
   {
@@ -62,7 +62,8 @@ where "delay" is how many milliseconds after the picture it starts.
 
 Without a "source", FILE itself is changed. What the document leaves out stays as it is, null
 removes a tag, and "enabled": false removes a caption, the cover or the chapters. The change is
-made to a copy, which is compared with the file and only then takes its place.
+made to a copy, which is compared with the file and only then takes its place. A file that has
+all of it already is not touched. "optimize" does not touch a file that is in order already.
 
 Captions lose their formatting, so that all of them look the same. "formatted": true keeps bold,
 italic and underline.

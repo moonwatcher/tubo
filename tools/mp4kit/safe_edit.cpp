@@ -2,6 +2,9 @@
 
 #include "common.hpp"
 #include "compare.hpp"
+#include "ffmpeg.hpp"
+#include "file_layout.hpp"
+#include "mp4file.hpp"
 
 #include <mp4v2/mp4v2.h>
 
@@ -180,7 +183,94 @@ bool writeOptimized(const string& path, const string& target) {
     return written;
 }
 
+// The samples of a track are in chunks, and optimizing moves whole chunks.
+struct Chunk {
+    int64_t start;          // in the file
+    int64_t end;
+    double time;            // in seconds
+    bool pictureOrSound;
+};
+
+uint64_t trackNumber(MP4FileHandle file, MP4TrackId track, const string& field) {
+    uint64_t value = 0;
+    MP4GetTrackIntegerProperty(file, track, ("mdia.minf.stbl." + field).c_str(), &value);
+    return value;
+}
+
+// How many samples each chunk has. The file only writes down where that number changes.
+vector<uint64_t> samplesInChunks(MP4FileHandle file, MP4TrackId track) {
+    const bool isLarge = MP4HaveTrackAtom(file, track, "mdia.minf.stbl.co64");
+    const uint64_t chunkCount = trackNumber(file, track, isLarge ? "co64.entryCount" : "stco.entryCount");
+    const uint64_t changes = trackNumber(file, track, "stsc.entryCount");
+    vector<uint64_t> sizes;
+    for (uint64_t i = 0; i < changes; i++) {
+        const auto entry = [&](uint64_t n) { return "stsc.entries[" + std::to_string(n) + "]."; };
+        const uint64_t samples = trackNumber(file, track, entry(i) + "samplesPerChunk");
+        const bool isLast = i + 1 == changes;
+        const uint64_t until =
+            isLast ? chunkCount : trackNumber(file, track, entry(i + 1) + "firstChunk") - 1;
+        sizes.resize(std::max<uint64_t>(sizes.size(), std::min(until, chunkCount)), samples);
+    }
+    return sizes;
+}
+
+void addChunks(const vector<uint64_t>& sizes, AVStream* stream, vector<Chunk>& chunks) {
+    const AVMediaType type = stream->codecpar->codec_type;
+    const bool pictureOrSound = type == AVMEDIA_TYPE_VIDEO || type == AVMEDIA_TYPE_AUDIO;
+    const uint64_t count = avformat_index_get_entries_count(stream);
+    uint64_t first = 0;
+    for (uint64_t size : sizes) {
+        const uint64_t last = first + size - 1;
+        if (size == 0 || last >= count) {
+            return;
+        }
+        const AVIndexEntry* from = avformat_index_get_entry(stream, static_cast<int>(first));
+        const AVIndexEntry* to = avformat_index_get_entry(stream, static_cast<int>(last));
+        chunks.push_back({from->pos, to->pos + to->size,
+                          from->timestamp * av_q2d(stream->time_base), pictureOrSound});
+        first = last + 1;
+    }
+}
+
+vector<Chunk> chunksInFileOrder(const string& path) {
+    AVDictionary* everySample = nullptr;
+    av_dict_set(&everySample, "ignore_editlist", "1", 0);
+    const MediaInput media(path, everySample);
+    const Mp4File file(path, Mp4File::Access::Read);
+    vector<Chunk> chunks;
+    for (unsigned i = 0; i < media->nb_streams; i++) {
+        AVStream* stream = media->streams[i];
+        if (!isCover(stream)) {
+            addChunks(samplesInChunks(file.handle, stream->id), stream, chunks);
+        }
+    }
+    std::sort(chunks.begin(), chunks.end(),
+              [](const Chunk& a, const Chunk& b) { return a.start < b.start; });
+    return chunks;
+}
+
+// A player reads ahead. What it needs next may not be far behind what it has read already. Changed
+// subtitles are, they are added at the end. A file that was cut off is not in order either.
+bool isInPlayingOrder(const string& path) {
+    const double farBehind = 10;
+    const int64_t fileSize = sizeOrZero(path);
+    double reached = 0;
+    for (const Chunk& chunk : chunksInFileOrder(path)) {
+        if (chunk.end > fileSize || chunk.time < reached - farBehind) {
+            return false;
+        }
+        if (chunk.pictureOrSound) {
+            reached = std::max(reached, chunk.time);
+        }
+    }
+    return true;
+}
+
 }  // namespace
+
+bool isOptimized(const string& path) {
+    return readLayout(path).optimized && isInPlayingOrder(path);
+}
 
 void optimize(const string& path) {
     const string optimized = path + ".optimizing";

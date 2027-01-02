@@ -15,4 +15,7 @@ struct SubtitleTrack {
     bool forced = false;    // shown even when the viewer did not ask for subtitles
 };
 
+// Whether the track is what addSubtitleTrack() would make.
+bool isSameTrack(MP4FileHandle file, MP4TrackId track, const SubtitleTrack& subtitles);
+
 void addSubtitleTrack(MP4FileHandle file, const SubtitleTrack& subtitles);

@@ -39,6 +39,14 @@ Size presentationSize(MP4FileHandle file) {
     return {MP4GetTrackVideoWidth(file, video), MP4GetTrackVideoHeight(file, video)};
 }
 
+uint8_t fontSizeFor(Size picture) {
+    return static_cast<uint8_t>(std::min(255.0, picture.height * 0.05));
+}
+
+uint16_t boxHeightFor(Size picture) {
+    return static_cast<uint16_t>(picture.height * 0.15);
+}
+
 // A track sits in the top left corner. The last row of its matrix moves it, in 16.16 fixed point.
 void moveDown(MP4FileHandle file, MP4TrackId track, uint16_t pixels) {
     const uint32_t matrixSize = 36;     // three rows of three numbers
@@ -58,7 +66,7 @@ void moveDown(MP4FileHandle file, MP4TrackId track, uint16_t pixels) {
 // White text without a background, centred in a box along the bottom of the picture.
 MP4TrackId createTrack(MP4FileHandle file, Size picture, uint8_t fontSize, bool forced) {
     const bool isFirst = subtitleTracks(file).empty();
-    const uint16_t boxHeight = static_cast<uint16_t>(picture.height * 0.15);
+    const uint16_t boxHeight = boxHeightFor(picture);
     const MP4TrackId track = MP4AddSubtitleTrack(file, MILLISECONDS, picture.width, boxHeight);
     if (track == MP4_INVALID_TRACK_ID) {
         fail("failed to add a subtitle track");
@@ -155,34 +163,98 @@ vector<uint8_t> encodeCue(const Cue& cue, uint8_t fontSize) {
     return sample.bytes;
 }
 
-void writeSample(MP4FileHandle file, MP4TrackId track, const vector<uint8_t>& sample, uint64_t duration) {
-    const uint32_t size = static_cast<uint32_t>(sample.size());
-    require(MP4WriteSample(file, track, sample.data(), size, duration), "write subtitles");
-}
+struct Sample {
+    vector<uint8_t> bytes;
+    uint64_t duration;
+};
 
 // Samples follow each other without gaps, so there is an empty one wherever nothing is said.
-void writeCues(MP4FileHandle file, MP4TrackId track, const vector<Cue>& cues, uint8_t fontSize) {
+vector<Sample> samplesOf(const vector<Cue>& cues, uint8_t fontSize) {
     const vector<uint8_t> silence = {0, 0};
+    vector<Sample> samples;
     uint64_t now = 0;
     for (const Cue& cue : cues) {
         if (cue.begin > now) {
-            writeSample(file, track, silence, cue.begin - now);
+            samples.push_back({silence, cue.begin - now});
         }
-        writeSample(file, track, encodeCue(cue, fontSize), cue.end - cue.begin);
+        samples.push_back({encodeCue(cue, fontSize), cue.end - cue.begin});
         now = cue.end;
     }
-    writeSample(file, track, silence, 10);      // takes the last cue off the screen
+    samples.push_back({silence, 10});       // takes the last cue off the screen
+    return samples;
+}
+
+bool sameSample(MP4FileHandle file, MP4TrackId track, MP4SampleId id, const Sample& sample) {
+    uint8_t* bytes = nullptr;       // mp4v2 allocates it
+    uint32_t size = 0;
+    MP4Duration duration = 0;
+    if (!MP4ReadSample(file, track, id, &bytes, &size, nullptr, &duration)) {
+        return false;
+    }
+    const bool same = duration == sample.duration &&
+                      vector<uint8_t>(bytes, bytes + size) == sample.bytes;
+    MP4Free(bytes);
+    return same;
+}
+
+bool hasNumber(MP4FileHandle file, MP4TrackId track, const string& field, uint64_t expected) {
+    uint64_t value = 0;
+    return MP4GetTrackIntegerProperty(file, track, field.c_str(), &value) && value == expected;
+}
+
+string nameOf(MP4FileHandle file, MP4TrackId track) {
+    char* found = nullptr;
+    if (!MP4GetTrackName(file, track, &found) || !found) {
+        return "";
+    }
+    const string name = found;
+    MP4Free(found);
+    return name;
 }
 
 }  // namespace
 
+bool isSameTrack(MP4FileHandle file, MP4TrackId track, const SubtitleTrack& subtitles) {
+    const Size picture = presentationSize(file);
+    const uint8_t fontSize = fontSizeFor(picture);
+    char language[4] = {0};
+    const string format = "mdia.minf.stbl.stsd.tx3g.";
+    const bool sameSetup =
+        MP4HaveTrackAtom(file, track, "mdia.minf.stbl.stsd.tx3g") &&
+        MP4GetTrackTimeScale(file, track) == MILLISECONDS &&
+        MP4GetTrackLanguage(file, track, language) &&
+        language == languageCode(subtitles.language) && nameOf(file, track) == subtitles.name &&
+        hasNumber(file, track, format + "fontSize", fontSize) &&
+        hasNumber(file, track, format + "defTextBoxBottom", boxHeightFor(picture)) &&
+        hasNumber(file, track, format + "defTextBoxRight", picture.width) &&
+        hasNumber(file, track, format + "displayFlags", subtitles.forced ? ALWAYS_FORCED : 0);
+    if (!sameSetup) {
+        return false;
+    }
+    const vector<Sample> samples = samplesOf(subtitles.cues, fontSize);
+    if (MP4GetTrackNumberOfSamples(file, track) != samples.size()) {
+        return false;
+    }
+    for (size_t i = 0; i < samples.size(); i++) {
+        const MP4SampleId id = static_cast<MP4SampleId>(i + 1);     // they count from one
+        if (!sameSample(file, track, id, samples[i])) {
+            return false;
+        }
+    }
+    return true;
+}
+
 void addSubtitleTrack(MP4FileHandle file, const SubtitleTrack& subtitles) {
     const Size picture = presentationSize(file);
-    const uint8_t fontSize = static_cast<uint8_t>(std::min(255.0, picture.height * 0.05));
+    const uint8_t fontSize = fontSizeFor(picture);
     const MP4TrackId track = createTrack(file, picture, fontSize, subtitles.forced);
     setTrackLanguage(file, track, languageCode(subtitles.language));
     if (!subtitles.name.empty()) {
         MP4SetTrackName(file, track, subtitles.name.c_str());
     }
-    writeCues(file, track, subtitles.cues, fontSize);
+    for (const Sample& sample : samplesOf(subtitles.cues, fontSize)) {
+        const uint32_t size = static_cast<uint32_t>(sample.bytes.size());
+        require(MP4WriteSample(file, track, sample.bytes.data(), size, sample.duration),
+                "write subtitles");
+    }
 }

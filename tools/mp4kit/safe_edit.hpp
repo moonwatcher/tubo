@@ -31,6 +31,9 @@ private:
     struct stat originalStatus;
 };
 
+// Whether optimize() has nothing to do: the index comes first, and the media is in playing order.
+bool isOptimized(const std::string& path);
+
 // Writes the file again with the index first, the media in the order it is played, and without the
 // gaps that earlier changes left behind.
 void optimize(const std::string& path);

@@ -6,11 +6,22 @@
 import os
 import json
 
+from contextlib import contextmanager
+
 from ontology import Ontology
 from material import Resource
 from command import Command
 from module.multimedia.text import Caption, Menu, CaptionFilter
 from error import *
+
+def fit(picture, limit):
+    # what ffmpeg has to do to make a picture no larger than the preset allows
+    size = (picture['width'], picture['height'])
+    factor = 1.0
+    if limit.get('max length') and max(size) > limit['max length']: factor = limit['max length'] / max(size)
+    elif limit.get('min length') and min(size) > limit['min length']: factor = limit['min length'] / min(size)
+    argument = [ '-vf', 'scale={}:{}:flags=lanczos'.format(*[ round(e * factor) for e in size ]) ] if factor != 1.0 else []
+    return argument + [ '-frames:v', '1', '-update', '1' ]
 
 class Container(Resource):
     @property
@@ -238,10 +249,17 @@ class Matroska(AudioVideo):
         self.run(task, 'mkvextract', [ self.path, 'tracks' ] + [ '{}:{}'.format(s['stream order'], p.path) for s, p in extract ])
 
 class MP4(AudioVideo):
+    @contextmanager
+    def changing(self, task):
+        # mp4kit leaves a file alone when it is already what it should be, and then there is nothing new to read
+        before = self.trace(self.path)
+        try: yield
+        finally:
+            if self.trace(self.path) != before: self.refresh(task)
+            elif not task.simulated: self.log.info('%s needs no %s', self.path, task.ontology['action'])
+
     def optimize(self, task):
-        try:
-            self.run(task, 'mp4kit', [ 'optimize', self.path ])
-        finally: self.refresh(task)
+        with self.changing(task): self.run(task, 'mp4kit', [ 'optimize', self.path ])
 
     def tag(self, task):
         self.refresh(task)
@@ -252,9 +270,7 @@ class MP4(AudioVideo):
             hd = 2 if width >= 1900 else 1 if width >= 1200 else 0
         change = task.tags(self.meta, hd)
         if change:
-            try:
-                self.edit(task, { 'meta': change })
-            finally: self.refresh(task)
+            with self.changing(task): self.edit(task, { 'meta': change })
         else:
             self.log.info('the tags of %s already say what is known', self.path)
 
@@ -271,9 +287,7 @@ class MP4(AudioVideo):
             { 'stream kind': 'caption', 'track id': s['track id'], 'enabled': False }
             for s in self.stream if s['stream kind'] == 'caption' and s['language'] in language and s['track id'] is not None
         ]
-        try:
-            self.edit(task, { 'stream': drop + stream })
-        finally: self.refresh(task)
+        with self.changing(task): self.edit(task, { 'stream': drop + stream })
 
 class RawAudio(Container):
     def transcode(self, task):
@@ -296,13 +310,7 @@ class Image(Container):
             for stream in pivot.stream:
                 product = task.produce_once(kind=task.ontology['kind'] or 'png')
                 if product is None: return
-                size = (stream['width'], stream['height'])
-                factor = 1.0
-                if stream['max length'] and max(size) > stream['max length']: factor = stream['max length'] / max(size)
-                elif stream['min length'] and min(size) > stream['min length']: factor = stream['min length'] / min(size)
-                argument = [ '-y', '-v', 'error', '-i', self.path ]
-                if factor != 1.0: argument.extend([ '-vf', 'scale={}:{}:flags=lanczos'.format(*[ round(e * factor) for e in size ]) ])
-                self.run(task, 'ffmpeg', argument + [ '-frames:v', '1', '-update', '1', product.path ])
+                self.run(task, 'ffmpeg', [ '-y', '-v', 'error', '-i', self.path ] + fit(stream, stream) + [ product.path ])
                 return
 
 class Text(Container):

@@ -83,6 +83,9 @@ struct Plan {
     std::optional<bool> optimize;
 
     bool createsFile() const { return !source.empty(); }
+    bool changesNothing() const {
+        return meta.empty() && !cover && !chapters && captions.empty() && removedCaptions.empty();
+    }
 };
 
 Chapters readChapters(const json& menu) {
@@ -416,18 +419,69 @@ Chapters currentChapters(const string& path) {
     return {};
 }
 
+// Empty when there is none. Of several covers none is the cover, so that one takes their place.
+string currentCover(const string& path) {
+    const json description = describeMedia(path);
+    vector<int> covers;
+    for (const json& stream : description["stream"]) {
+        if (stream["stream kind"] == "image") {
+            covers.push_back(stream["stream order"]);
+        }
+    }
+    return covers.size() == 1 ? readCover(path, covers.front()) : "";
+}
+
+bool hasCovers(const string& path) {
+    const json description = describeMedia(path);
+    return std::any_of(description["stream"].begin(), description["stream"].end(),
+                       [](const json& stream) { return stream["stream kind"] == "image"; });
+}
+
+// Whether the captions to add are the ones to remove, in the same order.
+bool replacesCaptionsWithThemselves(const string& path, const Plan& plan) {
+    if (plan.captions.size() != plan.removedCaptions.size()) {
+        return false;
+    }
+    const Mp4File file(path, Mp4File::Access::Read);
+    requireSubtitleTracks(file.handle, plan.removedCaptions);
+    for (size_t i = 0; i < plan.captions.size(); i++) {
+        if (!isSameTrack(file.handle, plan.removedCaptions[i], plan.captions[i].track)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// Nothing is written that the file has already, so that running twice changes it once.
+void leaveOutWhatIsThere(const string& path, Plan& plan) {
+    if (plan.chapters && *plan.chapters == currentChapters(path)) {
+        plan.chapters.reset();
+    }
+    if (plan.cover) {
+        const bool same = plan.cover->empty() ? !hasCovers(path) : *plan.cover == currentCover(path);
+        if (same) {
+            plan.cover.reset();
+        }
+    }
+    if (replacesCaptionsWithThemselves(path, plan)) {
+        plan.captions.clear();
+        plan.removedCaptions.clear();
+    }
+}
+
 void changeFile(const string& path, Plan& plan) {
     if (!isMp4(path)) {
         fail(path + " is not an mp4 file");
     }
+    cleanCaptions(plan.captions);
+    leaveOutWhatIsThere(path, plan);
+    const bool hasToOptimize = plan.optimize.value_or(false) && !isOptimized(path);
+    if (plan.changesNothing() && !hasToOptimize) {
+        std::cout << "nothing to change" << std::endl;
+        return;
+    }
     const bool wasOptimized = readLayout(path).optimized;
     Draft draft(path);
-
-    // A document that was read from this file has its chapters in it. Those stay exactly as they are.
-    if (plan.chapters && *plan.chapters == currentChapters(path)) {
-        plan.chapters.reset();
-    }
-    cleanCaptions(plan.captions);
     applyPlan(draft.path(), plan);
     moveIndexToFront(draft.path());
     requireSamePictureAndSound(path, draft.path());
@@ -454,6 +508,10 @@ void writeDocument(const string& path, const json& document) {
 void optimizeFile(const string& path) {
     if (!isMp4(path)) {
         fail(path + " is not an mp4 file");
+    }
+    if (isOptimized(path)) {
+        std::cout << "nothing to change" << std::endl;
+        return;
     }
     Draft draft(path);
     optimize(draft.path());
