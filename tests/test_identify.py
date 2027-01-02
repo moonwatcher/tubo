@@ -73,5 +73,19 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(len(judge_season([ file('Mini.S01E0{}.mkv'.format(i + 1), m) for i, m in enumerate((2, 3, 4)) ], known).identity), 3)
         self.assertEqual(judge_season([ file('Mini.S01E0{}.mkv'.format(i + 1), m) for i, m in enumerate((2, 3, 1)) ], known).identity, {})
 
+class ProcessTest(unittest.TestCase):
+    def test_only_what_was_started_here_is_cleaned_up(self):
+        # the rest of a command line is in the same group, like the less in tubo | less
+        import subprocess
+        script = 'import os, subprocess, sys; sys.path.insert(0, {!r}); from jobqueue import ProcessTable; ' \
+            'own = subprocess.Popen(["sleep", "5"]); found = [ p["pid"] for p in ProcessTable(os.getpid(), os.getpgid(0)).collect() ]; ' \
+            'print(own.pid in found, int(sys.argv[1]) in found); own.kill()'.format(sys.path[0])
+        beside = subprocess.Popen([ 'sleep', '5' ])
+        try: output = subprocess.run([ sys.executable, '-c', script, str(beside.pid) ], stdout=subprocess.PIPE).stdout.decode().split()
+        finally:
+            beside.kill()
+            beside.wait()
+        self.assertEqual(output, [ 'True', 'False' ])
+
 if __name__ == '__main__':
     unittest.main()

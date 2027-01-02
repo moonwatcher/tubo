@@ -258,6 +258,7 @@ class ContainerTask(ResourceTask):
                 self.job.push(task)
 
     def chain(self):
+        # what the whole file is made by is the last one, and it is returned
         # explode the file, and implode the pieces after everything that was started for them is done
         explode = self.make_follower({ 'action': 'explode' }, self.location)
         preset = 'fragment' if self.ontology['preset'] == 'default' else self.ontology['preset']
@@ -266,6 +267,7 @@ class ContainerTask(ResourceTask):
         self.after(implode, explode.uuid, 'group')
         self.job.push(explode)
         self.job.push(implode)
+        return implode
 
     # tags
 

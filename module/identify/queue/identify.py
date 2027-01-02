@@ -20,6 +20,22 @@ from error import *
 # a file that was written this recently, in seconds, may still be arriving
 SETTLED = 60
 
+def title_of(r):
+    return r['title'] + (', season {}'.format(r['season']) if r['kind'] == 'episode' else ' ({})'.format(r['year']) if r['year'] else '')
+
+def write_question(env, key, kind, title, issue, files, candidate):
+    question = env.repository.database['identify_question']
+    now = datetime.utcnow()
+    node = question.find_one({ 'key': key })
+    if node is None: node = { 'key': key, 'number': env.resolver.issue('question'), 'created': now, 'file': [] }
+
+    # files that were there before stay in the question, without repeating the ones asked about again
+    path = [ f['path'] for f in files ]
+    keep = [ e for e in node['file'] if node.get('state') == 'open' and e['path'] not in path ]
+    node['file'] = sorted(keep + files, key=lambda e: e['path'])
+    node.update({ 'state': 'open', 'issue': issue, 'candidate': candidate, 'updated': now, 'kind': kind, 'title': title })
+    question.replace_one({ 'key': key }, node, upsert=True)
+
 class IdentifyJob(Job):
     def load(self):
         Job.load(self)
@@ -181,7 +197,8 @@ class IdentifyTask(Task):
         if home is None: return None
         cursor = self.repository.database['medium_resource'].find({ 'head.genealogy.home id': home.genealogy['home id'], 'head.genealogy.kind': { '$in': [ 'mkv', 'm4v' ] } })
         owned = [ Document(self.env, None, r) for r in cursor ]
-        owned = [ r.body['meta'] for r in owned if r.genealogy['path'] != f['path'] and r.body and r.body['meta'] ]
+        # a download that is waiting to be taken in is known too, and is not in the library
+        owned = [ r.body['meta'] for r in owned if r.body and r.body['meta'] and self.table[0].find_one({ 'path': r.genealogy['path'] }) is None ]
         if not owned: return None
         size = self.picture(self.probe(f['path'], [ '-select_streams', 'v:0', '-show_entries', 'stream=width' ]))
         if size > max([ self.picture(m['width']) for m in owned ]): return 'upgrade'
@@ -203,19 +220,8 @@ class IdentifyTask(Task):
 
     def ask(self, key, issue, files, detail, candidate):
         if self.simulated: return self.log.info('would ask about %d files: %s', len(files), issue)
-        question = self.table[2]
-        now = datetime.utcnow()
-        node = question.find_one({ 'key': key })
-        if node is None: node = { 'key': key, 'number': self.env.resolver.issue('question'), 'created': now, 'file': [] }
-
-        # files that were there before stay in the question, without repeating the ones asked about again
-        path = [ f['path'] for f in files ]
-        keep = [ e for e in node['file'] if node.get('state') == 'open' and e['path'] not in path ]
-        node['file'] = sorted(keep + [ { 'path': f['path'], 'detail': detail.get(f['path']) } for f in files ], key=lambda e: e['path'])
-        r = files[0]['read']
-        node.update({ 'state': 'open', 'issue': issue, 'candidate': candidate, 'updated': now, 'kind': key.split(' ')[0] if key.split(' ')[0] in ('copy', 'owned') else r['kind'],
-            'title': r['title'] + (', season {}'.format(r['season']) if r['kind'] == 'episode' else ' ({})'.format(r['year']) if r['year'] else '') })
-        question.replace_one({ 'key': key }, node, upsert=True)
+        r, kind = files[0]['read'], key.split(' ')[0]
+        write_question(self.env, key, kind if kind in ('copy', 'owned') else r['kind'], title_of(r), issue, [ { 'path': f['path'], 'detail': detail.get(f['path']) } for f in files ], candidate)
 
     def close(self, question, path):
         # it settled itself, because TMDb knows more than it did
@@ -266,6 +272,12 @@ class IdentifyTask(Task):
         elif node['kind'] == 'owned':
             if word not in ([ 'upgrade' ], [ 'ignore' ]): raise InvalidResourceError('question {} is answered with upgrade or ignore'.format(number))
             for f in files: self.record({ 'path': f['path'], 'state': 'upgrade' if word == [ 'upgrade' ] else 'ignored', 'name': f['name'] })
+        elif node['kind'] == 'failed':
+            if word not in ([ 'retry' ], [ 'replace' ], [ 'ignore' ]): raise InvalidResourceError('question {} is answered with retry, replace or ignore'.format(number))
+            for f in files:
+                change = { 'path': f['path'], 'state': 'ignored' if word == [ 'ignore' ] else f.get('before') or 'identified', 'name': f['name'] }
+                if word == [ 'replace' ]: change['replace'] = True
+                self.record(change)
         else:
             node['answer'] = word
             identity, problem = self.follow(node, files)

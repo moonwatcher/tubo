@@ -7,7 +7,7 @@
                         "answer"
                     ], 
                     "parameter": {
-                        "help": "number of the question, and then what it is: a candidate by its number, an id like tmdb603 or tmdb31623 s03, the word number or title for the order of the episodes, pairs like 6=7 or 20=ignore for single episodes, ignore for all of it, or upgrade for a file the library has already", 
+                        "help": "number of the question, and then what it is: a candidate by its number, an id like tmdb603 or tmdb31623 s03, the word number or title for the order of the episodes, pairs like 6=7 or 20=ignore for single episodes, ignore for all of it, or upgrade for a file the library has already. For a file that could not be taken in: retry, replace or ignore", 
                         "metavar": "WORD", 
                         "nargs": "+"
                     }
@@ -54,6 +54,21 @@
                             "help": "answer a question of identify"
                         }, 
                         "order": 420
+                    }, 
+                    "ingest": {
+                        "argument": [
+                            "scan path", 
+                            "kind", 
+                            "volume", 
+                            "profile", 
+                            "preset", 
+                            "overwrite", 
+                            "language"
+                        ], 
+                        "instruction": {
+                            "help": "take the files that were identified into the library"
+                        }, 
+                        "order": 430
                     }
                 }
             }

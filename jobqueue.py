@@ -96,24 +96,32 @@ class ProcessTable(object):
     def collect(self):
         from subprocess import Popen, PIPE
         decedents = None
-        command = [ 'ps', '-e', '-o', 'pid,pgid,command' ]
+        command = [ 'ps', '-e', '-o', 'pid,ppid,pgid,command' ]
         ps = Popen(command, stdout=PIPE, stderr=PIPE)
         output, error = ps.communicate()
         if output:
             decedents = []
             output = output.decode('utf8')
             all = [ line.split() for line in output.split('\n') ]
-            pid = str(self.pid)
             pgid = str(self.gid)
+
+            # Only what this program started. The group also holds the rest of the command line, like the less in tubo | less.
+            parent = { process[0]: process[1] for process in all if process }
+            def started_here(pid):
+                while pid in parent:
+                    pid = parent[pid]
+                    if pid == str(self.pid): return True
+                return False
+
             for process in all:
                 if process:
                     try:
-                        if process[0] != pid and process[1] == pgid:
+                        if process[2] == pgid and started_here(process[0]):
                             decedents.append(
                                 {
                                     'pid': int(process[0]),
-                                    'pgid': int(process[1]),
-                                    'command': process[2]
+                                    'pgid': int(process[2]),
+                                    'command': process[3]
                                 }
                             )
                     except ValueError: pass

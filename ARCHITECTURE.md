@@ -563,7 +563,7 @@ An audiobook has no address and no source in tubo yet, and `.m4b` is not a known
 
 This is the module `module/identify`. It plugs into core the way multimedia does, and nothing else in tubo calls it.
 
-- **`identify -r FOLDER`** finds out what the new files are. It never renames, moves or changes a file, and it doesn't take them in yet: it only records what they are.
+- **`identify -r FOLDER`** finds out what the new files are. It never renames, moves or changes a file. It only records what they are.
 - **`question`** shows what it could not decide and why. `question 3` shows every file of one question.
 - **`answer 3 ...`** settles one: a candidate by its number, an id (`tmdb603`, or `tmdb31623 s03`), `title` when a release orders the episodes differently, `6=7` or `20=ignore` for a single episode, `ignore` for all of it, or `upgrade`. An answer that leaves a file without an episode is refused. One about a season also holds for episodes of it that arrive later.
 
@@ -573,9 +573,17 @@ This is the module `module/identify`. It plugs into core the way multimedia does
 
 **When the library has it already** the file is not simply passed over, because it can be a better copy of something old. A bigger picture (DVD, 720p, 1080p, 4K) makes it an upgrade. Otherwise, a library file that is newer than the download was most likely made from it. If the library's is older, that is a question. Nothing is replaced. Several downloads of the same work are a question too.
 
+**`ingest`** takes the files that were identified into the library (`module/identify/queue/ingest.py`). It is `prepare`, told what each file is instead of reading it from the name, and it takes the same options. Given folders, it only takes the files in them.
+
+- The download stays where it is, unchanged, because it may still be shared. Its record is removed afterwards, and so are the pieces that were taken out of it.
+- A file that is in the way is not replaced, also not for an upgrade. That is a question, and the answers are `replace`, `retry` and `ignore`. The old file is only gone when the new one is finished.
+- Anything else that goes wrong is a question too, and the file isn't tried again until it is answered.
+- A file that changed since it was identified has to be identified again first.
+- Only mkv and mp4 can be packed.
+
 The tables are `identify_folder`, `identify_file` and `identify_question`. `clear` leaves them alone unless it is told to delete what was made by hand.
 
-**Tested** in `tests/test_identify.py`, with the program on made-up files of the right length, and its judgement on the names and lengths of 1,043 real downloads.
+**Tested** in `tests/test_identify.py`, with the program on made-up files of the right length and on copies of real downloads, and its judgement on the names and lengths of 1,043 real downloads.
 
 ### The cover
 

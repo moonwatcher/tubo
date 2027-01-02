@@ -200,7 +200,10 @@ class AudioVideo(Container):
         if product is not None: action(task, product)
 
     def implode_mkv(self, task, product):
-        argument = [ '--output', product.path ]
+        # an existing file is only replaced by one that is finished
+        path = product.path
+        if os.path.exists(path): path += '.new'
+        argument = [ '--output', path ]
         for pivot in task.transform.pivot:
             if not pivot.stream: continue
             argument.extend(pivot.location['mkvmerge flags'] or ())
@@ -227,7 +230,10 @@ class AudioVideo(Container):
         try:
             self.run(task, 'mkvmerge', argument)
         except UnsuccessfulTerminationError:
-            if task.command[-1]['return code'] != 1: raise
+            if task.command[-1]['return code'] != 1:
+                if not task.simulated and os.path.exists(path): os.remove(path)
+                raise
+        if path != product.path and not task.simulated: os.replace(path, product.path)
 
     def implode_m4v(self, task, product):
         stream, sound, replaced = [], [], set()
