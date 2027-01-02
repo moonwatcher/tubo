@@ -11,6 +11,7 @@ import logging
 import os
 import sys
 import tempfile
+import threading
 import types
 import unittest
 import unittest.mock
@@ -21,7 +22,7 @@ sys.path.append(os.environ.get('TUBO_SOURCE') or os.path.dirname(os.path.dirname
 try:
     from environment import Environment
     from ontology import Ontology
-    from module.multimedia.material import AudioVideo
+    from module.multimedia.material import AudioVideo, fit
     from module.multimedia.queue.container import ContainerTask, Pivot, Transform
 except ImportError as e:
     raise unittest.SkipTest('environment can not be loaded here: {}'.format(e))
@@ -159,6 +160,44 @@ class Change(unittest.TestCase):
         change = self.change(dict(purchase, comment='x'))
         self.assertIn('comment', change)
         for k in purchase: self.assertNotIn(k, change)
+
+class Poster(unittest.TestCase):
+    setting = { 'transform': [
+        { 'branch': [ { 'kind': 'srt' } ] },
+        { 'branch': [ { 'kind': 'png', 'language': 'en', 'profile': 'normal' }, { 'kind': 'png', 'language': 'he', 'profile': 'normal' } ] } ] }
+
+    def fetched(self, picture, library=()):
+        task = ContainerTask.__new__(ContainerTask)
+        task.log = logging.getLogger('test')
+        task.job = type('Job', (), { 'env': env, 'downloading': threading.Lock() })()
+        task.context = None
+        picture = [ Ontology(env, 'ns/knowledge/image', { k.replace('_', ' '): v for k, v in p.items() }) for p in picture ]
+        task.resource = type('Resource', (), { 'knowledge': Knowledge(9, { 'pictures': picture }), 'path': '/x.m4v', 'env': env })()
+        result = []
+        task.fetch = lambda poster, branch: result.append((poster['image url'], branch['language']))
+        library = [ type('Resource', (), { 'location': Ontology(env, 'ns/service/genealogy', e) })() for e in library ]
+        with unittest.mock.patch.object(Transform, 'space', lambda self: library): task.download(self.setting)
+        return result
+
+    def test_best_english_poster(self):
+        poster = lambda url, language, average, count=1, image='poster': dict(image_url=url, language=language, tmdb_vote_average=average, tmdb_vote_count=count, image_class=image)
+        self.assertEqual(self.fetched([ poster('/fr', 'fr', 9.0), poster('/few', 'en', 6.0, 2), poster('/best', 'en', 6.0, 9), poster('/still', 'en', 9.0, 9, 'backdrop'), poster('/he', 'he', 8.0) ]), [ ('/best', 'en') ])
+        self.assertEqual(self.fetched([ poster('/fr', 'fr', 9.0), poster('/he', 'he', 1.0) ]), [ ('/he', 'he') ])
+        self.assertEqual(self.fetched([ poster('/fr', 'fr', 9.0) ]), [])
+
+    def test_the_library_comes_first(self):
+        english = dict(image_url='/en', language='en', image_class='poster')
+        for language, profile, expected in (('en', 'normal', []), ('he', 'normal', []), ('en', 'other', [ ('/en', 'en') ])):
+            self.assertEqual(self.fetched([ english ], [ { 'kind': 'png', 'language': language, 'profile': profile } ]), expected)
+
+    def test_a_picture_knows_what_it_shows(self):
+        body = Ontology(env, 'ns/knowledge/movie', { 'posters': [ Ontology(env, 'ns/knowledge/image', { 'image url': '/p' }) ], 'backdrops': [ Ontology(env, 'ns/knowledge/image', { 'image url': '/b' }) ] })
+        body.normalize()
+        self.assertEqual({ p['image url']: p['image class'] for p in body['pictures'] }, { '/p': 'poster', '/b': 'backdrop' })
+
+    def test_size(self):
+        self.assertEqual(fit({ 'width': 1500, 'height': 2250 }, { 'max length': 1024 })[:2], [ '-vf', 'scale=683:1024:flags=lanczos' ])
+        self.assertNotIn('-vf', fit({ 'width': 500, 'height': 750 }, { 'max length': 1024 }))
 
 class Implode(unittest.TestCase):
     # what mp4kit is asked to put in the file

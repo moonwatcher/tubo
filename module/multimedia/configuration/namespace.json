@@ -315,6 +315,7 @@
                 "height": {
                     "tmdb": "height"
                 }, 
+                "image class": null, 
                 "image url": {
                     "tmdb": "file_path"
                 }, 

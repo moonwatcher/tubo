@@ -5050,7 +5050,8 @@
                 "class": "module.multimedia.service.tmdb.TMDbHandler"
             }, 
             "match": "^/c(?:/[a-z]{2})?/tmdb/.*$", 
-            "remote base": "http://api.themoviedb.org/3"
+            "remote base": "http://api.themoviedb.org/3", 
+            "remote image base": "https://image.tmdb.org/t/p/original"
         }, 
         "wikidata": {
             "branch": {

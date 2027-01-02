@@ -427,6 +427,8 @@ So the name of a file says which work it is, and the profile says which variatio
 
 The file name doesn't carry the profile, and by the rule above the folder doesn't count. **Tested:** a file in a folder named `4k` and one in a folder named `1080p` both came out of a scan as `default`.
 
+**A file outside every volume has a record too,** and it is stored. It is found by the digest of its path, and doesn't say a volume. What it does need is a name that leads to a known work, otherwise it is ignored. **Tested:** with and without a default volume. The older code meant to do it differently: each volume had an `index` setting, and a file was only worth storing (`Resource.indexed`) when its volume had it on. Nothing used that, and here `indexed` is always true.
+
 **You said:** how a file carries its profile is an open question, and you have been through the options several times: in the file name, in a tag inside the file, or not at all. In the name, it would be encoded twice in one path, which could then contradict itself. You could name the profile when moving a file, to put it in the right one by hand.
 
 **The older code answered part of it, by reading the content.** Its crawler (`_infer_profile`) looked at the largest stream of a file:
@@ -492,6 +494,8 @@ Multimedia declares HandBrake, mkvmerge, mkvextract, ffmpeg and `mp4kit`.
 - `mp4kit write FILE DOCUMENT` changes an mp4 to match a document in the same words: tags, tracks, chapters and artwork. With a `source` it makes a new one, and its audio tracks can come from the source or from files of their own, each with a `delay` after the picture.
 - `mp4kit optimize FILE` rewrites it so it can start playing before it is fully read.
 
+Neither of the last two touches a file that is already what it should be. `write` compares the subtitles, the cover and the chapters with the ones in the file, in the exact form it would write them. `optimize` looks at the order of the parts. A large film takes about a tenth of a second to check.
+
 ## 12. Working on media files
 
 ### What is known about a file
@@ -510,19 +514,36 @@ The task (`module/multimedia/queue/container.py`) applies the preset and decides
 - **explode** takes out the chosen tracks and chapters, and queues what the preset lists for each piece, such as making the clean subtitles.
 - **implode** builds one mkv with `mkvmerge`, or an m4v with `mp4kit` when asked with `-k m4v`.
 - **transcode** depends on the file: HandBrake for video, ffmpeg for audio and pictures, and the cleaning filters for subtitles, along with `--shift`, `--from` and `--to`.
-- **update** puts subtitles, artwork and chapters into an m4v. A subtitle replaces the one in its own language, and other languages stay. The older code dropped them all first.
+- **update** puts subtitles, artwork and chapters into an m4v. A subtitle replaces the one in its own language, and other languages stay. The older code dropped them all first. With `--download` it also fetches a poster, see below.
 - **tag** writes the tags that follow from knowledge, and removes the ones knowledge doesn't have. **You said:** retagging is to derive the tags from the knowledge base, drop the existing ones and apply. The details of a purchase stay: the account and its type, the store's country and the date. Only the file knows those. The older code only printed the result. If nothing differs, the file isn't touched.
 - **optimize** rewrites the m4v so it can start playing early.
 
 `prepare` is the only action that chains others.
 
-Three rules hold for all of them:
+**You said:** you can run recursively on entire volumes, and nothing that doesn't have to happen, happens. `update`, `tag` and `optimize` leave a file alone when it is already right, and say so in the log. **Tested:** each of them twice on a 5.7 GB film. The second time the file was the same one, with the same date. After one word of a subtitle changed, there was one more `update` and one more `optimize`, and then nothing again. `transcode`, `explode` and `implode` refuse to replace a file without `--overwrite`.
+
+Outside services are asked only for what is missing. **You said:** avoid hammering APIs.
+
+Four rules hold for all of them:
 
 - A file is never replaced by something made from it, and any other existing file only with `--overwrite`.
 - If two tracks lead to the same file name, the first one makes it and the log says so.
 - What is known about a file is dropped before it is replaced, and read again after it was changed in place.
+- What is known about any other file is used as it is. If you edit a subtitle by hand, `--refresh` (`-R`) reads it again.
 
 `--debug` shows every command and document without changing anything.
+
+### The cover
+
+`update --download` fetches a poster when the library has none of the pictures the preset looks for. The option is from 2010 in the older code ("only download images if --download flag specified"), but what it does was lost in the rewrite of 2012.
+
+The preset decides the language: English, and Hebrew when there is no English one. Of those it takes the poster with the best rating on TMDb. The result is a png of at most 1024 pixels in the library, at `movie/png/normal`. To use a picture of your own, put it there under the same name.
+
+Pictures are fetched one at a time. When TMDb can't be reached or refuses, the rest of that job asks for no more, and the files go on without a cover. Without the option nothing is fetched.
+
+It works from the pictures in the knowledge, so for a movie whose images were stored before pictures knew what they show (`image class`), refresh those first.
+
+Not ported: choosing another poster from the command line (`--choose-movie-poster`). Not done: pictures for an episode. `transcode` also accepts `--download`, and ignores it.
 
 ### The tags
 
@@ -630,15 +651,16 @@ Changes so far:
 
    You remembered storing subtitles in the database for this. They are there, but in the record of the file. **Tested:** `delete` on an srt drops its record, and the slides with it. So before a job cleans up, the slides need a place that outlives the file.
 
+12. **The order is** prepare, transcode, update, tag, optimize. When Apple can play the video as it is, repack it with `prepare -k m4v` and leave transcode out.
+
 **Still open:**
 
 1. What would you change in the folder layout?
 2. How a file says which profile it is once its record is gone (section 9). **You said:** leave it for now. The options are: not at all, in the file name, or in the umid.
-3. After `prepare`, in what order did you run the rest by hand? I assume transcode, update, tag, optimize.
-4. Does the nibble number mean anything in multimedia?
-5. Should a correction by hand be able to belong to one language? Today it applies to all of them.
-6. Where should the slides of a subtitle live, so that they outlive the file?
-7. `tag` still removes the iTunes content id and the xid, because they name the work in the store and not the purchase. Should they stay as well?
+3. Does the nibble number mean anything in multimedia?
+4. Should a correction by hand be able to belong to one language? Today it applies to all of them.
+5. Where should the slides of a subtitle live, so that they outlive the file?
+6. `tag` still removes the iTunes content id and the xid, because they name the work in the store and not the purchase. Should they stay as well?
 
 ## 15. What is left
 

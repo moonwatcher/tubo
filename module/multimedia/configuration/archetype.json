@@ -532,6 +532,10 @@
             "description": "Enumerated value from ID3 tag set", 
             "type": "integer"
         }, 
+        "image class": {
+            "description": "What a picture shows: a poster, a backdrop or a still", 
+            "type": "string"
+        }, 
         "image url": {
             "type": "string"
         }, 
